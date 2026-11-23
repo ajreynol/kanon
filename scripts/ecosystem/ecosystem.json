@@ -376,6 +376,16 @@
     "short": "Verified SMT rewriter and preprocessor in Lean, ports of cvc5's",
     "what": "a verified rewriter and preprocessor for SMT in Lean 4: ports of cvc5's rewriter and preprocessing passes, each step justified by a checked CPC rule or by a Lean theorem against Logos's semantics, with machine-checked proofs that both preserve equivalence and differential fuzzing against cvc5"
   },
+  "kairos": {
+    "status": "member",
+    "joined": "kanon 1202ee6",
+    "repo": "kairos",
+    "url": "https://github.com/ajreynol/kairos",
+    "vetted": "2026-11-22",
+    "why": "README declares membership and configures anoieu's policy contract 1 at c1b93a2, where the local policy check passes and both CI workflows pass",
+    "short": "Fast CPC proof checker in Lean, proven to refine Logos",
+    "what": "a fast CPC proof checker in Lean 4, generated from CPC by its own ethos-eoc stage, with hash-consed terms and cached side conditions, and a machine-checked proof that it accepts only what Logos accepts, so it inherits Logos's soundness and adds nothing to what must be trusted; an experiment comparing Lean with Pathos's Rust for this kind of checker"
+  },
   "epikrisis": {
     "status": "member",
     "joined": "anoieu dbb9337",

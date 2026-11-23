@@ -310,6 +310,17 @@ Isabelle lemmas from RARE rewrite rules, tracked for comparison.
 
 ## K
 
+<a id="kairos"></a>
+**kairos** (Eunoia member; *proper noun*): A fast CPC proof checker written in
+Lean 4 and generated from CPC, with a machine-checked proof that it accepts only
+what [logos](#logos) accepts — so it inherits logos’s soundness theorem and adds
+nothing to what must be trusted. It covers all of CPC’s rules but has no parser
+or executable yet. An experiment in the same bet as [pathos](#pathos), made in
+Lean rather than Rust. From Greek καιρός, “the right moment,” the rhetorical
+mode beside ethos, pathos and logos; its README reads it as the one about time,
+for the checker built for speed.
+[Repository](https://github.com/ajreynol/kairos).
+
 <a id="kanon"></a>
 **kanon** (Eunoia president; *proper noun*): The keeper of the ecosystem’s
 governance, policy, vision, laws and registers, including what joining costs.
