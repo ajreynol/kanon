@@ -101,11 +101,11 @@ the implementation every other reading of the language is compared to.
 **Owns:** the checker, and its behaviour, which is the reference the rest of
 the ecosystem measures itself against.
 
-> **Second implementation: `pathos`**, a Rust reimplementation that answers as
-> ethos does, with the same diagnostics, and is checked against ethos's `main`
-> by differential testing. It re-implements `R10` and `R12` without holding
-> either of them: matching ethos is its stated goal, so ethos's behaviour stays
-> the reference. A case where they disagree is a finding against one of them,
+> **Second implementation: `pathos-eo`**, in the `pathos` repository, a Rust
+> reimplementation that answers as ethos does, with the same diagnostics, and is
+> checked by differential testing against a pinned revision of ethos's `main`.
+> It re-implements `R10` without holding it: matching ethos is its stated goal,
+> so ethos's behaviour stays the reference. A case where they disagree is a finding against one of them,
 > and does not move the role.
 
 ### R11 — the Eunoia manual
@@ -328,7 +328,8 @@ calculus cvc5 emits proofs in.
 
 ## pathos
 
-Holds no role. It re-implements `R10` and `R12`; see the note under `R10`.
+Holds no role. Its `pathos-eo` re-implements `R10`; see the note under `R10`. Its
+`pathos` is a checker for CPC alone, with proofs against logos in progress.
 
 ## sapheneia
 

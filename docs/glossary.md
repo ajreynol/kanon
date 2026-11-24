@@ -427,14 +427,19 @@ should follow from a tool’s strengths and shortcomings. From Greek παραί�
 “counsel.” See [the report card](../tools/stathmos/docs/report-card.md).
 
 <a id="pathos"></a>
-**pathos** (Eunoia candidate; *proper noun*): A memory-safe Rust
-reimplementation of [ethos](#ethos), meant as a drop-in replacement for the
-checker and for [ethos-eoc](#ethos-eoc), kept equal to them by differential
-testing. It also has a CPC checker compiled from ethos’s generated Rust, with
-early Lean proofs about it against [logos](#logos). Proposed as an
-[associate](#associate); it has not joined as a [member](#member). From Greek
-πάθος, “experience” or “feeling,” the third mode of persuasion beside ethos and
-logos.
+**pathos** (Eunoia candidate; *proper noun*): Two memory-safe Rust proof
+checkers sharing one front end. The `pathos` executable checks
+[CPC](#cpc) proofs alone, running a checker that ethos’s `rust-meta` stage
+compiles from CPC, and answers `correct`, `incorrect` or `incomplete` as
+[logos](#logos) does. That checker is translated to Lean and is being proved
+against logos: the theorem is done for a checker compiled from CpcMini, logos’s
+five-rule calculus, and not yet for the full CPC that `pathos` runs. The front
+end is tested rather than verified. **`pathos-eo`**, the executable called
+`pathos` until 2026-11-16, interprets any Eunoia signature as a drop-in
+replacement for [ethos](#ethos), kept equal to it by differential testing; it is
+not a target of those proofs. Proposed as an [associate](#associate); it has not
+joined as a [member](#member). From Greek πάθος, “experience” or “feeling,” the
+third mode of persuasion beside ethos and logos.
 [Repository](https://github.com/daniel-larraz/pathos).
 
 <a id="president"></a>

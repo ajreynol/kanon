@@ -28,7 +28,10 @@ footing since the day before; the argument its entry carried is the fork with
 noesis, which is in
 [`proposals.md`](proposals.md#p3--the-semantics-and-the-compiler-defined-in-lean)
 and in [`why-eunoia.md`](why-eunoia.md#iogos--logos-in-a-second-proof-assistant),
-where it belongs. A page that keeps its graduates is a page whose first entries
+where it belongs. **`pathos` left on 2026-11-24**, having a repository and a
+compiled CPC checker whose proofs are in progress; its argument is in
+[`why-eunoia.md`](why-eunoia.md#pathos--an-efficient-verified-proof-checker).
+A page that keeps its graduates is a page whose first entries
 are all finished work.
 
 **Governance proposals reviewed, 2026-09-21.** `euboulia` is dropped:
@@ -114,32 +117,10 @@ dedicated verified SAT-witness checker was found in the local ecosystem review
 of 2026-09-21. External model validation provides comparison points, not this
 artifact.
 **Why here:** behind the debugging tools because it needs new formalization,
-ahead of pathos because a small fragment can open a new use of the semantics
-without first solving the efficient-proof-checker problem. First delivery:
+but a small fragment can open a new use of the semantics without first solving
+the efficient-proof-checker problem. First delivery:
 accept genuine Boolean/bit-vector witnesses, reject corrupted assignments,
 report unsupported input, and prove what acceptance establishes.
-
-## pathos — an efficient verified proof checker
-
-**What:** a checker that is both fast and verified, removing the choice the
-ecosystem currently offers between ethos and the generated Lean checker.
-**State:** `named`.
-**Settles:** reason **4** and **open question 5**, by dissolving the trade-off
-rather than measuring it, and arrangement **D**, whose only stated blocker is
-that measurement. The trusted base becomes the kernel, the parser and the
-statement rather than a C++ program about which nothing is proved.
-**Costs:** efficiency under verification is hash consing, term sharing and
-mutable state, whose invariants are the hard part of the proof. That is why the
-two words have historically been alternatives, and it is where the work would
-go.
-**Before it:** `nothing`, and nothing else here waits on it.
-**Today:** two half-answers — ethos, fast and unverified, and the generated Lean
-checker, verified and unmeasured.
-**Why here:** the promise is real and entirely local. It improves the
-arrangement's weakest artifact and touches nothing else, so every other open
-question in the account is exactly as open the day after it lands — which is
-worth saying, because *we are building a verified checker* is easily heard as
-*the rest is settled*.
 
 ---
 

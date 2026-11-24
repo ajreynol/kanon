@@ -82,7 +82,7 @@ measured.** That belongs at the top.
 | **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | `iogos` — a second prover — which **now exists** as an associate repository, vetted 2026-09-17: an Isabelle/HOL checker compiled from the same CPC signature, whose own front page warns it is a research scaffold with no soundness proof. So the independence claim is being tested rather than untestable, and until that development says something, "generated rather than chosen" is still a fact about one backend |
 | **O2 — the `.eos` layer is the tell** | **Argued, and conceded**: this is where the arrangement's own case is weakest, and the document says so | `noesis`, now a child project in eudaimonia and not yet landed |
 | **arrangements A–F** | **Laid out fairly. None costed.** No estimate of what moving to any of them would take | any one of them costed by somebody who would have to do it |
-| **the named projects** | **Two do not exist** — pathos and elenchos. **Five have been started**, all documented at their sources: `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
+| **the named projects** | **One does not exist** — elenchos. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
 
 ### The one measurement that is runnable today
 
@@ -136,10 +136,11 @@ Five schemes run through this document and nothing has said so until now:
 | **A–F** | the six coherent arrangements of the ecosystem |
 | **1–10, under *Open questions*** | what is unsettled. These are separate from the reasons and share their numbers, which is a wart |
 
-Named projects — pathos and elenchos — are not numbered and are registered in
-[`tools.md`](tools.md). The ones that have since been started are not on that
-page and document themselves at their sources; `iogos` is one of them, and its
-section below is kept because the argument it carries is still open.
+Named projects are not numbered. Elenchos, which does not exist, is registered
+in [`tools.md`](tools.md). The ones that have since been started are not on that
+page and document themselves at their sources; `pathos` and `iogos` are two of
+them, and their sections below are kept because the arguments they carry are
+still open.
 
 ## The question, put fairly
 
@@ -535,10 +536,11 @@ and what nothing else provides.
 
 ---
 
-# Three projects that change the picture, two of which do not exist
+# Three projects that change the picture, one of which does not exist
 
-**Pathos** and **elenchos** are code names with no repository and no line of
-code. **Iogos is a repository**, on an associate footing since 2026-09-17, and
+**Elenchos** is a code name with no repository and no line of code. **Pathos is
+a repository**, recorded as a candidate, and left [`tools.md`](tools.md) on
+2026-11-24. **Iogos is a repository**, on an associate footing since 2026-09-17, and
 it left [`tools.md`](tools.md) the next day under the rule that a tool leaves
 that page when it exists. Five others named here have also **been started** and
 document themselves at their sources: **euthyna**, **noesis** and **hermeneia**
@@ -546,8 +548,9 @@ in eudaimonia's tree, **mimesis** in eunoia's.
 
 **The argument stays, the specification goes.** The started projects'
 descriptions have been deleted from this page and they are referred to below
-wherever they carry an argument. Iogos keeps a section rather than a description
-for that reason: what it carries is the fork with noesis, which no repository
+wherever they carry an argument. Pathos and Iogos keep sections rather than
+descriptions for that reason: what Pathos carries is the trade-off it has not yet
+dissolved, and what Iogos carries is the fork with noesis, which no repository
 existing has settled.
 
 The three are named here because the costs and open questions above are stated
@@ -557,7 +560,15 @@ merely about its current state.
 
 ## Pathos — an efficient verified proof checker
 
-*A code name, for work not yet started; there is no repository and no code.*
+*Started, and not finished.* [The repository](https://github.com/daniel-larraz/pathos)
+holds `pathos`, a checker for CPC alone compiled by ethos's `rust-meta` stage,
+whose Lean translation is being proved against logos. Its documents, read at
+`97df366` on 2026-11-24, report the soundness theorem for the compiled checker
+of CpcMini, logos's five-rule calculus; for the full CPC the generated proofs
+are partial and there is no top-level theorem. The same repository has
+`pathos-eo`, a Rust replacement for ethos, which is faster than ethos but is not
+what is being verified. So what follows is still about what finishing would
+settle.
 It continues the line the ecosystem names itself along — ethos and logos are two
 of Aristotle's three modes of persuasion, and pathos is the third.
 
@@ -576,8 +587,10 @@ than to measure it. If it lands:
   measurement;
 - T3's cost list shrinks to the reference check and the cross-check, both of
   which are addressable on their own;
-- the trusted base becomes the Lean kernel, the parser and the statement, rather
-  than a C++ program about which nothing is proved.
+- the trusted base becomes the Lean kernel, the front end, the translation from
+  Rust to Lean (Charon and Aeneas), the stated assumptions about the number
+  library, the Rust toolchain and the statement, rather than a C++ program about
+  which nothing is proved.
 
 **What it does not settle.** A verified checker still checks *a calculus*, so the
 signature and its semantics remain its inputs, and argument 1, the reference
