@@ -163,8 +163,6 @@ Members remain responsible for satisfying the policy. Hosting or moving an
 audit does not transfer the checking rules, change membership, or turn
 mechanical observations into judgements against the vision.
 
-<a id="law-4--the-president-writes-historymd-in-its-own-repository-and-a-letter-to-its-successor"></a>
-<a id="law-4--presidential-records-historymd-and-the-successor-letter"></a>
 
 ## (LAW 4) — Presidential records
 

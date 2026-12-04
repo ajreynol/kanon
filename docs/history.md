@@ -283,13 +283,12 @@ Several related amendments reduced the coupling between rules and their
 current documents or implementation. The laws stopped listing incidental
 filenames and counts as transfer conditions. Role and project transfer terms
 identify what moves with the presidency. The board and role register transfer
-with the office; each president's history and successor letter stay with
-their authoring repository.
+with the office; each president's history stays with its authoring
+repository.
 
 History requirements were relaxed on September 18: the president may revise
 its account during the term, and length is guidance rather than a build gate.
-The successor letter records experience without giving its recipient
-instructions. The obligation to record shared-document amendments with their
+The obligation to record shared-document amendments with their
 reasons remains, but editorial revisions were grouped and the laws' headings,
 references and structure simplified to make the requirements readable.
 
@@ -349,8 +348,7 @@ is not governed mostly by rules about governing.
 The presidency is now a standing office with no term (LAW 3). Removed: the
 limbo rule (old LAW 3.4) and the status audit's limbo report, because a holder
 lacking its own laws or history is not a realistic state for a standing office;
-the successor letter (old LAW 4.2) and policy's exemption of it from indexing,
-because there is no outgoing president to write one; the rule that term
+the rule that term
 records stay with their author, and the separate length law, which merged into
 LAW 4.1; and the open questions about vacancy, a record of joining across terms
 and a commit census. Role transfer (LAW 3.2), word guidance (LAW 5) and
