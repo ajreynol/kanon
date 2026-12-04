@@ -1,4 +1,4 @@
-# History — significant events from kanon's term
+# History — significant events in kanon's presidency
 
 **This page records important events and what future maintainers can learn
 from them.** It is a selective account of decisions, outcomes and mistakes
@@ -21,18 +21,20 @@ their reasons. Their detailed diffs remain in Git. Revise or consolidate an
 existing account when that makes the experience clearer; this page does not
 need an entry about each correction to itself.
 
-This is kanon's account of its own term. It stays here when the presidency
-moves, and does not bind a successor. Current work belongs on
+This is kanon's account. Current work belongs on
 [the board](board.md), current responsibilities in [the role register](roles.md),
 and current membership in [the ecosystem register](../scripts/ecosystem/ecosystem.json).
 The president may revise this account under
-[Keeping and revising the term's history](laws.md#law-41--keeping-and-revising-the-terms-history).
+[LAW 4.1](laws.md#law-41--the-history).
 
-## The term
+<a id="the-term"></a>
+
+## The presidency
 
 Kanon took the presidency on **2026-09-15**, at commit `7eb9973`, when the
 register assigned it the office and governance work moved out of anoieu.
-The term remains open.
+Since 2026-12-04 the office is standing, with no term. Stretch two, which began
+with the appointment, ended on 2026-12-04, and stretch three began the same day.
 
 The purpose of that move was to reduce the concentration of governance and
 implementation in the analyzer's repository. Kanon received the shared
@@ -335,6 +337,34 @@ in September.
 *Evidence:* the board's items at their named revisions, and
 `git log -p -- docs/laws.md`.
 
+### The presidency became standing, and succession machinery was removed — December 4
+
+The ecosystem had stabilized with kanon keeping its governance, and the
+maintainer judged that it would continue to do so indefinitely. The laws had
+been written for an office that moves every stretch, and much of their
+presidential text governed a handover that was not going to happen. The
+maintainer asked for the presidential rules to be simplified so the ecosystem
+is not governed mostly by rules about governing.
+
+The presidency is now a standing office with no term (LAW 3). Removed: the
+limbo rule (old LAW 3.4) and the status audit's limbo report, because a holder
+lacking its own laws or history is not a realistic state for a standing office;
+the successor letter (old LAW 4.2) and policy's exemption of it from indexing,
+because there is no outgoing president to write one; the rule that term
+records stay with their author, and the separate length law, which merged into
+LAW 4.1; and the open questions about vacancy, a record of joining across terms
+and a commit census. Role transfer (LAW 3.2), word guidance (LAW 5) and
+amendment recording (LAW 7) were each folded into a single short section. The
+office can still be moved by a person; nothing requires that procedure to be
+written in advance. *Stretch* now names a period of work that activity is
+measured over rather than a term of office. The maintainer closed stretch two
+the same day and opened stretch three, so the simplified rules start with a
+fresh measurement period. The kanon-ball, a joke-name for discussion topics resting on the
+laws, was retired with its marker, and the README's joke about the name was
+replaced.
+
+*Evidence:* `git log -p -- docs/laws.md`.
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work
@@ -424,7 +454,9 @@ This showed that activity in a communication channel is a poor proxy for work
 settled. It also kept two separate outcomes visible: preparing a reply is work
 in this repository, while carrying it to somebody else remains a person's act.
 
-## Questions this term leaves open
+<a id="questions-this-term-leaves-open"></a>
+
+## Open questions
 
 The significant uncertainties are about the arrangement's effects, rather
 than individual tasks still waiting on the board:
@@ -436,12 +468,7 @@ than individual tasks still waiting on the board:
 - Does the amount of governance make important decisions easier to understand
   and act on? Reducing prose is evidence of a smaller reading burden, not by
   itself evidence of better outcomes.
-- Who should decide succession or handle a vacancy, and what evidence would
-  justify moving the presidency again?
-- How should term accounts support a continuing history without each president
-  copying the same registers or selectively carrying forward favourable events?
 
 The [laws](laws.md) identify the unresolved institutional questions; the
 [board](board.md) holds current work. This account supplies experience with
-which a later reader can assess them. It does not decide the successor's agenda
-or turn the predecessor's conclusions into obligations.
+which a later reader can assess them; it creates no obligations.

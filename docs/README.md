@@ -2,7 +2,7 @@
 
 **Every page in `docs/`, and what each one settles.** Grouped the way
 [`../README.md`](../README.md) groups them: the documents written for every
-repository in the ecosystem, the documents that record this term, and ideas
+repository in the ecosystem, the office's own records, and ideas
 kept for consideration.
 
 ## Shared — written for every repository, not just this one
@@ -14,11 +14,11 @@ kept for consideration.
 | [`laws.md`](laws.md) | the laws — the footings, the presidency, and what the office owes |
 | [`glossary.md`](glossary.md) | the authoritative name register and alphabetized dictionary of eo's terms, maintained by the president |
 
-## The office, and this term's work
+## The office's work
 
 | document | what it records |
 | --- | --- |
-| [`history.md`](history.md) | important events from the term, their consequences, and lessons for future maintainers |
+| [`history.md`](history.md) | significant events and amendments, their reasons, and lessons for maintainers |
 | [`board.md`](board.md) | what is outstanding across the ecosystem, in priority order, each item with its next step and whose it is |
 | [`roles.md`](roles.md) | every responsibility, who holds it, and what is deliberately not part of it |
 | [`maintenance.md`](maintenance.md) | **start here to maintain this tree**: what this repository is responsible for and what it checks |

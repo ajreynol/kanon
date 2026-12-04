@@ -34,12 +34,9 @@ The regression suite includes stathmos's tests from
 
 The authoritative register is
 [`scripts/ecosystem/ecosystem.json`](../scripts/ecosystem/ecosystem.json).
-An entry with `status: president` identifies the current holder. The offline
-audit rejects multiple holders. In the status table, the audit reports limbo
-when the recorded president lacks `docs/laws.md` or `docs/history.md`, under
-[LAW 3.4](laws.md#law-34--when-the-recorded-president-cannot-maintain-the-office); that observation does not fail a build or
-withdraw the appointment. The command's
-`--help` describes its current coverage and limits.
+An entry with `status: president` identifies the holder, and the offline audit
+rejects more than one. The command's `--help` describes its current coverage and
+limits.
 
 ## Recording a new project
 
@@ -119,7 +116,7 @@ post-join grade is required.
 | members' hosted CI, maintained by stathmos | `scripts/eo_ci_audit` reports GitHub Actions; [coverage and usage](../tools/stathmos/README.md#the-ci-audit) |
 | the tooling audit, maintained by stathmos | `scripts/eo_tooling_audit` runs [`tools/stathmos/audits/tooling_audit.py`](../tools/stathmos/audits/tooling_audit.py) |
 | the laws, the board and the role register | [`laws.md`](laws.md), [`board.md`](board.md), [`roles.md`](roles.md) |
-| the term record, and what crosses to the next president | [`history.md`](history.md) |
+| significant events and amendments | [`history.md`](history.md) |
 | maintaining this tree | this page |
 
 **The analyzer, the fuzzer, the policy checker and the findings workflow are

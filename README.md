@@ -7,9 +7,8 @@ policy a member repository is checked against, the vision that policy is argued
 from, the laws of the office, and the register of who is in and on what
 footing.
 
-It currently holds the ecosystem's **presidency** — an office in this
-ecosystem's own work, which expires with the stretch and confers nothing over
-anybody's repository.
+It holds the ecosystem's **presidency** — a standing office in this
+ecosystem's own work, which confers nothing over anybody's repository.
 
 ## The register
 
@@ -68,11 +67,11 @@ first.
 | [`docs/laws.md`](docs/laws.md) | the laws — the footings, the presidency, and what the office owes |
 | [`docs/glossary.md`](docs/glossary.md) | the authoritative name register and alphabetized dictionary of eo's terms, maintained by the president |
 
-### The office, and this term's work
+### The office's work
 
 | document | what it records |
 | --- | --- |
-| [`docs/history.md`](docs/history.md) | important events from the term, their consequences, and lessons for future maintainers |
+| [`docs/history.md`](docs/history.md) | significant events and amendments, their reasons, and lessons for maintainers |
 | [`docs/board.md`](docs/board.md) | cross-repository work and its next steps |
 | [`docs/roles.md`](docs/roles.md) | every responsibility, who holds it, and what is deliberately not part of it |
 | [`docs/maintenance.md`](docs/maintenance.md) | **start here to maintain this tree** — where to start, what you do, and what this repository is responsible for |
@@ -116,12 +115,10 @@ one maintainer's alone to make**, which is the first thing `eo_join` asks.
 
 ## A joke about the name
 
-This repository keeps [the laws of the Eunoia ecosystem](docs/laws.md), and in
-keeping them it opens discussion items addressed directly to members. **A
-kanon-ball is one of those: a request, backed by law, fired from here.**
-
-Say the name out loud and the rest follows. A kanon-ball comes in fast and can
-be heavy — but it is aimed at exactly one tool, and nobody has to catch one.
+A κανών is a measuring rod, and this repository is one: it keeps
+[the policy and laws](docs/laws.md) that members hold their trees against.
+**That makes kanon the ecosystem's ruler — in the only sense it has: a ruler
+measures, and does not reign.**
 
 ## How this repository is maintained
 

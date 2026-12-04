@@ -122,17 +122,6 @@ REQUIRED = {
 #: decide it -- `still_true` and `--protocol` read that page's marker instead.
 MEMBERS = ("member", "president")
 
-#: The files the office is kept in, and the test for *limbo* -- the registry
-#: recording a repository as president while its tree cannot hold the office.
-#: The office moves by a person editing one line; these are carried by somebody
-#: doing the work, and the gap between the two acts is the state this detects.
-#: Reported against the row and never enforced: the remedy is somebody carrying
-#: files, and a red build carries nothing.
-PRESIDENT_FILES = {
-    "docs/laws.md": "the laws, which the president maintains",
-    "docs/history.md": "its account of its own term",
-}
-
 #: The repositories that have held the shared policy, and so the only ones a
 #: `joined` coordinate may name. That field names a repository as well as a
 #: commit because a bare sha identifies nothing once more than one tree could
@@ -1045,20 +1034,6 @@ def main() -> int:
                 f"{name} says it follows the shared policy, and {n_fail} of our "
                 "checks fail on its tree. Theirs to fix, not ours. To see what: "
                 f"python3 tools/stathmos/audits/policy_check.py --root {where_short}")
-        # Limbo. Said against the row rather than left for somebody to notice,
-        # because it is the one state here that is supposed to be brief: while
-        # it lasts nobody is keeping the laws and nothing is recording the term.
-        if status == "president":
-            absent = [f"`{f}` ({why})" for f, why in PRESIDENT_FILES.items()
-                      if not os.path.isfile(os.path.join(path, f))]
-            if absent:
-                notes.append(
-                    f"IN LIMBO: the registry records {name} as president and its "
-                    f"tree does not carry {', '.join(absent)}. The office has "
-                    "moved and the means of holding it have not. Fix it quickly "
-                    "-- carry the files, or put the registry line back. Nothing "
-                    "here fails a build over it")
-
         # A checkout whose directory is not called what the inventory calls it.
         # Said loudly because the quiet version of this cost us a member: the
         # tree was on disk as `eudiamonia`, the inventory said `eudaimonia`, and

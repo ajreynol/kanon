@@ -36,7 +36,7 @@ available evidence cannot support a judgment on that axis.
   Proofs, tests, tutorials, generated examples and governance have different uses.
 
 **Activity is a rough signal of importance and where to spend review attention.**
-It is not a fifth quality grade. In the current stretch, kanon has 119 of the
+It is not a fifth quality grade. In stretch two, kanon has 119 of the
 363 member/president commits (32.8%), followed by koine (42), tachyon (39) and
 eudaimonia (33). That makes the president's cost and those active interfaces
 immediate review priorities. Five recent Logos commits or seven cvc5 commits

@@ -226,8 +226,9 @@ carries it. Parking changes no footing.
   parsed reply is from 09-20. The gate requires a person to name each topic acted
   on. That includes `D31`, on logos's cache key: the key is unchanged and logos
   keeps no discussion file to receive it.
-- **Rules no one has exercised.** Candidates include limbo, the volunteered-owner
-  route and the kanon-ball mark. Removing them is a person's choice.
+- **Rules no one has exercised.** Limbo and the kanon-ball mark were removed on
+  2026-12-04. The volunteered-owner route remains a candidate; removing it is a
+  person's choice.
 **Channel:** **internal**.
 **Next:** decide whether to record a rule that no new governance is added without
 a real incident.

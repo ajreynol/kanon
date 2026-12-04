@@ -234,9 +234,7 @@ document saying what it is *for*, except `discussion.md`, which needs only a
 link. The index may be `docs/README.md`, or a
 section of the front page where a repository is small enough or is itself an
 inventory — but there is exactly one, and it covers everything a reader is
-expected to open. Two things are deliberately unindexed: the index itself, and
-a **letter from one office-holder to the next** (`letter-to-<name>.md`), which
-follows [Recording experience in the successor letter](laws.md#law-42--recording-experience-in-the-successor-letter).
+expected to open. The index itself is not indexed.
 
 **Written and generated documents are separated and labelled.** A generated
 document says at the top that it is generated and by what, and generators write
@@ -266,13 +264,11 @@ other projects, and keep only pages you intend to maintain. State what is true
 now; put amendment records and their reasons in `history.md` under
 [Recording amendments](laws.md#law-71--recording-amendments-to-laws-policy-and-vision).
 Keep migration accounts and explanations of earlier arrangements in history.
-For the president's account and successor letter, follow
-[Presidential records](laws.md#law-4--presidential-records-historymd-and-the-successor-letter).
 
 **House style.** Cite rules by name. Append without renumbering; retire a rule
 in place with a reason. Prefer concise, precise statements, and do not narrate
 compliance. Follow the
-[shared-document length guidance](laws.md#law-52--recommended-word-limits-for-shared-documents).
+[shared-document length guidance](laws.md#law-5--keeping-the-shared-documents-current-and-short).
 
 ### docs/brainstorm.md
 
@@ -607,10 +603,8 @@ documented boundaries still apply.
 <a id="the-handoff-policy"></a>
 
 **Handoffs.** Follow
-[Transferring presidential roles and child projects](laws.md#law-32--transferring-presidential-roles-and-child-projects)
+[Transferring roles and child projects](laws.md#law-32--transferring-roles-and-child-projects)
 and the current [role-handoff procedure](roles.md#how-a-role-is-handed-off).
-Records remain governed by
-[Presidential records](laws.md#law-4--presidential-records-historymd-and-the-successor-letter).
 
 <a id="replacing-a-stub"></a>
 

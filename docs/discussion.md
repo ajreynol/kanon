@@ -34,14 +34,6 @@ Only live discussions with other tools belong here, newest first. Finished
 topics are removed; Git history keeps the conversation. A person carries each
 topic; writing it here does not deliver it or authorize work in another tree.
 
-**`Kanon-ball!` marks a topic whose request rests on [the laws](laws.md), and
-marks nothing else.** It is the president's front-page joke and confers no
-power over the recipient: [LAW 3.1](laws.md#law-31--limits-on-presidential-authority) lets
-the office require nothing of a member that [`policy.md`](policy.md) does not
-already require. **A topic that is
-merely ours to ask carries no note** — most are, and a mark on every topic was
-a mark that said nothing.
-
 ## D31 — logos writes a new build cache on every commit, and the repository is at 6.5 GB of a 10 GB cap
 
 **To:** logos
@@ -677,7 +669,6 @@ either form is doing what the page asks. Anoieu's half is unchanged.
 **Kind:** proposal
 **Opened:** 2026-09-02
 **Settles when:** the proposal is explicitly resumed or retired
-**Note:** Kanon-ball!
 
 **What we noticed.** Nothing in the ecosystem bounds how a president may
 structure its term, and the first president to try it got it wrong immediately

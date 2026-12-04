@@ -184,12 +184,8 @@ structured in a way that will cost the next regeneration.
 
 ## kanon
 
-**The roles in this section are attached to the presidency.** Their ongoing
-responsibilities transfer to the successor under
-[LAW 3.2](laws.md#law-32--transferring-presidential-roles-and-child-projects). The completed term account
-stays with its authoring repository; the successor starts its own. Shared commands
-and child projects are recorded under their own holders below and follow their
-own terms of transfer.
+**The roles in this section are the presidency's.** Child projects are recorded
+under their own holders below.
 
 ### R4 — the ecosystem's shared policy and vision
 
@@ -221,9 +217,7 @@ and `scripts/ecosystem/checkouts.json`.
 
 **Held by:** `kanon`
 **Role:** the laws — what footings exist, what a member owes, and
-what the office owes. [LAW 7](laws.md#law-7--maintaining-and-amending-the-laws)
-currently assigns this work to the president, so the role moves with the office.
-That assignment may change; it is not a permanent condition of the presidency.
+what the office owes, under [LAW 7](laws.md#law-7--maintaining-and-amending-the-laws).
 **Owns:** `docs/laws.md`.
 
 ### R33 — the board of next actions
@@ -233,17 +227,17 @@ That assignment may change; it is not a permanent condition of the presidency.
 and the standing channel in which one tool addresses another. Both are
 registers of work that crosses a repository boundary, and neither carries
 anything: a person does.
-[LAW 4.4](laws.md#law-44--the-board-and-the-role-register) makes the board and
+[LAW 4.2](laws.md#law-42--the-board-and-the-role-register) makes the board and
 this page presidential records and separates the board from a discussion file.
 **Owns:** `docs/board.md` and `docs/discussion.md`.
 
-### R34 — the historian of the current stretch
+<a id="r34--the-historian-of-the-current-stretch"></a>
+
+### R34 — the historian
 
 **Held by:** `kanon`
-**Role:** keeping `history.md` as the account of the current stretch. Under
-[LAW 4.1](laws.md#law-41--keeping-and-revising-the-terms-history), the president
-may add, revise or remove entries during the term as it sees fit. The account
-stays with its authoring repository when the presidency moves.
+**Role:** keeping `history.md` as a selective account of significant events and
+amendments, under [LAW 4.1](laws.md#law-41--the-history).
 **Owns:** `docs/history.md`.
 
 ## koine

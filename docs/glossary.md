@@ -7,9 +7,8 @@ Each entry gives its kind and part of speech; project names give their footing
 or parent. Statuses and assessment terms describe conditions, activities, or
 judgements, not tools or projects.
 
-**Maintained by the president of eo.** The president keeps the definitions
-current and hands this file to the next president with the
-[office’s shared documents](laws.md#law-32--transferring-presidential-roles-and-child-projects).
+**Maintained by the president of eo**, who keeps the definitions current under
+[LAW 5](laws.md#law-5--keeping-the-shared-documents-current-and-short).
 
 Ynoia [argues about names](../tools/ynoia/docs/tools.md#arguing-about-names)
 and proposes alternatives; it keeps no separate register and reserves no names
@@ -327,12 +326,6 @@ governance, policy, vision, laws and registers, including what joining costs.
 From Greek κανών, “the measuring rod.”
 [Repository](https://github.com/ajreynol/kanon).
 
-<a id="kanon-ball"></a>
-**kanon-ball** (presidential request; *noun*): A request backed by the laws and
-addressed by [kanon](#kanon) to one tool in its discussion file. The name is the
-[president](#president)'s front-page joke, not an additional power over the
-recipient. See [the joke](../README.md#a-joke-about-the-name).
-
 <a id="koine"></a>
 **koine** (Eunoia member; *proper noun*): The keeper of the tooling no other
 tool wants to maintain: the ecosystem’s bug database tooling
@@ -444,10 +437,10 @@ third mode of persuasion beside ethos and logos.
 
 <a id="president"></a>
 **president** (office; *noun*): The human maintainer of the repository recorded
-as holding the presidency. The office is bestowed for a [stretch](#stretch),
-sets direction, maintains shared governance including this glossary, and confers
+as holding the presidency, a standing office held by [kanon](#kanon). It sets
+direction, maintains shared governance including this glossary, and confers
 [no control over another tree](laws.md#law-31--limits-on-presidential-authority).
-See [LAW 3](laws.md#law-3--presidency-appointment-authority-and-succession).
+See [LAW 3](laws.md#law-3--presidency).
 
 <a id="productive"></a>
 **productive** (ecosystem term; *adjective*): An [entity](#entity) with a
@@ -479,11 +472,10 @@ of its evidence. Mechanical checks and human grades remain separate. From
 Greek σταθμός, “a standard weight.” [Charter](../tools/stathmos/README.md).
 
 <a id="stretch"></a>
-**stretch** (term of office; *noun*): The period for which a repository holds
-the presidency, also called its term. The office expires with it; the account is
-[kept during it](laws.md#law-41--keeping-and-revising-the-terms-history). The laws
-prescribe no fixed duration. See
-[LAW 3](laws.md#law-3--presidency-appointment-authority-and-succession).
+**stretch** (period; *noun*): A period of ecosystem work that activity is
+measured over, begun and ended by a person's decision. Stretch two ran from
+2026-09-15, when kanon took the [presidency](#president), to 2026-12-04. Stretch
+three began on 2026-12-04 and has no set end. A stretch is not a term of office.
 
 ## T
 
