@@ -111,8 +111,7 @@ the presidency became a standing office on 2026-12-04, which changes nothing
 here but the sentence above. The maintainer also suggested a new project,
 **eikon** — a faithful port of cvc5 to Rust — now in [the tool
 register](docs/tools.md#eikon--a-faithful-port-of-cvc5-to-rust), last, with its
-scope and name argued in
-[the account](docs/why-eunoia.md#eikon--a-faithful-port-of-cvc5-to-rust).
+scope and name argued there.
 
 **Now also the place it is argued which projects are worth a paper**, which is
 the second thing this project has been asked to produce for somebody else. It is

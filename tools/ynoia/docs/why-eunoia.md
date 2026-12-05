@@ -34,25 +34,23 @@ measured.** That belongs at the top.
 | **1 — the proof and the problem are in one language** | **A feature that exists and does what the argument says.** ethos's `(reference "problem.smt2")` parses the benchmark and refuses any `assume` that is not one of its assertions. This is the strongest claim here and the only one resting on a mechanism a reader can go and run | nothing; it is established. Whether the seam could be *verified* on the Lean side, open question 2, now has a first answer: kairos's `--reference`, added by 2026-12-04, proves that an accepted assumption is an assertion of the `.smt2` input, leaving its reader of the input trusted |
 | **2 — a narrow fragment is analyzable** | **Evidence in anoieu's tree**: 64 checks and an analyzer of about eight and a half thousand lines as read on 2026-09-19, and a desugarer validated case by case against the real parser | it is evidence about *anoieu's analyzer*, not about the language. A second analyzer, or an analyzer of a wide fragment failing where this one succeeds, would make it about the language |
 | **3 — the proof is data, not a program** | **Argued.** The counter, that a calculus moves too, is stated and not resolved | a case where a CPC proof survived a change that would have broken an equivalent Lean proof, or the reverse |
-| **4 — enormous proofs make the fragment's cheapness decisive** | **One measurement, not ours.** [pathos's documents](https://github.com/daniel-larraz/pathos/blob/main/docs/pathos-cpc.md) record a run on 2026-11-18, one machine, one run each, on 400 cvc5 proofs: ethos 31.6 s in all, logos's generated Lean checker 880.9 s with 6 timeouts, and the verified `pathos` 10.8 s. On the 376 every checker decided, ethos and logos were close (28.7 s and 26.8 s); the gap is in the tail, where logos recomputes shared subterms | a second run by somebody else, and kairos's row in it. Below |
-| **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | `iogos` — a second prover — which **now exists** as an associate repository, vetted 2026-09-17: an Isabelle/HOL checker compiled from the same CPC signature, whose own front page warns it is a research scaffold with no soundness proof. So the independence claim is being tested rather than untestable, and until that development says something, "generated rather than chosen" is still a fact about one backend |
-| **O2 — the `.eos` layer is the tell** | **Argued, and conceded**: this is where the arrangement's own case is weakest, and the document says so | `noesis`, now a child project in eudaimonia and not yet landed |
+| **4 — enormous proofs make the fragment's cheapness decisive** | **One measurement, not ours** ([pathos, 2026-11-18](https://github.com/daniel-larraz/pathos/blob/main/docs/pathos-cpc.md)), on 400 cvc5 proofs: ethos and the generated Lean checker were close on most, the Lean checker far behind on large ones, and a verified checker ahead of both | a second run, on another machine, with the other verified checker in it |
+| **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | a second prover backend with a soundness proof. One exists without one, so this is still a fact about one backend |
+| **O2 — the `.eos` layer is the tell** | **Argued, and conceded**: this is where the arrangement's own case is weakest, and the document says so | the semantics defined in Lean with the compiler over it, which has a prototype and no result |
 | **arrangements A–F** | **Laid out fairly. None costed.** No estimate of what moving to any of them would take | any one of them costed by somebody who would have to do it |
-| **the named projects** | **One does not exist** — elenchos. Two that ynoia did not name now bear on them: **kairos**, recorded as a member on 2026-11-22, makes pathos's bet in Lean, and **telos**, recorded as a member on 2026-11-14, builds verified rewriting against logos's semantics. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
 
-**The measurement this page asked for has been taken, by somebody else.**
-Pathos's harness timed ethos, logos and pathos on the same proofs (row 4). One
-number settled more than the argument had, which is the lesson of this page's
-drift: the rows with support are the ones about mechanisms somebody built and
-ran, and the argued rows are cheaper to write. Kairos plans its row in the same
-harness.
+**The measurement this page asked for was taken by somebody else** (row 4), and
+one number settled more than the argument had. That is the lesson of this
+page's drift: the rows with support are about mechanisms somebody built and
+ran, and the argued rows are cheaper to write.
+[What the work since has shown](#what-the-work-since-has-shown) records the rest.
 
 ## Maintaining this page
 
-**A project that launches stops being documented here.** Its description is
-deleted — not marked stale — and it documents itself at its source; what is left
-behind is one line saying where it went. Whatever argument this page was making
-*with* it stays, because the argument is what this page is for.
+**This page is about the arrangement, not the tools.** A tool appears here only
+for what it shows about the argument — a strength, a measurement, a fork. Its
+description belongs at its source, and proposed tools belong in
+[`tools.md`](tools.md).
 
 ## How the numbering works
 
@@ -66,11 +64,7 @@ Five schemes run through this document and nothing has said so until now:
 | **A–F** | the six coherent arrangements of the ecosystem |
 | **1–10, under *Open questions*** | what is unsettled. These are separate from the reasons and share their numbers, which is a wart |
 
-Named projects are not numbered. Elenchos, which does not exist, is registered
-in [`tools.md`](tools.md). The ones that have since been started are not on that
-page and document themselves at their sources; `pathos` and `iogos` are two of
-them, and their sections below are kept because the arguments they carry are
-still open.
+Projects are not numbered and are not described here.
 
 ## The question, put fairly
 
@@ -200,8 +194,8 @@ to be clever on human-written input, does not specialise in.
 
 We have no measurements of our own here, and would want some before leaning on
 this hard. It is the historical reason the arrangement exists, and the claim
-most worth testing — and Pathos, below, is an attempt to make it moot by
-building a checker that is fast *and* verified.
+most worth testing — or making moot with a checker that is fast *and*
+verified, which [has since been built](#what-the-work-since-has-shown).
 
 ## 5. Computation is expressible without being proved
 
@@ -229,7 +223,7 @@ gives you a Lean theorem about the *rules*, once, and then every proof that uses
 them for free.
 
 The word doing the work is *generated*, and it has never been tested against a
-target the compiler was not written for. Iogos, below, is that test.
+target the compiler was not written for. A second prover backend is that test.
 
 ## 7. Analyzability is a property you can design for
 
@@ -440,10 +434,9 @@ signature but do not edit it.
 **D, one checker.** Retire ethos from production and ship what logos proves. The
 cleanest story about trust, and it gives up the two-implementation cross-check
 that eudaimonia currently relies on. It was blocked on a measurement; the one
-since taken says logos itself is too slow on large proofs, and that pathos is
-not. Pathos and kairos remove the trade-off rather than measure it, and both
-now exist: pathos in Rust, and kairos, D's own candidate, generated from CPC
-in Lean and proved to accept only what logos accepts.
+since taken says logos itself is too slow on large proofs, but that a verified
+checker built for speed is not. Two such checkers now exist, so D's obstacle
+is no longer performance but the cross-check it gives up.
 
 **E, kernel and elaborator.** The LFSC-shaped alternative: a minimal core with a
 handful of rules, and CPC's rules as macro expansions checked against it, with
@@ -469,435 +462,53 @@ and what nothing else provides.
 
 ---
 
-# Three projects that change the picture, one of which does not exist
+# What the work since has shown
 
-**Elenchos** is a code name with no repository and no line of code. **Pathos is
-a repository**, recorded as a candidate, and left [`tools.md`](tools.md) on
-2026-11-24. **Iogos is a repository**, on an associate footing since 2026-09-17, and
-it left [`tools.md`](tools.md) the next day under the rule that a tool leaves
-that page when it exists. Five others named here have also **been started** and
-document themselves at their sources: **euthyna**, **noesis** and **hermeneia**
-in eudaimonia's tree, **mimesis** in eunoia's. **Kairos**, which this page never
-named, joined as a member on 2026-11-22 and is discussed under Pathos, whose
-bet it repeats in Lean.
+This account was written when most of the projects it named did not exist.
+Several do now. What matters here is what each did to the argument; each
+project documents itself at its source, and work still unbuilt is in
+[`tools.md`](tools.md).
 
-**The argument stays, the specification goes.** The started projects'
-descriptions have been deleted from this page and they are referred to below
-wherever they carry an argument. Pathos and Iogos keep sections rather than
-descriptions for that reason: what Pathos carries is the trade-off it has now
-dissolved, with kairos beside it, and what Iogos carries is the fork with noesis, which no repository
-existing has settled.
+**A verified checker can be fast** — reason 4, arrangement **D**, open question
+5. Two checkers, one in Rust translated to Lean and one written in Lean, now
+prove their `correct` sound against logos for the whole calculus, and one has
+been timed ahead of ethos on a real corpus. The trade-off reason 4 rested on was
+dissolved rather than measured. The rest of the argument is untouched: such a
+checker still takes the calculus as its input, so argument 1, the reference
+seam and the `.eos` question stand. If anything, an expensive verified checker
+is a case for the calculus as a stable interface — reason 3 with something at
+stake. Whether Rust or Lean costs less for an efficient verified checker is now
+a measurement waiting to be taken.
 
-The three are named here because the costs and open questions above are stated
-relative to what exists today, and each of these would move a different one. Writing down what they *would* change is also the cheapest way
-to notice which of today's arguments are about the arrangement and which are
-merely about its current state.
+**The reference seam can be verified on the Lean side** — claim 1, open
+question 2. One of those checkers checks assumptions against the `.smt2` input,
+with a proof, which was argument 1's sharpest point in favour of ethos.
 
-## Pathos — an efficient verified proof checker
+**A second prover is a second backend, so far only in form** — reason 6. The
+same signature compiles to Isabelle/HOL, but with no soundness proof. What the
+attempt exposes is a fork: one line of work moves the semantics *into* a
+prover, and a second backend needs it *outside* every prover. Both cannot hold
+in their strongest forms, and that is open question 3, still undecided.
 
-*Built, for the full CPC.* [The repository](https://github.com/daniel-larraz/pathos)
-holds `pathos`, a checker for CPC alone compiled by ethos's `rust-meta` stage.
-Its README, read at `4b480a3` on 2026-12-05, states a theorem proved with no
-`sorry`: when the compiled checker answers `correct`, the assumptions are
-unsatisfiable as logos defines it, with every one of the checker's 1,134
-programs proved. On 2026-11-24 the theorem covered only CpcMini, logos's
-five-rule calculus. Partial correctness only: `incorrect`, `incomplete` and
-non-termination carry no guarantee. The same repository has `pathos-eo`, a
-Rust replacement for ethos, which is not what is verified. What follows was
-written about what finishing would settle, and is now about what it has.
-It continues the line the ecosystem names itself along — ethos and logos are two
-of Aristotle's three modes of persuasion, and pathos is the third.
+**Generation manufactures its own oracles** — objection O6. Every generated
+checker is an independent second implementation for differential testing. A
+baseline fuzzer running across five checkers on 2026-12-04 found nothing
+against the generated ones. That is weak evidence that the second
+implementations are sound, and none yet that they find defects in the first.
 
-The ecosystem currently offers a choice between two half-answers: ethos is fast
-and unverified, and the generated Lean checker is verified and unmeasured. A
-checker that is both would not be a compromise between them; it would remove the
-question.
+**The template generalizes mechanically, not yet in its proofs** — reason 6.
+As read in September 2026, [eudaimonia](https://github.com/ajreynol/eudaimonia)
+builds a checker, regressions and documentation from any signature and
+semantics, and generates the correctness development only as stubs. Its own
+blocker, extracting the invariant core, is the seam arrangement **B** addresses
+from the other end. Two efforts reaching one boundary is the best evidence here
+that the boundary is real.
 
-**What it settles.** Reason 4 — machine-generated proofs are enormous, and the
-fragment is what makes checking them cheap — is the load-bearing argument for
-keeping a separate C++ checker in production, and open question 5 admitted that
-nobody had measured it. Pathos is an attempt to *dissolve* that trade-off rather
-than to measure it. It has landed, so:
-
-- arrangement **D** becomes viable, since its only stated blocker is the
-  measurement;
-- T3's cost list shrinks to the reference check and the cross-check, both of
-  which are addressable on their own;
-- the trusted base becomes the Lean kernel, the front end, the translation from
-  Rust to Lean (Charon and Aeneas), the stated assumptions about the number
-  library, the Rust toolchain and the statement, rather than a C++ program about
-  which nothing is proved.
-
-**What it does not settle.** A verified checker still checks *a calculus*, so the
-signature and its semantics remain its inputs, and argument 1, the reference
-seam and the `.eos` question are all untouched. Pathos is orthogonal to
-arrangements **B** and **C** — which is worth saying, because "we are building a
-verified checker" is easily heard as "the rest is settled", and it is not.
-
-**Where the difficulty sits.** Efficiency in a verified setting comes from the
-data structures whose invariants are the hard part of the proof: hash consing,
-term sharing, mutable state, and the tricks that make matching cheap. That is
-the reason "efficient" and "verified" have historically been alternatives, and
-it is where the work would go.
-
-**Kairos takes the same bet in Lean.** [Its repository](https://github.com/ajreynol/kairos),
-as the [glossary](../../../docs/glossary.md#kairos) records it on 2026-11-22,
-holds a CPC checker generated from CPC by its own `ethos-eoc` stage, with
-hash-consed terms and cached side conditions, and a machine-checked proof that
-it accepts only what logos accepts, for all 616 of CPC's rules with Lean's
-standard axioms only. By 2026-12-04, its README says, it also has an
-executable, `lake exe kairos`, reading proofs with logos's parser. Its trusted
-base leaves out pathos's Rust-to-Lean translation and Rust toolchain, at the
-cost of whatever speed compiled Lean gives up. It also does what logos does
-not: `--reference` checks the assumptions against the `.smt2` input, with a
-proof that an accepted assumption is an assertion — the seam of argument 1,
-verified on the Lean side. **Two attempts at the same artifact are the
-comparison this section lacked.** Kairos plans to run pathos's harness. Once
-both checkers are timed on the same proofs, the question of whether Rust or
-Lean costs less for an efficient verified checker becomes a measurement. On
-2026-12-04 anoieu fuzzed both, with `pathos-eo`, beside ethos and logos (about
-31,000 cases). It found nothing against the three, and kairos said `correct`
-only where logos did.
-
-**And a consequence for this argument.** A verified checker is an expensive
-artifact, and expensive artifacts want a stable interface to be built against.
-That is a point *for* the calculus as a fixed input — reason 3, restated with
-something concrete at stake.
-
-## Iogos — logos in a second proof assistant
-
-*The name is `logos` with its initial swapped: the **L** of Lean for the **I** of
-Isabelle. It is the one joke in the register and it earns its place, because the
-whole of the project's scope is in the substitution — everything else stays the
-same, and that is exactly the claim being tested.*
-
-*Started, and a long way from done.* An Isabelle/HOL backend for `ethos-eoc`,
-and the logos development redone against it: the same calculus, the same
-semantics and the same soundness argument, carried by a second kernel. The
-repository exists and holds a generated checker; its own front page says there
-is **no soundness proof** and that nothing in it should be relied on. So what
-follows is still about what the project would establish, not about what it
-has.
-
-**What it tests.** Reason 6 — the Lean side is generated rather than chosen — is
-what lets the arrangement claim a proof-assistant justification as a derived
-artifact rather than as a second project. Iogos is the falsification test for
-that claim, and it is eudaimonia's test on the other axis: eudaimonia asks
-whether a second calculus is a second pair of files, iogos asks whether a second
-prover is a second backend. The two answers are independent, and neither is
-known.
-
-**What it buys if it works.**
-
-- *Two kernels.* A calculus sound in Lean and in Isabelle rests on neither
-  prover's kernel, library conventions or embedding in particular. For an
-  ecosystem whose whole pitch is trust, a second independently elaborated
-  development is a larger increment than any one proof in either.
-- *It makes the semantics prover-neutral by force.* Today `.eos` leaks its
-  target: a termination measure is carried as literal Lean text inside a
-  semantics file, and anoieu's analyzer has a check for one that names a program no
-  longer there ([TRI0007](https://github.com/ajreynol/anoieu/blob/main/anoieu_analyzer/checks.md#tri0007)) because nothing else compares
-  them. A second backend cannot be built without separating what the semantics
-  says from how Lean says it — the boundary noesis has to draw, arrived at from
-  a third direction.
-- *A second consumer of the semantics.* Not the second *producer* objection O5
-  asks for, but the first consumer that is not downstream of Lean, which is the
-  half of the interchange claim that has never been exercised.
-- *A route to arrangement D with precedent.* Extracting a checker from an
-  Isabelle development into SML is a well-travelled path — CeTA, the certified
-  termination-proof checker, is the closest analogue in another community —
-  which puts iogos adjacent to Pathos rather than orthogonal to it.
-
-**Where it pulls against noesis, which is the part worth writing down.** Noesis
-moves the authoritative semantics *into* a prover. Iogos needs it *outside*
-every prover. Both cannot hold in their strongest forms. If `.eos` becomes Lean
-definitions, a second prover reads either a translation of them — trusted and
-unverified, which is the kind of seam this document exists to complain about —
-or nothing, and iogos becomes a rewrite rather than a backend. If the semantics
-stays a prover-neutral description, objection O2 stands and noesis is not
-available. That is a sharper form of open question 3 than the way it is asked
-there, and it wants deciding before either project is started rather than after.
-
-**Where the difficulty sits.** Eunoia's types are dependent where SMT-LIB's are
-— `concat : (-> (BitVec n) (BitVec m) (BitVec (eo::add n m)))` is an ordinary
-declaration in CPC — and a Lean embedding can follow that shape directly.
-Isabelle/HOL cannot: widths would become fields with well-formedness side
-conditions carried through every operation, which is not a translation of logos
-but a redesign of the part of it that is hardest to get right. The rest is more
-tractable than it looks — several hundred near-identical per-rule obligations are
-the workload Isabelle's automation was built for, and if they go through easily that
-is itself a measurement about how much of the development is boilerplate.
-
-## Elenchos — differential fuzzing as a derived artifact
-
-*A code name, for work not yet started.* ἔλεγχος is cross-examination: the
-Socratic move of testing a claim by producing the case where it fails, which is
-what a differential fuzzer does to two checkers that claim to agree.
-
-Elenchos would be a research-quality fuzzer for the ecosystem's checkers, and
-the reason it belongs in this document rather than in a tool's issue tracker is
-the observation it rests on: **this arrangement manufactures its own second
-implementation.** Reason 6 says the Lean side is generated. A generated checker
-is also an *independent* checker — different language, different author,
-different bugs — so every calculus the pipeline compiles arrives with an oracle
-attached, and differential testing gets cheaper the more the ecosystem invests
-in generation rather than more expensive. Nothing in either column has tested
-that.
-
-**What a research-quality version has that a baseline does not.**
-
-- *Coverage guidance.* Instrumented builds of each checker, a corpus that grows
-  toward what has not been executed, and a scheduler. This is the difference
-  between reaching the parser and reaching the program evaluator.
-- *A generator that produces proofs which should be accepted.* Random Eunoia
-  bounces off the front end; a generator that builds a derivation *from the
-  calculus* — assembling steps whose premises it has already produced — makes
-  "refused" the finding rather than the default, which is the only way to
-  exercise a rule's side conditions at all.
-- *A soundness oracle that needs no reference checker.* Take an assumption set a
-  solver reports satisfiable, and no checker may accept a refutation of it. That
-  is a defect claim about a single checker, and it is the one class of finding
-  this ecosystem most needs a tool for and least has one.
-- *The semantics as the oracle.* `.eos`, or the Lean model behind it, says what
-  a rule may conclude. A fuzzer that consults it is checking a checker against
-  the specification rather than against another checker, and the two answers
-  differ exactly where the specification is the thing that is wrong.
-- *Metamorphic relations with content.* A proof and its `eo::define`-inlined
-  form; a signature and its desugared form; a rule and the Lean lemma
-  `ethos-eoc` compiles it into. The last is the interesting one, because it is a
-  relation between two halves of the pipeline rather than within one.
-
-**What it would settle.** O6 says two implementations is a choice rather than a
-consequence, and the reply from the generation column has always been that the
-second one is close to free. Elenchos is the test of the other half of that
-claim — whether the free second implementation is *worth having*, measured in
-defects it finds in the first. If a generated checker turns out to be a good
-oracle for a hand-written one, that is an argument for generation which has
-nothing to do with soundness proofs and which nobody has made. If it turns out
-that the two fail in the same places, because the compiler inherited the
-checker's reading of the language, that is a much more uncomfortable result and
-worth knowing.
-
-**Where the difficulty sits.** A differential finding is unattributed by
-construction: the tool says the two answers differ and cannot say which is
-wrong, so every finding costs a person's judgement before it can be filed. The
-generated checker is also not independent in the way the argument wants — it
-comes from a compiler that reads the same signature, and a bug in the shared
-reading is invisible to both. Deciding how much independence the pipeline
-actually buys is part of the project rather than an assumption behind it. And
-the expensive half — instrumentation, a corpus, a scheduler — pays only if the
-cheap half has stopped paying, which is an empirical question about a specific
-checker at a specific time.
-
-**What exists today.** The baseline is anoieu's
-[`fuzzing.md`](https://github.com/ajreynol/anoieu/blob/main/anoieu_fuzz/fuzzing.md):
-grammar-directed generation, a mutated seed corpus, verdict-level oracles and no
-instrumentation — deliberately the floor, which makes *research-quality* a
-measurable claim. The premise has meanwhile been borne out three times over:
-pathos and kairos are generated checkers, and on 2026-12-04 anoieu ran about
-31,000 cases across them, `pathos-eo`, ethos and logos. It found nothing against
-the three new checkers and one ethos segfault, fixed in ethos #307 — some
-evidence on O6's question, from the floor rather than a research tool.
-
-## What the six mean for the argument above
-
-*Six were named and three are described above; `euthyna`, `noesis` and
-`hermeneia` are documented at their sources now. They stay in this section
-because the argument still turns on them.*
-
-
-Two of the cost columns are dated rather than wrong. Arrangement **D** was
-blocked on a measurement that Pathos has since replaced with an artifact, and a
-measurement besides, and reason 4's folklore status matters much less now that
-the trade-off it rests on has been dissolved twice.
-
-They do not point the same way, which is worth being explicit about. Pathos
-improves the *checker* and touches nothing else. Elenchos improves nothing and
-takes the arrangement's own by-product — a generated second checker — as an
-instrument for testing the first, which is the only one of the six that would
-pay for the generation column in a currency other than trust. Hermeneia makes
-the semantics question more consequential — and is easier the more of the
-semantics lives in Lean. Euthyna changes nothing about the arrangement at all:
-it takes the largest artifact in it as a subject, and would be the first attempt
-to say what the generated half would have to look like for a person to maintain
-it. And noesis and iogos both move where the semantics is *defined*, in opposite
-directions: into a prover, or out of every prover. A team with effort for one
-project is choosing between making the arrangement's weakest artifact strong,
-turning its by-product into an instrument, making its strongest artifact reach
-further, making its largest one tractable, and settling where the semantics
-lives — and only the last of those is a fork rather than an increment.
-
-What all six share — the three above and the three that have launched — is that
-they are expensive things built *against* the signature and the proof format, and each one that gets built raises the cost of
-moving those. That is an argument for settling questions 1 and 3 — where the
-calculus is defined, and whether `.eos` should be Lean — before rather than
-after. Noesis and iogos are the two that would settle question 3 instead of
-accruing against it, which is the argument for doing one of them first, and for
-deciding which one before either is started. Noesis started without that
-decision having been made.
-
-**Telos, which none of the six anticipated, has added to that cost on one
-side.** Recorded as a member with its own repository on 2026-11-14, it began
-as a research child of eschaton and now holds Lean ports of cvc5's rewriter and preprocessing passes, each step a CPC rule checked by
-logos or a method proved equivalent to one under logos's semantics. That is a
-second expensive artifact built against the semantics *as Lean defines it*,
-which strengthens arrangement **B** in practice before anybody has decided it in
-principle, and makes question 3 dearer to answer the other way.
-
----
-
-# Three proposals for concrete deliverables
-
-The first two were recorded at the maintainer's request on **2026-09-21**, the
-third on **2026-12-05**. These are proposed tools, with candidate names and a
-first deliverable; none has been started or assigned a home. Their priority is in [the tool register](tools.md).
-The names were checked against the glossary and available neighboring trees;
-the suggestions reserve nothing.
-
-## Bebaiosis — checking SAT witnesses
-
-**The artifact and its consumer.** A verified checker takes a formula and a
-supplied assignment and establishes that the assignment satisfies it. Solver
-developers and tools consuming SAT answers could use it independently of the
-solver that found the assignment. Start with an explicitly enumerated
-quantifier-free Boolean/bit-vector fragment, an executable evaluator and a Lean
-theorem relating acceptance to satisfaction. Correct witnesses, deliberately
-corrupted ones and unsupported inputs form the first demonstration.
-
-Logos's [model semantics](https://github.com/cvc5/logos/blob/main/Cpc/SmtModel.lean)
-is a starting point to investigate, not an existing executable witness checker.
-The theorem must state whether it concerns parsed terms or input bytes, and
-which decoding remains trusted. Missing assignments and unsupported constructs
-must not become successful checks. Quantifiers, arrays and general function
-models are outside the first version. This checks a supplied witness; it does
-not search for one or establish UNSAT when that witness fails.
-
-[External model validation](https://smt-comp.github.io/2024/model_validation/)
-already has practical consumers. The question here is whether a small verified
-checker can serve a useful fragment at acceptable cost. It could also give
-elenchos evidence of satisfiability for its proposed soundness oracle, provided
-the formula and semantics match those of the refutation being tested. If the
-first fragment cannot serve a real SAT-producing workload, expand or reconsider
-the scope before adding more formalization.
-
-| candidate | fit | likely misreading or cost |
-| --- | --- | --- |
-| **`bebaiosis`** | Greek βεβαίωσις, “confirmation” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/headword/%CE%B2%CE%B5%CE%B2%CE%B1%CE%AF%CF%89%CF%83%CE%B9%CF%82/)): confirms a SAT answer by checking its witness. Preferred Greek candidate. | Could suggest unrestricted assurance; the fragment and theorem boundary must accompany the claim. |
-| **`sat-witness`** | Directly names the evidence being checked; easiest to recognize at a command line. | Could be mistaken for a witness generator; describe it as a checker. |
-
-## Aphairesis — reducing CPC proofs
-
-**The artifact and its consumer.** A delta-debugger takes a CPC proof and an
-interestingness command, then produces a smaller file on which that command
-still confirms the selected behavior. Ethos and Logos developers, and anoieu's
-triage, could consume the reproducer and its replay command. This is the
-maintainer's refinement of the proof-failure-debugger idea: reduction is the
-deliverable, without requiring an explanation of the cause.
-
-**There is already a baseline.** Anoieu's
-[`shrink` command](https://github.com/ajreynol/anoieu/blob/main/anoieu_fuzz/fuzzing.md#the-other-commands)
-reduces a supplied case; its implementation deletes commands and simplifies
-term fragments while preserving a finding bucket. The proposed increment is
-CPC-aware reduction over step dependencies, declarations, shared terms and
-assumption scopes, with a user-supplied reproduction predicate. ddSMT reduces
-SMT-LIB solver inputs; this tool's subject is the emitted CPC proof.
-
-First delivery: reduce several real proofs preserving a chosen crash or the
-direction of a checker disagreement, and compare resulting size and replay
-cost with anoieu's shrinker. A proof-level failure should keep reaching that
-stage rather than shrink into an unrelated parse error; parser failures can
-have their own predicates. Timeout predicates need repeated confirmation.
-Keep the original input and checker/signature revisions alongside the result.
-Reduction need not preserve the proof's conclusion unless the predicate
-requires it, and claims neither a globally smallest case nor a diagnosis.
-If CPC structure does not improve the results, extending the existing shrinker
-may be enough; a separate repository remains an open question.
-
-| candidate | fit | likely misreading or cost |
-| --- | --- | --- |
-| **`aphairesis`** | Greek ἀφαίρεσις, “taking away” or “removal” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n18100/)): removes proof material while preserving the chosen behavior. Preferred Greek candidate. | Could suggest ordinary proof compression; the target is a reproducer, which may be an invalid proof. |
-| **`ddcpc`** | “Delta-debugging CPC” names the operation and format directly, following ddSMT's descriptive pattern. | May imply affiliation with ddSMT, which is not proposed; less distinctive as a project name. |
-
-## Eikon — a faithful port of cvc5 to Rust
-
-**The artifact and its consumer.** A Rust SMT solver that reproduces a pinned
-revision of cvc5: the same verdicts, the same models and the same CPC proofs on
-the same inputs and options, built a slice at a time and kept equal to cvc5 by
-differential testing. Its consumers would be whoever wants cvc5's behaviour in a
-memory-safe implementation, and — through the Charon and Aeneas route pathos
-already uses — whoever wants solver code translated into Lean to reason about.
-It is the ecosystem's work and not a request of the cvc5 project, which the
-ecosystem asks for nothing; like cvc6, it would not be an announced successor.
-
-**Where it sits among its neighbours.** Three positions now exist on what to
-do with cvc5's accumulated design. [cvc6](../../../docs/glossary.md#cvc6) keeps
-all of it, in C++, and bets on automating its upkeep; nothing is built.
-[telos](../../../docs/glossary.md#telos) re-derives selected parts in Lean with
-proofs, and does not try to reproduce the rest. Eikon keeps the design and
-changes the material: everything, faithfully, in Rust, proved about nothing at
-first. It is the solver-scale version of `pathos-eo`, which did the same to
-ethos, and it reopens at solver scale the fork pathos and kairos are testing at
-checker scale — whether Rust translated to Lean or Lean written directly is
-the cheaper road to verified code.
-
-**What it does not settle.** None of the account's numbered objections: they
-are about how proofs are checked, and Eikon is a producer. A faithful port
-emits the proofs cvc5 emits, so it is not an independent second producer of
-CPC and tests no checker that cvc5 does not already test. Memory safety is not
-soundness; a port is exactly as right as the original, plus its own mistakes.
-
-**Where the difficulty sits.** Scale — about half a million lines of C++ under
-`src/` in a local checkout at `d259ad8`, counted on 2026-12-05 — and a design
-built on shared, reference-counted terms, backtracking context-dependent state
-and mutual references between theory solvers, none of which Rust's ownership
-model accepts without restructuring that strains *faithful*. Upstream keeps
-moving, so the port has cvc6's rate problem in a different form: **it dies if
-porting does not outrun upstream change.** And *faithful* has to be defined
-before anything can be checked against it — matching verdicts is far cheaper
-than matching proofs byte for byte, and the choice decides the project.
-
-First delivery: the term layer, a parser and one theory's rewriter, agreeing
-with cvc5 on the same inputs and timed against it, plus a comparison with
-telos's Lean port of the same rewriter, so that one component exists in all
-three languages. If that slice cannot be made faithful at acceptable effort,
-the full port cannot either, and that is the answer. Whether the work needs a
-repository of its own is open, and its vision is not yet written.
-
-| candidate | fit | likely misreading or cost |
-| --- | --- | --- |
-| **`eikon`** | Greek εἰκών, “likeness” or “image”: the same solver rendered in another material, as a portrait is the same face in paint. Preferred Greek candidate, as the maintainer suggested it. | Platonic usage makes an εἰκών an inferior copy, which is the risk rather than the aim; it also neighbours **mimesis**, “imitation,” already in use in eunoia for teaching signatures, and reads as *icon* in English. |
-| **`cvc5-rs`** | Names the original and the language in the common Rust naming convention; unmistakable at a command line. | Reads as the cvc5 project's own Rust binding or port, which it is not — the misreading cvc6's charter already has to disclaim. |
-
----
-
-# What eudaimonia says about all this
-
-[eudaimonia](https://github.com/ajreynol/eudaimonia) is the arrangement with the
-calculus taken out: bring a signature and a semantics, get a Lake project with a
-checker, proofs, regressions and documentation. It tests `ethos-eoc`'s claim
-that *a second calculus is a second pair of files*. As read in September 2026,
-the mechanical pipeline generalized — building, regenerating while keeping
-hand-written proofs, a `--check` mode, and ethos cross-checked against the
-generated checker — and the correctness development did not: proofs were
-generated as stubs.
-
-**What it buys the argument.** The signature is the input that gets reused
-across calculi, which is the structural case for the `.eo` layer. It is a
-second consumer of the format, the weaker half of reason 3's interchange claim.
-And it keeps two implementations on purpose, the asset arrangement **D** would
-delete.
-
-**What it reveals about the cost.** Its signature contract is checked after
-generation, against what the compiler emitted rather than what the author wrote.
-Its calculus profile has answers declared rather than verified: `SmtValueOrder`
-is identical between `Cpc` and `CpcMini` whatever the signature says, and a
-three-constant example carried 15% generated machinery it could not use. Pieces
-of the template are fixed where the claim says they are derived.
-
-**What it points at.** Its own blocker is to *"extract the invariant core"* —
-what is calculus-independent and what a signature contributes. That is the seam
-arrangement **B** addresses from the other end, and two independent efforts
-reaching one boundary is the best evidence here that the boundary is real.
+**Investment is accruing on the Lean side** — question 3. Verified rewriting is
+now being built against logos's Lean semantics, and every such artifact makes
+moving the semantics out of Lean dearer. Each expensive thing built against the
+signature and its semantics raises the cost of changing them, which argues for
+settling questions 1 and 3 before more is built rather than after.
 
 ---
 
@@ -961,12 +572,10 @@ is something a type system would have given for nothing.
 4. **Where is the line between a rule and a side condition?** Every computation
    moved into a program is work not proved, and work whose meaning must be
    modelled somewhere.
-5. **How much does the fast checker actually buy?** Measured once, in pathos's
-   documents on 2026-11-18: ethos is far ahead of logos on large proofs and
-   behind the verified `pathos`. With pathos and kairos both proved, the
-   question has become the one this item predicted: not "which of the two do
-   we keep" but whether a verified checker can replace ethos. One run on one
-   machine is not yet an answer to that.
+5. **How much does the fast checker actually buy?** Measured once: ethos is far
+   ahead of the generated Lean checker on large proofs, and behind a verified
+   checker built for speed. The question has become whether a verified checker
+   can replace ethos, and one run on one machine does not answer it.
 6. **Was the kernel-and-elaborator arrangement (E) rejected, or just left
    behind?** The ecosystem came from LFSC; the reasons for moving away from a
    tiny kernel with expandable rules are worth writing down while people still
@@ -986,19 +595,19 @@ is something a type system would have given for nothing.
 # What would change our minds
 
 - **A measurement** showing the generated Lean checker is fast enough on
-  solver-scale proofs, or **a verified checker that is fast by construction**
-  (Pathos). Reason 4 goes, and with it much of the case for a separate C++
-  checker. **The second has happened**, twice: pathos is proved and timed
-  ahead of ethos on one corpus, and kairos is proved and runs. What is left
-  for ethos is the reference check, which kairos now also does with a proof,
-  the cross-check, and the edit loop. This page has not yet changed its mind
+  solver-scale proofs, or **a verified checker that is fast by construction**.
+  Reason 4 goes, and with it much of the case for a separate C++ checker.
+  **The second has happened**, twice (see
+  [what the work since has shown](#what-the-work-since-has-shown)). What is
+  left for ethos is the reference check, which one verified checker now also
+  does with a proof, the cross-check, and the edit loop. This page has not yet changed its mind
   to match, which is the part a reader should push on.
-- **Hermeneia: a correspondence between the embedded semantics and Lean's own
+- **A correspondence between the embedded semantics and Lean's own
   logic.** The
   arrangement would then have a consumer that is a proof rather than a checker,
   which is a kind of consumer it has never had, and objection O5 would need
   rewriting.
-- **Noesis: the semantics and the compiler in Lean, with the signature left
+- **The semantics and the compiler in Lean, with the signature left
   alone.** Objections O2, O3 and O6 would be answered by moving rather than by
   defending, and if that half moves cleanly the case for keeping the other half
   has to stand on argument 1 by itself.
@@ -1008,7 +617,7 @@ is something a type system would have given for nothing.
 - **A Lean-side calculus definition** from which the fast checker is generated as
   well as the soundness development, without losing readability for the people
   who maintain the signature. Reason 6 inverts.
-- **Iogos turning out to be a rewrite rather than a backend.** If a second
+- **A second prover backend turning out to be a rewrite.** If a second
   proof assistant cannot be reached without redoing the semantics by hand, then
   reason 6's *generated* is doing less work than it claims, and the Lean
   development is a project the arrangement carries rather than a by-product it
