@@ -279,10 +279,16 @@ autonomous agents. An intention recorded in a page; nothing is built.
 [Charter](https://github.com/ajreynol/eschaton/blob/main/tools/hawkeye/README.md).
 
 <a id="hermeneia"></a>
-**hermeneia** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
-The study of how results about embedded [SMT-LIB](#smt-lib) formulas can become
-statements in [Lean](#lean)’s own logic. From Greek ἑρμηνεία, “interpretation.”
-[Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/hermeneia/README.md).
+**hermeneia** (Eunoia member; *proper noun*): Lean tactics that prove goals
+with an SMT solver whose answer is checked against [logos](#logos)’s verified
+semantics of [SMT-LIB](#smt-lib), by two routes sharing one bridge into
+[Lean](#lean): running [telos](#telos) inside Lean, or checking [cvc5](#cvc5)’s
+CPC proof with [kairos](#kairos). Each proof trusts the Lean compiler through
+one `native_decide`, and coverage is quantifier-free integer and Boolean goals
+with uninterpreted functions; a research prototype. It began as a research
+child project of [eudaimonia](#eudaimonia). From Greek ἑρμηνεία,
+“interpretation.”
+[Repository](https://github.com/ajreynol/hermeneia).
 
 <a id="heuresis"></a>
 **heuresis** (Eunoia child project of [tachyon](#tachyon); *proper noun*): The

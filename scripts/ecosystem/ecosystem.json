@@ -386,6 +386,16 @@
     "short": "Fast CPC proof checker in Lean, proven to refine Logos",
     "what": "a fast CPC proof checker in Lean 4, generated from CPC by its own ethos-eoc stage, with hash-consed terms and cached side conditions, and a machine-checked proof that it accepts only what Logos accepts, so it inherits Logos's soundness and adds nothing to what must be trusted; an experiment comparing Lean with Pathos's Rust for this kind of checker"
   },
+  "hermeneia": {
+    "status": "member",
+    "joined": "kanon f7bc092",
+    "repo": "hermeneia",
+    "url": "https://github.com/ajreynol/hermeneia",
+    "vetted": "2026-12-05",
+    "why": "README declares membership and configures anoieu's policy contract 1 at 6ecb5ec, and still does at be2deb8, where the policy check passes; previously a research child of eudaimonia, now its own repository",
+    "short": "Lean SMT tactics checked against Logos's SMT-LIB semantics",
+    "what": "Lean tactics that prove goals with an SMT solver whose answer is checked against Logos's verified SMT-LIB semantics, by two routes sharing one bridge into Lean: running telos inside Lean, or checking cvc5's CPC proof with kairos; compared with lean-smt, each proof trusts one native_decide, and coverage is quantifier-free Int, Nat and Bool with uninterpreted functions; a research prototype"
+  },
   "epikrisis": {
     "status": "member",
     "joined": "anoieu dbb9337",
@@ -500,13 +510,6 @@
     "path": "tools/noesis",
     "short": "Researches a verified Eunoia-to-Lean compiler",
     "what": "research toward a verified Eunoia-to-Lean compiler, with explicit preservation claims for each pass"
-  },
-  "hermeneia": {
-    "status": "child",
-    "parent": "eudaimonia",
-    "path": "tools/hermeneia",
-    "short": "Connects embedded SMT-LIB semantics to Lean's logic",
-    "what": "researches correspondence definitions and lemmas that carry checked refutations from embedded SMT-LIB semantics into native Lean propositions"
   },
   "mimesis": {
     "status": "child",
