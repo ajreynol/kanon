@@ -82,7 +82,7 @@ measured.** That belongs at the top.
 | **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | `iogos` — a second prover — which **now exists** as an associate repository, vetted 2026-09-17: an Isabelle/HOL checker compiled from the same CPC signature, whose own front page warns it is a research scaffold with no soundness proof. So the independence claim is being tested rather than untestable, and until that development says something, "generated rather than chosen" is still a fact about one backend |
 | **O2 — the `.eos` layer is the tell** | **Argued, and conceded**: this is where the arrangement's own case is weakest, and the document says so | `noesis`, now a child project in eudaimonia and not yet landed |
 | **arrangements A–F** | **Laid out fairly. None costed.** No estimate of what moving to any of them would take | any one of them costed by somebody who would have to do it |
-| **the named projects** | **One does not exist** — elenchos. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
+| **the named projects** | **One does not exist** — elenchos. Two that ynoia did not name now bear on them: **kairos**, recorded as a member on 2026-11-22, makes pathos's bet in Lean, and **telos**, recorded as a member on 2026-11-14, builds verified rewriting against logos's semantics. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
 
 ### The one measurement that is runnable today
 
@@ -509,8 +509,10 @@ signature but do not edit it.
 **D, one checker.** Retire ethos from production and ship what logos proves. The
 cleanest story about trust, blocked on a measurement nobody has taken, and it
 gives up the two-implementation cross-check that eudaimonia currently relies on.
-Pathos is the project that would unblock it — not by taking the measurement but
-by removing the trade-off it measures.
+Pathos and kairos are the projects that would unblock it — not by taking the
+measurement but by removing the trade-off it measures. Kairos is D's own
+candidate: a fast checker generated from CPC, in Lean, proved to accept only
+what logos accepts.
 
 **E, kernel and elaborator.** The LFSC-shaped alternative: a minimal core with a
 handful of rules, and CPC's rules as macro expansions checked against it, with
@@ -544,7 +546,9 @@ a repository**, recorded as a candidate, and left [`tools.md`](tools.md) on
 it left [`tools.md`](tools.md) the next day under the rule that a tool leaves
 that page when it exists. Five others named here have also **been started** and
 document themselves at their sources: **euthyna**, **noesis** and **hermeneia**
-in eudaimonia's tree, **mimesis** in eunoia's.
+in eudaimonia's tree, **mimesis** in eunoia's. **Kairos**, which this page never
+named, joined as a member on 2026-11-22 and is discussed under Pathos, whose
+bet it repeats in Lean.
 
 **The argument stays, the specification goes.** The started projects'
 descriptions have been deleted from this page and they are referred to below
@@ -603,6 +607,18 @@ data structures whose invariants are the hard part of the proof: hash consing,
 term sharing, mutable state, and the tricks that make matching cheap. That is
 the reason "efficient" and "verified" have historically been alternatives, and
 it is where the work would go.
+
+**Kairos takes the same bet in Lean.** [Its repository](https://github.com/ajreynol/kairos),
+as the [glossary](../../../docs/glossary.md#kairos) records it on 2026-11-22,
+holds a CPC checker generated from CPC by its own `ethos-eoc` stage, with
+hash-consed terms and cached side conditions, and a machine-checked proof that
+it accepts only what logos accepts. It covers all of CPC's rules, but has no
+parser or executable yet, so it cannot yet be timed. Its trusted base would
+leave out pathos's Rust-to-Lean translation and Rust toolchain, at the cost of
+whatever speed compiled Lean gives up. **Two attempts at the same artifact are
+the comparison this section lacked:** once both run on the same proofs, which of
+Rust and Lean pays for efficiency in a verified checker becomes a measurement
+rather than an argument, and so does reason 4.
 
 **And a consequence for this argument.** A verified checker is an expensive
 artifact, and expensive artifacts want a stable interface to be built against.
@@ -778,13 +794,21 @@ accruing against it, which is the argument for doing one of them first, and for
 deciding which one before either is started. Noesis started without that
 decision having been made.
 
+**Telos, which none of the six anticipated, has added to that cost on one
+side.** Recorded as a member with its own repository on 2026-11-14, it began
+as a research child of eschaton and now holds Lean ports of cvc5's rewriter and preprocessing passes, each step a CPC rule checked by
+logos or a method proved equivalent to one under logos's semantics. That is a
+second expensive artifact built against the semantics *as Lean defines it*,
+which strengthens arrangement **B** in practice before anybody has decided it in
+principle, and makes question 3 dearer to answer the other way.
+
 ---
 
-# Two proposals for concrete deliverables
+# Three proposals for concrete deliverables
 
-Recorded at the maintainer's request on **2026-09-21**. These are proposed
-tools, with candidate names and a first deliverable; neither has been started
-or assigned a home. Their priority is in [the tool register](tools.md).
+The first two were recorded at the maintainer's request on **2026-09-21**, the
+third on **2026-12-05**. These are proposed tools, with candidate names and a
+first deliverable; none has been started or assigned a home. Their priority is in [the tool register](tools.md).
 The names were checked against the glossary and available neighboring trees;
 the suggestions reserve nothing.
 
@@ -851,6 +875,56 @@ may be enough; a separate repository remains an open question.
 | --- | --- | --- |
 | **`aphairesis`** | Greek ἀφαίρεσις, “taking away” or “removal” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n18100/)): removes proof material while preserving the chosen behavior. Preferred Greek candidate. | Could suggest ordinary proof compression; the target is a reproducer, which may be an invalid proof. |
 | **`ddcpc`** | “Delta-debugging CPC” names the operation and format directly, following ddSMT's descriptive pattern. | May imply affiliation with ddSMT, which is not proposed; less distinctive as a project name. |
+
+## Eikon — a faithful port of cvc5 to Rust
+
+**The artifact and its consumer.** A Rust SMT solver that reproduces a pinned
+revision of cvc5: the same verdicts, the same models and the same CPC proofs on
+the same inputs and options, built a slice at a time and kept equal to cvc5 by
+differential testing. Its consumers would be whoever wants cvc5's behaviour in a
+memory-safe implementation, and — through the Charon and Aeneas route pathos
+already uses — whoever wants solver code translated into Lean to reason about.
+It is the ecosystem's work and not a request of the cvc5 project, which the
+ecosystem asks for nothing; like cvc6, it would not be an announced successor.
+
+**Where it sits among its neighbours.** Three positions now exist on what to
+do with cvc5's accumulated design. [cvc6](../../../docs/glossary.md#cvc6) keeps
+all of it, in C++, and bets on automating its upkeep; nothing is built.
+[telos](../../../docs/glossary.md#telos) re-derives selected parts in Lean with
+proofs, and does not try to reproduce the rest. Eikon keeps the design and
+changes the material: everything, faithfully, in Rust, proved about nothing at
+first. It is the solver-scale version of `pathos-eo`, which did the same to
+ethos, and it reopens at solver scale the fork pathos and kairos are testing at
+checker scale — whether Rust translated to Lean or Lean written directly is
+the cheaper road to verified code.
+
+**What it does not settle.** None of the account's numbered objections: they
+are about how proofs are checked, and Eikon is a producer. A faithful port
+emits the proofs cvc5 emits, so it is not an independent second producer of
+CPC and tests no checker that cvc5 does not already test. Memory safety is not
+soundness; a port is exactly as right as the original, plus its own mistakes.
+
+**Where the difficulty sits.** Scale — about half a million lines of C++ under
+`src/` in a local checkout at `d259ad8`, counted on 2026-12-05 — and a design
+built on shared, reference-counted terms, backtracking context-dependent state
+and mutual references between theory solvers, none of which Rust's ownership
+model accepts without restructuring that strains *faithful*. Upstream keeps
+moving, so the port has cvc6's rate problem in a different form: **it dies if
+porting does not outrun upstream change.** And *faithful* has to be defined
+before anything can be checked against it — matching verdicts is far cheaper
+than matching proofs byte for byte, and the choice decides the project.
+
+First delivery: the term layer, a parser and one theory's rewriter, agreeing
+with cvc5 on the same inputs and timed against it, plus a comparison with
+telos's Lean port of the same rewriter, so that one component exists in all
+three languages. If that slice cannot be made faithful at acceptable effort,
+the full port cannot either, and that is the answer. Whether the work needs a
+repository of its own is open, and its vision is not yet written.
+
+| candidate | fit | likely misreading or cost |
+| --- | --- | --- |
+| **`eikon`** | Greek εἰκών, “likeness” or “image”: the same solver rendered in another material, as a portrait is the same face in paint. Preferred Greek candidate, as the maintainer suggested it. | Platonic usage makes an εἰκών an inferior copy, which is the risk rather than the aim; it also neighbours **mimesis**, “imitation,” already in use in eunoia for teaching signatures, and reads as *icon* in English. |
+| **`cvc5-rs`** | Names the original and the language in the common Rust naming convention; unmistakable at a command line. | Reads as the cvc5 project's own Rust binding or port, which it is not — the misreading cvc6's charter already has to disclaim. |
 
 ---
 

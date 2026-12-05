@@ -13,8 +13,9 @@ Its written arguments and project reviews serve the ecosystem. Kanon carries it 
 [`ecosystem.json`](../../scripts/ecosystem/ecosystem.json) and
 `scripts/eo_status_audit` lists it among the advertised children.
 
-This project is tied to the presidency: when the office changes hands, ynoia
-moves with its work and roles to the repository that holds the presidency.
+This project is tied to the presidency, which kanon has held as a standing
+office since 2026-12-04. If a person moves the office, ynoia moves with it, under
+[LAW 3.2](../../docs/laws.md#law-32--transferring-presidential-roles-and-child-projects).
 
 ## The question
 
@@ -95,6 +96,19 @@ The boundary matters more than the goals, so it is stated first.
   checker, is a different question with a different child project.
 
 ## Status
+
+**Brought up to date on 2026-12-05.** Three things happened since the account
+was last revised that bear on it. **Kairos** joined as a member on 2026-11-22: a
+fast CPC checker in Lean, proved to accept only what logos accepts, which makes
+pathos's bet in a second language and is now discussed beside it. **Telos**
+left eschaton for a repository of its own on 2026-11-14, and its verified
+rewriting is a second large artifact built against logos's Lean semantics. And
+the presidency became a standing office on 2026-12-04, which changes nothing
+here but the sentence above. The maintainer also suggested a new project,
+**eikon** — a faithful port of cvc5 to Rust — now in [the tool
+register](docs/tools.md#eikon--a-faithful-port-of-cvc5-to-rust), last, with its
+scope and name argued in
+[the account](docs/why-eunoia.md#eikon--a-faithful-port-of-cvc5-to-rust).
 
 **Now also the place it is argued which projects are worth a paper**, which is
 the second thing this project has been asked to produce for somebody else. It is

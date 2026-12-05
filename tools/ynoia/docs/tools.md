@@ -122,6 +122,37 @@ the efficient-proof-checker problem. First delivery:
 accept genuine Boolean/bit-vector witnesses, reject corrupted assignments,
 report unsupported input, and prove what acceptance establishes.
 
+## eikon — a faithful port of cvc5 to Rust
+
+**What:** a Rust SMT solver that reproduces a pinned revision of cvc5 — its
+answers, models and CPC proofs — slice by slice, kept equal by differential
+testing against cvc5 itself.
+**State:** `named` — suggested by the maintainer on 2026-12-05; candidate names
+`eikon` and `cvc5-rs`, neither adopted. Placement has not been audited, and no
+vision has been written.
+**Settles:** none of the account's numbered objections directly. It is the
+first entry about the *producer* of proofs rather than their checking; the
+[scope and naming argument](why-eunoia.md#eikon--a-faithful-port-of-cvc5-to-rust)
+relates it to telos, cvc6 and the Rust-or-Lean fork between pathos and kairos.
+**Costs:** about half a million lines of C++ under cvc5's `src/` (a local
+checkout at `d259ad8`, counted 2026-12-05), a shared and heavily aliased
+design that Rust's ownership model resists, and an upstream that keeps moving.
+**Before it:** decide what *faithful* means and how it is checked — the same
+verdicts, the same models, or byte-identical proofs, under which options — and
+pin the cvc5 revision and the policy for following it.
+**Today:** cvc5 itself; telos's Lean ports of cvc5's rewriter and
+preprocessing passes; cvc6's unbuilt proposal to keep cvc5's C++ and automate
+its upkeep; and `pathos-eo`, which applies the same method — a faithful Rust
+port kept equal by differential testing — to ethos. Rust solvers outside the
+ecosystem were not surveyed.
+**Why here:** last, because its whole cost is the largest on the page by a wide
+margin and it moves the account's arguments least. The two halves of the
+ordering rule pull apart here: the complete port is not something anybody could
+start, but a first slice is. First delivery: the term layer, a parser and one
+theory's rewriter, agreeing with cvc5 on the same inputs and measured against
+telos's Lean port of the same rewriter — the same component in C++, Rust and
+Lean.
+
 ---
 
 ## How this page is maintained
@@ -207,8 +238,9 @@ For **proposed** work, put the candidate name, scope, etymology, alternatives
 and objections with its entry. A suggestion reserves nothing, so check the
 glossary and the existing trees before treating a candidate as available.
 The candidate tables for
-[bebaiosis](why-eunoia.md#bebaiosis--checking-sat-witnesses) and
-[aphairesis](why-eunoia.md#aphairesis--reducing-cpc-proofs) show the form: what
+[bebaiosis](why-eunoia.md#bebaiosis--checking-sat-witnesses),
+[aphairesis](why-eunoia.md#aphairesis--reducing-cpc-proofs) and
+[eikon](why-eunoia.md#eikon--a-faithful-port-of-cvc5-to-rust) show the form: what
 the name claims, and the objection to it. The glossary records names in use.
 
 When a person adopts a name and the work exists, its definition belongs in the
