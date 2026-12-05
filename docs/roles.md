@@ -142,8 +142,8 @@ constructor, type rule, evaluator case and verification condition per symbol.
 > **Possible second implementation: `noesis`** — the semantics *defined in*
 > Lean, and the compiler a metaprogram over those definitions. Noesis exists as
 > a child of eudaimonia, with a prototype semantics fragment rather than a
-> verified compiler. [Ynoia's current assessment](../tools/ynoia/docs/proposals.md#noesis)
-> recommends preserving a restart point while other work has priority.
+> verified compiler. [The board](board.md)'s `B55` proposes parking it with a
+> restart point while other work has priority.
 > No transfer of `R12` is scheduled.
 >
 > **The authorship point applies, less sharply than for `R11`.** The compiler
@@ -223,8 +223,9 @@ what the office owes, under [LAW 7](laws.md#law-7--maintaining-and-amending-the-
 ### R33 — the board of next actions
 
 **Held by:** `kanon`
-**Role:** what is outstanding across the ecosystem and who has to act on it,
-and the standing channel in which one tool addresses another. Both are
+**Role:** what is outstanding across the ecosystem and who has to act on it —
+including which existing projects deserve attention and whether one needs a
+repository of its own — and the standing channel in which one tool addresses another. Both are
 registers of work that crosses a repository boundary, and neither carries
 anything: a person does.
 [LAW 4.2](laws.md#law-42--the-board-and-the-role-register) makes the board and
@@ -383,19 +384,10 @@ The checking rules and their implementation remain anoieu's under `R31`.
 This project is tied to the presidency: if a person moves the office, it moves
 with it under [LAW 3.2](laws.md#law-32--transferring-presidential-roles-and-child-projects).
 
-<a id="r23--auditing-whether-an-idea-deserves-a-repository"></a>
-
-### R23 — reviewing project attention and repository proposals
-
-**Held by:** `ynoia`
-**Role:** recommends which existing projects deserve attention, the next
-useful result, and whether a separate repository would help. Keeps those
-judgements distinct from the maintainers' priorities and decisions.
-**Owns:** [`proposals.md`](../tools/ynoia/docs/proposals.md), shortened on
-2026-09-21 to current project reviews and brief historical outcomes.
-Naming arguments are in
-[`tools.md`](../tools/ynoia/docs/tools.md#arguing-about-names) and refer to the
-authoritative register in `docs/glossary.md`.
+Holds no recorded role. Its register of proposed new tools and extensions is
+[`tools.md`](../tools/ynoia/docs/tools.md). `R23`, reviewing which existing
+projects deserve attention, was retired on 2026-12-05; that work is now part of
+`R33`.
 
 ## zetesis
 

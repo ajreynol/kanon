@@ -6,62 +6,9 @@ Current responsibilities are in [roles.md](roles.md), active work is on
 and [laws.md](laws.md). The [maintenance instructions](#how-to-maintain-this-page)
 explain the item format and when an idea leaves this page.
 
-<a id="earlier-structure-proposal"></a>
-
-## X1 — internal offices
-
-**Status:** deferred
-**Idea:** Organize recurring work into research, correspondence, safety and
-ethics offices if those divisions make the work easier to own and use.
-**Why:** Distinct responsibilities could help readers find an appropriate
-reviewer or an answer, but extra directories can also duplicate the role
-register and board.
-**Open questions:** What output would each office provide, who would use it,
-and which existing responsibility or document would it replace?
-**Revisit when:** Recurring work exposes an ownership gap that the existing
-role register and board cannot handle, and the maintainer reopens the proposal.
-
-Kanon has no established internal offices. Child projects can remain directly
-under `tools/`. The proposed range of three to five offices is deferred too;
-any count would need a reason grounded in the work.
-
-| possible office | question it would address | evidence that it would help |
-| --- | --- | --- |
-| Research | What should the ecosystem investigate, and who can answer it? | A question reaches the project with relevant evidence, without duplicating its analysis. |
-| Correspondence | What are we sending, and what answer would settle it? | A reader can find the request, its recipient and its outcome. |
-| Safety | How could documents or procedures lead to the wrong action? | A concrete scenario exposes a failure that can be reproduced or explained. |
-| Ethics | What does this repository's conduct cost other people? | A record names the cost, the affected party and who could dispute the account. |
-
-Research coordination would need a purpose beyond
-[ynoia's inquiry](../tools/ynoia/README.md). Housing a project does not give an
-office authority to decide its answers. Correspondence tracking could help a
-sender choose its next step, but an unanswered question creates no duty to
-reply and does not call for automatic nudges.
-
-Safety review would concern procedures and documents, leaving code analysis to
-the tools doing that work. Ethics review could examine self-assessment,
-handoffs that change a directory without changing control, and costs imposed
-on people who did not choose a process. Usability matters to both: an audit
-nobody knows how to request can fail to affect decisions while working as built.
-
-### Scenarios
-
-These possible failure modes could give a safety office concrete work. They
-are not claims that every mode is happening now or requirements for new controls.
-
-| mode | how it could happen | what to examine |
-| --- | --- | --- |
-| Misinterpretation | A prompt targets another checkout, or two plausible documents disagree. | Can the reader identify the intended repository, the governing source and the conflict? |
-| Deadlock | Two individually reasonable conditions each require the other to be satisfied first. | Trace the dependency cycle and identify who can decide how to resolve it. |
-| Misappropriation | An account misstates who produced work, or a CI change makes unlike results appear comparable. | Check attribution, source revisions and what each recorded build established. |
-| Exhaustion | Individually defensible additions produce more material than a maintainer can review. | Compare the review burden with the useful work the material supports. |
-| Obfuscation | The text requires many unexplained identifiers or cross-references to understand. | Ask a reader to explain the action and its authority without reconstructing the whole ecosystem. |
-
-Public history makes claims inspectable but does not by itself prove authorship
-or correctness. In particular, a changed workflow can change what a green
-result means. A useful review would distinguish changes in the work from
-changes in the measurement, using recorded inputs, checker revisions and policy
-contracts where relevant.
+X1 (internal offices) and X4 (comparing research agendas) were removed on
+2026-12-05 after months deferred; ynoia now compares the projects X4 named.
+Their text is in Git.
 
 ## X2 — make prompt intent and scope easier to establish
 
@@ -103,33 +50,6 @@ An override mechanism is one possibility to examine. A proposal would need to
 say which decisions it covers, who may make them, what is recorded, and how
 repeated overrides lead to revising the procedure. This page grants no general
 power to bypass another repository's requirements.
-
-<a id="synkrisis"></a>
-
-## X4 — compare conflicting research agendas
-
-**Status:** deferred
-**Idea:** Describe conflicting agendas and useful connections between projects,
-with each account grounded in their stated aims at named revisions.
-**Why:** Work can overlap or pull in incompatible directions without the
-relationship being clear to either project or to a prospective user.
-**Open questions:** Can ynoia's existing inquiry answer these questions, and
-would a separate comparison deliverable have a consumer?
-**Revisit when:** A concrete comparison needs sustained work beyond the existing
-inquiry, and a maintainer wants to consider a separate project.
-
-*Synkrisis*, σύγκρισις — setting two things side by side — is a proposed name,
-not an active child project or a claim on the name. The description would be
-the deliverable. An opinion would be labelled separately, supported by the
-account, and confer no authority over the projects being compared.
-
-Starting questions to recheck against current sources:
-
-- What do `telos`, `cvc6`, `pathos` and `kairos` each aim to deliver, and
-  which aims actually compete? Ynoia's account now compares pathos and kairos,
-  and places telos and cvc6 beside its proposed eikon.
-- Do `noesis` and `ethos-eoc` offer complementary routes, overlapping
-  implementations, or an intended replacement? What do their maintainers say?
 
 ## How to maintain this page
 

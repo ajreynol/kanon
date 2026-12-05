@@ -63,9 +63,9 @@ Its register entry records `vetted` (the date a person read the tree) and `why`
 (what they vetted it as). A stale date does not automatically end the footing.
 For a repository adopting none of the policy, the proposed ask is a README
 maintenance note alone, with no membership declaration, workflow or local
-checker. The protocol leaves open whether to ask for the bare heading or the
-affiliation paragraph below, and what stale vetting obliges. If undecided on
-**2026-12-01**, use the bare heading. `eo_status_audit --protocol` reports the
+checker. Whether to ask for the bare heading or the affiliation paragraph below was
+left open until **2026-12-01** and not decided, so the bare heading applies;
+what stale vetting obliges remains open. `eo_status_audit --protocol` reports the
 recorded positions.
 
 <a id="the-soft-form-the-note-without-the-membership"></a>
@@ -110,8 +110,7 @@ and what crosses between repositories — are, at present:
 Membership, contributing to a repository, or maintaining a child project does
 not itself make a person accountable for the ecosystem. This list does not
 identify individual projects' authors or local maintainers. Update it when
-responsibility for the shared arrangement changes, rather than at the end of a
-term. Statements about **ecosystem human maintainers** link to
+responsibility for the shared arrangement changes. Statements about **ecosystem human maintainers** link to
 [this list](https://github.com/ajreynol/kanon/blob/main/docs/policy.md#human-maintainers)
 rather than copying personal names, handles or affiliations. A relative link
 suffices within this repository. A member or child README need not carry such
@@ -449,9 +448,8 @@ retire.
 
 **Proposals do not authorize creating repositories.** Follow
 [People are responsible](laws.md#people-are-responsible): a person opens the
-repository and provides a checkout. A proposal may be developed in
-[`ynoia's proposals`](../tools/ynoia/docs/proposals.md); its recommendation
-is not approval.
+repository and provides a checkout. A repository proposal may be recorded on
+[the board](board.md); recording it is not approval.
 
 **Never open a topic about somebody else's discussion file** — not that it is
 out of date, not that they have not answered, not that their format has

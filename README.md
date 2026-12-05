@@ -54,27 +54,12 @@ remain visible with their reasons and count as non-compliant inventory coverage.
 
 ## The documents
 
-[`docs/README.md`](docs/README.md) is the index, and names every page in
-`docs/`. The two tables below are the ones a reader of this repository needs
-first.
-
-### Shared — written for every repository, not just this one
-
-| document | what it settles |
-| --- | --- |
-| [`docs/policy.md`](docs/policy.md) | repository layout, ownership, maintenance, child projects and membership requirements |
-| [`docs/vision.md`](docs/vision.md) | the five tenets this development aims at, the argument for them, and what follows for anything that leaves the repository. Argued, and never checked |
-| [`docs/laws.md`](docs/laws.md) | the laws — the footings, the presidency, and what the office owes |
-| [`docs/glossary.md`](docs/glossary.md) | the authoritative name register and alphabetized dictionary of eo's terms, maintained by the president |
-
-### The office's work
-
-| document | what it records |
-| --- | --- |
-| [`docs/history.md`](docs/history.md) | significant events and amendments, their reasons, and lessons for maintainers |
-| [`docs/board.md`](docs/board.md) | cross-repository work and its next steps |
-| [`docs/roles.md`](docs/roles.md) | every responsibility, who holds it, and what is deliberately not part of it |
-| [`docs/maintenance.md`](docs/maintenance.md) | **start here to maintain this tree** — where to start, what you do, and what this repository is responsible for |
+[`docs/README.md`](docs/README.md) indexes every page in `docs/`. The shared
+ones, written for every repository, are [the policy](docs/policy.md),
+[the vision](docs/vision.md), [the laws](docs/laws.md) and
+[the glossary](docs/glossary.md). To maintain this tree, start at
+[`docs/maintenance.md`](docs/maintenance.md); for what to do next, read
+[the board](docs/board.md).
 
 ## If you maintain a tool and want to join
 

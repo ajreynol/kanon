@@ -228,6 +228,33 @@ report already drafted in `docs/upstream-questions.md`.
 **Prompt — `cvc5`:** assess whichever of these arrives with a reproducer.
 **HUMAN FEEDBACK:**
 
+## B58 — decide whether metagraphe and heuresis get repositories of their own
+
+**Task:** settle the maintainer's interest in moving two of tachyon's children
+out, with a boundary somebody could carry out.
+**Entities:** `tachyon`, `metagraphe`, `heuresis`
+**Status:** waiting on the maintainer — from ynoia's review of 2026-09-21 at
+tachyon `a80fe6e`, moved here on 2026-12-05 and not rechecked. **Metagraphe is
+the clearer case.** Its rewrite database, work queue and filing tools form a
+recognizable project, but the issue survey and two launch prompts sit outside
+the child and would have to move too. **Heuresis** has a benchmark subject,
+measured comparisons and an evidence ledger. Its experiments use tachyon's
+shared job launcher, and tachyon's site builder and tests publish its results,
+so moving the directory alone would leave it incomplete. For both, the default
+split to examine leaves general job-launching and profiling tools with tachyon,
+and the project-specific evidence, queues and reporting with the project.
+**Channel:** **internal** decision; a person creates any repository.
+**Next:** decide whether to pursue metagraphe's separation first, and if so,
+write down what moves, what stays shared, and who maintains each part.
+**Prompt — `metagraphe`:** draft the separation plan for the database, tools
+and the material outside the child, keeping candidate identities and history.
+**Prompt — `heuresis`:** take one measured question through attribution, such
+as the mechanism behind central equality mode's effect, and say how a separate
+repository would run experiments on tachyon's shared tools.
+**Prompt — `tachyon`:** say which shared tools you would keep and how others
+would obtain and version them.
+**HUMAN FEEDBACK:**
+
 ## B55 — decide which quiet projects to park
 
 **Task:** record which quiet projects are parked, so their documents stop implying
@@ -240,6 +267,11 @@ which feed `B48` and `B53`, and parking the following with a one-line status eac
 anakrisis and empeiria (no real PR or bug handled), elaphros (no experiments),
 noesis, hermeneia, apodeixis and workflow-launcher (no consumer found), eschaton's
 children (proposals only) and iogos (no soundness proof, and no consumer found).
+If noesis is parked, keep a short restart point: what its prototype establishes
+(a Lean semantics fragment and 23 guards, not a verified compiler), the compiler
+and Lean versions to recheck, and its first compiler probe, a preservation
+theorem for `linear_patterns`. That was ynoia's 2026-09-21 recommendation,
+moved here on 2026-12-05.
 dokimasia needs a refresh if kept: it is 67 cvc5 commits behind, and cvc5 #13035
 overtook its `set.choose` candidate. `tekton`, a stub on GitHub, is in no register.
 **Channel:** **internal** decision; each parent records its own status.
@@ -263,7 +295,9 @@ carries it. Parking changes no footing.
   parsed reply is from 09-20. The gate requires a person to name each topic acted
   on. On 2026-12-05 kanon removed five of its own: `D17`, `D19`, `D22` and `D30`
   were notices, and `D31`'s condition is met, since logos now prunes its build
-  cache to one entry per ref (`scripts/ci-cache-prune.sh`). Twelve remain.
+  cache to one entry per ref (`scripts/ci-cache-prune.sh`). Seven more
+  notices and settled answers followed the same day; five remain (`D1`, `D2`,
+  `D10`, `D11`, `D29`).
 - **Rules no one has exercised.** Limbo and the kanon-ball mark were removed on
   2026-12-04. The volunteered-owner route remains a candidate; removing it is a
   person's choice.
@@ -368,7 +402,8 @@ heuresis or elaphros also qualify for declaration.
 [policy](policy.md#child-projects) forbids links inward from anything a user
 reads. At anoieu `e5c0dca`, `check_child_unadvertised` checks the parent's
 README; `shared_surfaces` also observes its documentation index. Neither
-settles discussion links. `D23` records the unresolved question.
+settles discussion links. `D23` raised the question with eudaimonia and was
+removed on 2026-12-05; this item now carries it.
 **Channel:** **internal** decision, then **discussion** if implementation
 needs to change in anoieu.
 **Next:** decide whether the parent's discussion may link to an unadvertised
@@ -386,7 +421,7 @@ coverage with that decision.
 ## How to maintain this page
 
 - Order items by priority, highest first. Move whole items without changing
-  their ids. Never reuse an id. **The next unused id is `B58`.**
+  their ids. Never reuse an id. **The next unused id is `B59`.**
 - Keep at most 24 active items. Remove completed or abandoned work; Git and
   the relevant project records preserve the outcome. Review the cap when the
   entity count changes, recording any increase and its reason in

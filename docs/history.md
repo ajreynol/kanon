@@ -363,6 +363,20 @@ replaced.
 
 *Evidence:* `git log -p -- docs/laws.md`.
 
+### Ynoia proposes tools only; project attention moved to the board — December 5
+
+The maintainer found ynoia's `proposals.md` misleading: it read as a list of
+possible next tools, but it reviewed which *existing* projects deserved
+attention. Ynoia now proposes only new tools and extensions of existing ones,
+in `tools.md`. Its review of metagraphe, heuresis and noesis became board items
+`B58` and part of `B55`. `R23` was retired and its work folded into `R33`, and
+the policy's pointer for repository proposals now names the board. The same
+day, the maintainer removed twelve settled topics from `discussion.md` and
+condensed `maintenance.md`, `roles.md` and `brainstorm.md`, without changing a
+rule.
+
+*Evidence:* `git log -p -- tools/ynoia docs/board.md docs/roles.md`.
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work

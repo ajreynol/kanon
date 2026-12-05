@@ -6,68 +6,24 @@ of what this repository ships. It decides nothing and commits nobody. anoieu is
 a participant in this argument rather than a referee — it exists because one
 side of it is right — and where that shows, it is meant to.*
 
-> **Internal note.**
->
-> Tracked, so that it has a history and can be argued with in review — but
-> deliberately not linked from any index outside this project, because it
-> is a working argument rather than a published position, and nothing in the
-> tool depends on it. Its purpose is to have the case written down well enough
-> to argue with — with the ethos, cvc5 and logos people, and with ourselves — so
-> that the reasons for the arrangement are examined rather than inherited. Both
-> columns are meant to be read: where the argument against is stronger, it says
-> so. Link it from an index only if it becomes something to publish.
+**A working argument, not a published position.** Tracked so that it can be
+argued with — by the ethos, cvc5 and logos people, and by us — and linked from
+no index outside ynoia. Both columns are meant to be read; where the case
+against is stronger, it says so. An argument commits nobody and reaches nobody,
+so nothing gates writing it; what is governed is acting on it.
 
 ## Who this is for
 
-**A researcher who intends to start a new tool initialized from this
-ecosystem.** That is the audience, and naming it is most of what this page has
-been missing: everything below is the argument such a person needs in order to
-know *what arrangement they would be building into*, before they take a name and
-write a README.
-
-You are in the right place if you are asking whether the arrangement this
-ecosystem has chosen is the right one to extend, what a new tool would sit on
-top of, and which of the open questions is worth a project. You are in the wrong
-place if you want to know what the existing tools do — that is each tool's own
-front page — or what this ecosystem owes anybody, which is a different question
-kept in a different directory.
-
-**What to do with it**, in the order that costs least:
-
-1. Read the case and the case against. The arrangements are laid out fairly and
-   where the argument against is stronger it says so; a page that only argued
-   one way would be worth nothing to somebody deciding.
-2. Then [`tools.md`](tools.md) — the tools that do not exist, in priority order,
-   each with the argument for its position rather than a wish list.
-3. Then the [glossary](../../../docs/glossary.md), the authoritative name register,
-   and the [naming arguments](tools.md#arguing-about-names). **Check the trees as
-   well as the glossary**: a missing entry does not mean a name is unused.
-4. Then `eo_init`, which
-   writes a new repository's README from the register and complies with nothing
-   else on purpose.
-
-## Research here is not slowed by ethics
-
-**Deliberate, and worth stating because the two are easy to confuse.** How this
-ecosystem conducts itself is governed **higher up** — by the kernel that says
-what the work is for, and by the two child projects that ask what standard we
-are held to and what we do about one situation at a time. **None of that gates
-this page.**
-
-The reason is not that research is exempt from scrutiny. It is that **an
-argument commits nobody and reaches nobody**: there is no conduct inside an
-account for a rule about conduct to govern. Every brake this ecosystem has
-applies at the point where something is *done* — published, sent, adopted, asked
-of somebody who did not ask us. Nothing on this page does any of those.
-
-So the account runs at whatever speed it runs at, and it is meant to be
-argumentative, wrong in places, and revised. **What is governed is acting on
-it**, which is a separate question, answered in a separate directory, by people
-who are not this page.
+**A researcher deciding whether to build on this ecosystem's arrangement**, and
+which of its open questions is worth a project. Not somebody asking what the
+existing tools do — that is each tool's front page. Read the case and the case
+against, then [`tools.md`](tools.md) for the work that does not exist, then the
+[glossary](../../../docs/glossary.md) and the
+[naming arguments](tools.md#arguing-about-names), then `eo_init`.
 
 ## What is actually established
 
-**Read this before the argument.** What follows the assessment is eleven hundred
+**Read this before the argument.** What follows the assessment is a thousand
 lines of case and counter-case, and the single most useful thing to know about
 it is stated in the document's own last sentence rather than its first: **most
 of the disagreements below are empirical, and almost none of them has been
@@ -76,7 +32,7 @@ measured.** That belongs at the top.
 | the claim | what stands behind it | what would settle it |
 | --- | --- | --- |
 | **1 — the proof and the problem are in one language** | **A feature that exists and does what the argument says.** ethos's `(reference "problem.smt2")` parses the benchmark and refuses any `assume` that is not one of its assertions. This is the strongest claim here and the only one resting on a mechanism a reader can go and run | nothing; it is established. Whether the seam could be *verified* on the Lean side, open question 2, now has a first answer: kairos's `--reference`, added by 2026-12-04, proves that an accepted assumption is an assertion of the `.smt2` input, leaving its reader of the input trusted |
-| **2 — a narrow fragment is analyzable** | **Evidence in anoieu's tree**: 64 checks and an analyzer of about eight and a half thousand lines as read on 2026-09-19, and a desugarer validated case by case against the real parser | it is evidence about *this analyzer*, not about the language. A second analyzer, or an analyzer of a wide fragment failing where this one succeeds, would make it about the language |
+| **2 — a narrow fragment is analyzable** | **Evidence in anoieu's tree**: 64 checks and an analyzer of about eight and a half thousand lines as read on 2026-09-19, and a desugarer validated case by case against the real parser | it is evidence about *anoieu's analyzer*, not about the language. A second analyzer, or an analyzer of a wide fragment failing where this one succeeds, would make it about the language |
 | **3 — the proof is data, not a program** | **Argued.** The counter, that a calculus moves too, is stated and not resolved | a case where a CPC proof survived a change that would have broken an equivalent Lean proof, or the reverse |
 | **4 — enormous proofs make the fragment's cheapness decisive** | **One measurement, not ours.** [pathos's documents](https://github.com/daniel-larraz/pathos/blob/main/docs/pathos-cpc.md) record a run on 2026-11-18, one machine, one run each, on 400 cvc5 proofs: ethos 31.6 s in all, logos's generated Lean checker 880.9 s with 6 timeouts, and the verified `pathos` 10.8 s. On the 376 every checker decided, ethos and logos were close (28.7 s and 26.8 s); the gap is in the tail, where logos recomputes shared subterms | a second run by somebody else, and kairos's row in it. Below |
 | **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | `iogos` — a second prover — which **now exists** as an associate repository, vetted 2026-09-17: an Isabelle/HOL checker compiled from the same CPC signature, whose own front page warns it is a research scaffold with no soundness proof. So the independence claim is being tested rather than untestable, and until that development says something, "generated rather than chosen" is still a fact about one backend |
@@ -84,46 +40,12 @@ measured.** That belongs at the top.
 | **arrangements A–F** | **Laid out fairly. None costed.** No estimate of what moving to any of them would take | any one of them costed by somebody who would have to do it |
 | **the named projects** | **One does not exist** — elenchos. Two that ynoia did not name now bear on them: **kairos**, recorded as a member on 2026-11-22, makes pathos's bet in Lean, and **telos**, recorded as a member on 2026-11-14, builds verified rewriting against logos's semantics. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
 
-### The one measurement that is runnable today
-
-**Since taken, by somebody else — see the table's row 4.** Pathos's harness,
-`scripts/compare-logos`, timed ethos, logos and pathos on the same proofs on
-2026-11-18. What follows was written before that, and is kept because its point
-stands: one number settled more than this page's argument had. The number says
-reason 4 is right about the generated Lean checker on large proofs and wrong
-that a fast checker has to be unverified. Kairos plans to add its row with the
-same harness; it is not in the table yet.
-
-**Reason 4 is the load-bearing argument for keeping a separate fast checker in
-production, and it is the one with nothing behind it.** Open question 5 names
-exactly what is missing: ethos against the generated Lean checker, on the same
-proofs.
-
-**Every piece of that is already on the machine this was written on.** ethos
-builds and runs. logos builds and produces `logos` and `logos-native`. Real CPC
-proofs are committed in logos's own regression tree, and anoieu has a script
-for harvesting more. Nothing has to be written, funded or waited for —
-what is missing is somebody spending an afternoon and reporting a number,
-including the number that would embarrass the argument.
-
-**The smallest honest version**: a handful of committed proofs, both checkers,
-wall-clock and peak memory, reported with the machine and the build flags,
-stated as a first measurement rather than a benchmark. A crude number honestly
-described settles more than a careful argument, and this document currently has
-eleven hundred lines of the second and none of the first.
-
-### On the balance this document has struck
-
-**It has drifted abstract, and the shape of the drift is visible in the table
-above.** The rows with real support are the ones about mechanisms somebody
-built and ran; the rows that are argued are the ones about what would happen if
-things were arranged differently. The second kind is cheaper to produce and
-reads as more impressive, which is the same asymmetry this ecosystem has been
-told about from outside in a different context.
-
-**The correction is not less argument. It is one number.** Reason 4 is where the
-argument is loudest and the evidence thinnest, so it is where a measurement buys
-the most, and it is the one that is free.
+**The measurement this page asked for has been taken, by somebody else.**
+Pathos's harness timed ethos, logos and pathos on the same proofs (row 4). One
+number settled more than the argument had, which is the lesson of this page's
+drift: the rows with support are the ones about mechanisms somebody built and
+ran, and the argued rows are cheaper to write. Kairos plans its row in the same
+harness.
 
 ## Maintaining this page
 
@@ -392,7 +314,7 @@ Retiring ethos deletes that.
 ## T4. The signature (`.eo`) itself
 
 The maximal proposal, and the one arguments 1 and 2 actually answer. It would
-give this analyzer's whole catalogue for free, and it would move the artifact
+give anoieu's analyzer's whole catalogue for free, and it would move the artifact
 solver developers maintain out of the notation they think in, put the reference
 seam back behind an unverified translator, and re-target cvc5's emitter.
 
@@ -407,13 +329,13 @@ cvc5 emit Lean over a fixed embedding, or keep CPC proofs and move the entire
 toolchain. This is the question the document opened with, and it is the *last*
 of the five to be settled, not the first.
 
-## A note on this analyzer
+## A note on anoieu's analyzer
 
 Under T3 and T5, anoieu is unaffected: it reads signatures. Under T1 and T2 the
 eight `TRI` checks go — they compare the legs of the triple, and there would be
 no legs to compare — and everything that reads `.eo` stays. Under T4, most of it
 stops being necessary. That is a useful way to sort the proposals — and a reason
-to distrust our enthusiasm about exactly one of them.
+to distrust anoieu's enthusiasm about exactly one of them.
 
 ---
 
@@ -673,7 +595,7 @@ known.
   development is a larger increment than any one proof in either.
 - *It makes the semantics prover-neutral by force.* Today `.eos` leaks its
   target: a termination measure is carried as literal Lean text inside a
-  semantics file, and this analyzer has a check for one that names a program no
+  semantics file, and anoieu's analyzer has a check for one that names a program no
   longer there ([TRI0007](https://github.com/ajreynol/anoieu/blob/main/anoieu_analyzer/checks.md#tri0007)) because nothing else compares
   them. A second backend cannot be built without separating what the semantics
   says from how Lean says it — the boundary noesis has to draw, arrived at from
@@ -702,8 +624,8 @@ declaration in CPC — and a Lean embedding can follow that shape directly.
 Isabelle/HOL cannot: widths would become fields with well-formedness side
 conditions carried through every operation, which is not a translation of logos
 but a redesign of the part of it that is hardest to get right. The rest is more
-tractable than it looks — 591 near-identical per-rule obligations are the
-workload Isabelle's automation was built for, and if they go through easily that
+tractable than it looks — several hundred near-identical per-rule obligations are
+the workload Isabelle's automation was built for, and if they go through easily that
 is itself a measurement about how much of the development is boilerplate.
 
 ## Elenchos — differential fuzzing as a derived artifact
@@ -767,12 +689,15 @@ the expensive half — instrumentation, a corpus, a scheduler — pays only if t
 cheap half has stopped paying, which is an empirical question about a specific
 checker at a specific time.
 
-**What exists today.** The baseline: [`fuzzing.md`](https://github.com/ajreynol/anoieu/blob/main/anoieu_fuzz/fuzzing.md), in this
-repository, which has none of the above and is deliberately the floor —
-grammar-directed generation, mutation of a seed corpus, three verdict-level
-oracles, and no instrumentation anywhere. It is worth having partly for what it
-finds and partly because a floor is what makes "research-quality" a measurable
-claim rather than an adjective.
+**What exists today.** The baseline is anoieu's
+[`fuzzing.md`](https://github.com/ajreynol/anoieu/blob/main/anoieu_fuzz/fuzzing.md):
+grammar-directed generation, a mutated seed corpus, verdict-level oracles and no
+instrumentation — deliberately the floor, which makes *research-quality* a
+measurable claim. The premise has meanwhile been borne out three times over:
+pathos and kairos are generated checkers, and on 2026-12-04 anoieu ran about
+31,000 cases across them, `pathos-eo`, ethos and logos. It found nothing against
+the three new checkers and one ethos segfault, fixed in ethos #307 — some
+evidence on O6's question, from the floor rather than a research tool.
 
 ## What the six mean for the argument above
 
@@ -949,85 +874,30 @@ repository of its own is open, and its vision is not yet written.
 
 [eudaimonia](https://github.com/ajreynol/eudaimonia) is the arrangement with the
 calculus taken out: bring a signature and a semantics, get a Lake project with a
-checker, its proofs, its regression suite and its documentation. It is the
-falsification test for the claim `ethos-eoc` makes about itself — *a second
-calculus is a second pair of files, not a change to the tool* — and its status
-is the most informative thing in this document, because it says which half of
-that claim is currently earned.
+checker, proofs, regressions and documentation. It tests `ethos-eoc`'s claim
+that *a second calculus is a second pair of files*. As read in September 2026,
+the mechanical pipeline generalized — building, regenerating while keeping
+hand-written proofs, a `--check` mode, and ethos cross-checked against the
+generated checker — and the correctness development did not: proofs were
+generated as stubs.
 
-**What is done** (per its `TODO.md`, which is more current than its README's
-status paragraph): fetching and building the compiler, driving it over a
-signature and installing what it publishes, preserving hand-written per-rule
-proofs across a regeneration, a `--check` mode that installs into a throwaway
-copy and diffs, signature caching, a signature-independent parser library
-vendored into each generated project and wired to the correctness statement, a
-calculus profile, and ethos built alongside as a reference checker whose verdicts
-are cross-checked against the generated one.
+**What it buys the argument.** The signature is the input that gets reused
+across calculi, which is the structural case for the `.eo` layer. It is a
+second consumer of the format, the weaker half of reason 3's interchange claim.
+And it keeps two implementations on purpose, the asset arrangement **D** would
+delete.
 
-**What is not**: the correctness development itself. The core checker proof
-(~3,000 lines in Logos), the side conditions (~257), the soundness theorem
-(~1,063), the per-rule proofs (591 files), and the shared rule-support lemmas
-are all generated as *stubs describing what belongs in them*. So the mechanical
-pipeline generalizes and the proofs do not — yet.
+**What it reveals about the cost.** Its signature contract is checked after
+generation, against what the compiler emitted rather than what the author wrote.
+Its calculus profile has answers declared rather than verified: `SmtValueOrder`
+is identical between `Cpc` and `CpcMini` whatever the signature says, and a
+three-constant example carried 15% generated machinery it could not use. Pieces
+of the template are fixed where the claim says they are derived.
 
-**Three things it buys the argument.**
-
-*It makes the signature a reusable input format.* The artifact that gets reused
-across calculi is the SMT-level description, not the Lean. That is the
-structural case for keeping the `.eo` layer, and it is stronger than any
-aesthetic argument about notation: something already depends on it in a way that
-a second calculus exercises.
-
-*It gives the format a second consumer* — partially. Not a second producer, but a
-second thing that reads a signature and does something non-trivial with it,
-which is the weaker half of the interchange claim in reason 3.
-
-*It preserves two implementations on purpose.* Its section 4d builds ethos next
-to the compiler and cross-checks the regression proofs, and records the one
-asymmetry (ethos has no SMT-LIB semantics, so there are questions it cannot
-answer). This is the concrete asset arrangement D would delete.
-
-**And two things it reveals about the cost.**
-
-*The signature contract is checked late, and against the artifact.* Its README
-specifies what a calculus must provide: a binary `and`, `and` translated to
-`SmtTerm.and` by the semantics, and the Bool literals — plus, *only for calculi
-whose rules gather `:list` premises with `and`*, that `and` be declared
-`:right-assoc-nil true`. That last one is explicitly not a core requirement, and
-a calculus without such rules needs no nil at all; `examples/hello` is one. (An
-earlier draft of this document quoted it as universal. It is not, and the
-correction is the point: a requirement stated in prose is a requirement that
-drifts.)
-
-`install/install-<calc>.sh` does check all of it — against **what the compiler
-emitted**, because "the name an operator compiles to need not be its spelling,
-and the attribute is only visible in what it generates". So the gap is not that
-nothing checks it; it is that the check runs after a checker has been generated,
-reads the output rather than the input, and can therefore only report what a
-signature *became*. Answering the same questions from the signature and its
-semantics — before anything is generated, in terms the author wrote — is
-[eud-1](https://github.com/ajreynol/anoieu/blob/256939e1fb03/docs/reports/reports.md#eudaimonia--the-template-for-other-calculi),
-pinned because that ledger was retired on 2026-09-19.
-
-*Its calculus profile has answers that are declared rather than verified.* Seven
-questions; five checked against what the compiler emitted, two recorded on
-trust — and its own note that `value-ordering` is declared "and that is a
-finding", because `SmtValueOrder.lean` is identical between `Cpc` and `CpcMini`,
-so the compiler emits the same ordering whatever the signature says. A related
-measurement: `examples/hello` declares three constants and one rule, and 370 of
-its 2,395 generated lines — 15% — are datatype and literal machinery it cannot
-use. Both are the same underlying fact: pieces of the "template" are fixed where
-the claim says they are derived. Both were also measured by hand, on one
-example, once, and dead weight of that kind is what euthyna would be pointed
-at.
-
-**What it points at.** Its own blocker for generalizing the proofs is to
-*"stabilize the SMT-LIB model as a fixed base that signatures extend"* and to
-*"extract the invariant core"* — separating what is calculus-independent from
-what a signature contributes. That is the same seam arrangement **B** addresses,
-approached from the other end. Two independent efforts arriving at one boundary
-is the best evidence in this document that the boundary is real and currently in
-the wrong place.
+**What it points at.** Its own blocker is to *"extract the invariant core"* —
+what is calculus-independent and what a signature contributes. That is the seam
+arrangement **B** addresses from the other end, and two independent efforts
+reaching one boundary is the best evidence here that the boundary is real.
 
 ---
 
@@ -1064,7 +934,7 @@ and eudaimonia's roadmap arrives at the same seam from the other side.
 
 # Where anoieu sits in this
 
-Squarely on one side, and it should be said plainly: this tool is an argument for
+Squarely on one side, and it should be said plainly: anoieu is an argument for
 the narrow-fragment position, and also an admission that the position is not
 free. A fragment small enough to analyze exhaustively is only better than a
 language that checks itself *if the analysis actually exists*. Every check in

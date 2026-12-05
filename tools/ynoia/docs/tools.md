@@ -1,55 +1,28 @@
-# The tools that do not exist
+# New tools, and extensions of existing ones
 
-**Every tool this project has named and nobody has built, in priority order —
-most promising first.** Seven labelled fields each, the same seven every time,
-and no argument on the page: the argument for each is in
-[`why-eunoia.md`](why-eunoia.md) or in [`proposals.md`](proposals.md), and this
-page links to it rather than restating it.
+**Every tool this project has proposed and nobody has built, in priority order —
+most promising first.** That includes extending an existing tool where the
+extension is a deliverable of its own. Seven labelled fields each, and no
+argument on the page: the argument for each is in
+[`why-eunoia.md`](why-eunoia.md), and this page links to it.
 
-It brings the ideas in the account and proposals into an order somebody with
-an afternoon can question: *which one of these is worth starting?* The
-[glossary](../../../docs/glossary.md) records names in use; this page argues the
-priority of work that does not exist yet.
+**What this page is not.** Priorities for existing work — what a project should
+do next, whether to park it, whether it deserves its own repository — are on
+[the board](../../../docs/board.md). The [glossary](../../../docs/glossary.md)
+records names in use.
 
-**This page decides nothing**, like every other page here. An ordering is a
-judgement, it is this project's judgement, and the whole of what it costs to
-disagree is moving a block.
+**This page decides nothing.** An ordering is this project's judgement, and the
+whole of what it costs to disagree is moving a block.
 
-**A tool leaves this page when it exists**, rather than being marked done and
-kept. **euthyna** left when eudaimonia started it and **koine** left when its
-repository existed; both are now in
-[`../../../docs/roles.md`](../../../docs/roles.md), which is where a tool with a
-role is described. **Five more left on 2026-09-16** — **kanon** and
-**epikrisis**, now members in
-[`ecosystem.json`](../../../scripts/ecosystem/ecosystem.json), and **noesis**,
-**hermeneia** and **mimesis**, started as child projects and documented at their
-sources. **`iogos` left on 2026-09-18**, being a repository on an associate
-footing since the day before; the argument its entry carried is the fork with
-noesis, which is in
-[`proposals.md`](proposals.md#p3--the-semantics-and-the-compiler-defined-in-lean)
-and in [`why-eunoia.md`](why-eunoia.md#iogos--logos-in-a-second-proof-assistant),
-where it belongs. **`pathos` left on 2026-11-24**, having a repository and a
-compiled CPC checker whose proofs are in progress; its argument is in
-[`why-eunoia.md`](why-eunoia.md#pathos--an-efficient-verified-proof-checker).
-A page that keeps its graduates is a page whose first entries
-are all finished work.
+**A tool leaves this page when it exists**, and its argument stays in the
+account. Graduates so far: **euthyna**, **koine**, **kanon**, **epikrisis**,
+**noesis**, **hermeneia**, **mimesis**, **iogos** (2026-09-18) and **pathos**
+(2026-11-24). Two governance proposals, `euboulia` and `nomophylax`, were
+dropped on 2026-09-21 for want of a deliverable that existing roles do not
+already provide.
 
-**Governance proposals reviewed, 2026-09-21.** `euboulia` is dropped:
-[zetesis](https://github.com/ajreynol/epikrisis/blob/main/tools/zetesis/README.md)
-already examines standards and evidence, and
-[martyria](https://github.com/ajreynol/epikrisis/blob/main/tools/martyria/README.md)
-applies them to cases. Their recent laws and case reviews give this work a
-consumer; another advisor has no distinct deliverable identified.
-`nomophylax` also leaves the active list. Separate custody of the laws is a
-different question, but a new repository under the same maintainer supplies
-[no independent oversight](../../../docs/laws.md#separate-repositories-and-independent-oversight).
-Revisit either idea only when a concrete decision exposes a gap the existing
-roles cannot address, with the missing responsibility and its holder named.
-
-**[How this page is maintained](#how-this-page-is-maintained) is at the bottom**,
-and it serves [`proposals.md`](proposals.md) and [`papers.md`](papers.md) too:
-the ordering rule, the fields, the naming arguments, and what a listing arrives
-with are written once, there.
+The [conventions](#how-this-page-is-maintained) — ordering, fields, naming
+arguments — are at the bottom, and [`papers.md`](papers.md) follows them too.
 
 ## aphairesis — a delta-debugger for CPC proofs
 
@@ -160,25 +133,18 @@ Lean.
 
 ## How this page is maintained
 
-**This footer is the one place ynoia's registers state their shared
-conventions.** [`proposals.md`](proposals.md) and [`papers.md`](papers.md) point
-here rather than repeating it; what is specific to one of them stays on that
-page.
-
-### The registers, and what each asks
+**This footer states the conventions ynoia's registers share**;
+[`papers.md`](papers.md) points here rather than repeating them.
 
 | page | its question |
 | --- | --- |
-| [glossary](../../../docs/glossary.md) | what names are in use, what they mean, and which work they identify. **The president's, and authoritative** |
-| **this page** | **which tool that does not exist is worth building first** |
-| [`proposals.md`](proposals.md) | which existing projects deserve attention, and whether a different home would help them deliver |
+| [glossary](../../../docs/glossary.md) | what names are in use and what they mean. **The president's, and authoritative** |
+| **this page** | **which new tool, or extension of an existing one, is worth building first** |
 | [`papers.md`](papers.md) | which tool that *does* exist has a result worth writing up |
+| [the board](../../../docs/board.md) | what existing work should happen next — **not ynoia's** |
 
-New tool ideas belong here. Reviews of existing projects and concrete
-repository proposals belong in `proposals.md`; each points to the project's
-own work rather than copying its queue. When a tool starts, remove its entry
-here and review it there only if a current attention or placement question
-warrants one.
+When a tool starts, remove its entry here. If it then needs attention or a new
+home, that is a board item.
 
 ### Ordering
 
@@ -215,8 +181,6 @@ with nothing in it says `nothing` rather than being left out.
 | **Why here** | the argument for this position, which is the field that changes when the entry moves |
 
 **Entries carry no id.** They are identified by their working name.
-[`proposals.md`](proposals.md) names existing projects and retains P1–P3 only
-as historical references cited by other documents.
 
 ### Arguing about names
 
@@ -288,6 +252,5 @@ which is the field most often omitted and the one that most often changes the
 position; and **where the vision is written down**, or `nothing`, said plainly.
 
 **A listing with no vision is still made**, as `named`, with the missing
-statement recorded. A repository recommendation needs enough scope to answer
-[the practical questions](proposals.md#the-standard); record what is unknown
-rather than inventing a purpose for the idea.
+statement recorded. Record what is unknown rather than inventing a purpose for
+the idea.

@@ -38,29 +38,24 @@ So: write it down, make the strongest case against it, and see which survives.
    ways the ecosystem could be arranged — stated so that somebody who disagrees
    has something to disagree *with*. [`docs/why-eunoia.md`](docs/why-eunoia.md).
 
-2. **The tools that do not exist.** Every argument above is stated relative to
+2. **New tools, and extensions of existing ones.** Every argument above is stated relative to
    what exists today, so the cheapest way to see which arguments are about the
    *arrangement* and which are merely about its *current state* is to name the
    work that would move each one. Some of those names have since been taken up
    as real projects, which is the closest thing this project has to a result.
    The register of the ones that have not, in priority order, is
-   [`docs/tools.md`](docs/tools.md); the arguments stay in the account.
+   [`docs/tools.md`](docs/tools.md); the arguments stay in the account. This is
+   the only place ynoia proposes work, and it proposes only new tools or
+   extensions of existing ones.
 
 3. **The naming arguments.** Whether a name describes the work, what it might
    mislead a reader into expecting, and why an alternative would fit better.
    [The naming guidance](docs/tools.md#arguing-about-names) states the approach;
-   proposals carry the individual arguments. The president's
+   each tool's entry carries its own. The president's
    [glossary](../../docs/glossary.md) is the authoritative name register.
    Ynoia neither duplicates it nor reserves names.
 
-4. **Where existing work deserves attention.**
-   [`docs/proposals.md`](docs/proposals.md) keeps a short list of projects,
-   their next useful result, and whether a separate repository would help.
-   It distinguishes promising work from work waiting for attention, and keeps
-   project queues at their sources. **Recommendations approve nothing:** a
-   person decides whether to create a repository or change a project's role.
-
-5. **Which projects have a paper in them.** No shared document asks a
+4. **Which projects have a paper in them.** No shared document asks a
    repository to write one — the recommendation that used to be in `policy.md`
    was removed on 2026-09-16 and `vision.md` never carried it — so the question
    is a judgement with nothing behind it but the argument, and it is made here
@@ -68,7 +63,7 @@ So: write it down, make the strongest case against it, and see which survives.
    commonest verdict is **no**, this project returns it about itself first, and
    a repository's own stance on publishing outranks anything on the page.
 
-6. **Wishue: what would settle it.** An argument that cannot be lost is not
+5. **Wishue: what would settle it.** An argument that cannot be lost is not
    worth having. The account carries what would change our minds and one
    experiment that would settle more than any further argument. Turning that into
    something somebody could actually run is the wishue, and it remains one.
@@ -77,6 +72,11 @@ So: write it down, make the strongest case against it, and see which survives.
 
 The boundary matters more than the goals, so it is stated first.
 
+- **It does not set priorities for existing work.** What existing projects
+  should do next, whether one should be parked, and whether one deserves a
+  repository of its own are on [the board](../../docs/board.md). Ynoia's review
+  of metagraphe, heuresis and noesis moved there on 2026-12-05, as `B58` and
+  `B55`.
 - **It does not decide anything.** Nobody here has the authority to rearrange an
   ecosystem, and an account that reads as a decision has overstepped. The
   arrangements it describes are options laid out fairly, not a recommendation
@@ -119,13 +119,6 @@ the second thing this project has been asked to produce for somebody else. It is
 the same judgement the account makes about work that does not exist, pointed at
 work that does, and it is the page most likely to be wrong in a way somebody
 notices — which is an improvement on being unread.
-
-**Project attention, reviewed 2026-09-21.** The old proposal collection has
-been shortened to a current review of metagraphe, heuresis and noesis, with
-brief outcomes for the earlier P1–P3 audits and a link to their full history.
-Metagraphe and heuresis are candidates for separate repositories; noesis keeps
-its purpose while attention is elsewhere. These are recommendations, not moves
-or changes to those projects' charters.
 
 **The account exists and is long.** Nothing in it has been argued with by
 anybody who disagrees, which is the whole point of writing it and has not

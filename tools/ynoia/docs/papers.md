@@ -47,7 +47,7 @@ resolving it. Nobody here can commission a paper, and nobody here writes one.
 
 ## What is on it, and what is not
 
-[The registers and what each asks](tools.md#the-registers-and-what-each-asks)
+[The registers and what each asks](tools.md#how-this-page-is-maintained)
 is the table, written once. **The sibling to notice is `tools.md`**: that page
 ranks work nobody has done; this one ranks work somebody has. They ask the same question from opposite ends —
 *is there something here* — and a tool appearing on both would be a contradiction
