@@ -303,9 +303,9 @@
     "url": "https://github.com/daniel-larraz/pathos",
     "released": "https://github.com/daniel-larraz/pathos",
     "vetted": "2026-11-19",
-    "short": "Rust CPC checker and ethos reimplementation",
-    "what": "two memory-safe Rust proof checkers on one front end: pathos, a checker for CPC alone, compiled through ethos's rust-meta stage and translated to Lean and proved against logos; and pathos-eo, a drop-in replacement for ethos on any Eunoia signature",
-    "why": "an attempt at a CPC checker that is both fast and verified, and a second implementation of the checker every other reading of the language is measured against, kept equal to ethos by differential testing on ethos's six CI platforms; its soundness theorem, with no sorry, covers the compiled checker for the full CPC; description last revised by an agent reading 4b480a3 on 2026-12-05"
+    "short": "Verified Rust CPC checker, proved against Logos",
+    "what": "a verified proof checker for CPC: Rust compiled from CPC by ethos's rust-meta stage, translated to Lean by Charon and Aeneas, and proved without sorry to accept only refutations Logos's semantics makes unsatisfiable, for its correct answer on 64-bit; the parser and elaborator are tested, not verified. It also keeps pathos-eo, an interpreter for any Eunoia signature that answers as ethos does, as a secondary tool outside the verified pipeline; pathos no longer aims to replace ethos",
+    "why": "an attempt at a CPC checker that is both fast and verified; its soundness theorem, with no sorry, covers all 1,134 programs of the compiled checker for the full CPC, and pathos-eo is kept equal to ethos by differential testing on ethos's six CI platforms; description last revised by an agent reading a152553 on 2026-12-05"
   },
   "logos": {
     "status": "member",
@@ -392,7 +392,7 @@
     "repo": "hermeneia",
     "url": "https://github.com/ajreynol/hermeneia",
     "vetted": "2026-12-05",
-    "why": "README declares membership and configures anoieu's policy contract 1 at 6ecb5ec, and still does at be2deb8, where the policy check passes; previously a research child of eudaimonia, now its own repository",
+    "why": "README declares membership and configures anoieu's policy contract 1 at 6ecb5ec, and still does at 30245e1; the hosted policy run passed at be2deb8 and fails at 30245e1, where a local run of anoieu 0e8414b's checker passes, cause undetermined; previously a research child of eudaimonia, now its own repository",
     "short": "Lean SMT tactics checked against Logos's SMT-LIB semantics",
     "what": "Lean tactics that prove goals with an SMT solver whose answer is checked against Logos's verified SMT-LIB semantics, by two routes sharing one bridge into Lean: running telos inside Lean, or checking cvc5's CPC proof with kairos; compared with lean-smt, each proof trusts one native_decide, and coverage is quantifier-free Int, Nat and Bool with uninterpreted functions; a research prototype"
   },

@@ -105,7 +105,8 @@ the ecosystem measures itself against.
 > reimplementation that answers as ethos does, with the same diagnostics, and is
 > checked by differential testing against a pinned revision of ethos's `main`.
 > It re-implements `R10` without holding it: matching ethos is its stated goal,
-> so ethos's behaviour stays the reference. A case where they disagree is a finding against one of them,
+> so ethos's behaviour stays the reference, and since 2026-12 pathos keeps it as
+> a secondary tool rather than a replacement for ethos. A case where they disagree is a finding against one of them,
 > and does not move the role.
 
 ### R11 — the Eunoia manual

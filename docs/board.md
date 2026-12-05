@@ -265,13 +265,15 @@ ethos had moved; by 12-05 telos, kairos, pathos and anoieu have also. None of th
 on the list below. The review recommends keeping anoieu's fuzzer and dokimasia,
 which feed `B48` and `B53`, and parking the following with a one-line status each:
 anakrisis and empeiria (no real PR or bug handled), elaphros (no experiments),
-noesis, hermeneia, apodeixis and workflow-launcher (no consumer found), eschaton's
+noesis, apodeixis and workflow-launcher (no consumer found), eschaton's
 children (proposals only) and iogos (no soundness proof, and no consumer found).
 If noesis is parked, keep a short restart point: what its prototype establishes
 (a Lean semantics fragment and 23 guards, not a verified compiler), the compiler
 and Lean versions to recheck, and its first compiler probe, a preservation
 theorem for `linear_patterns`. That was ynoia's 2026-09-21 recommendation,
 moved here on 2026-12-05.
+Hermeneia, on the original list, was promoted to member on 2026-12-05 and
+consumes telos and kairos, so it is no longer a candidate for parking.
 dokimasia needs a refresh if kept: it is 67 cvc5 commits behind, and cvc5 #13035
 overtook its `set.choose` candidate. `tekton`, a stub on GitHub, is in no register.
 **Channel:** **internal** decision; each parent records its own status.
