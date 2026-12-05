@@ -371,10 +371,10 @@
     "joined": "kanon 1d1bba7",
     "repo": "telos",
     "url": "https://github.com/ajreynol/telos",
-    "vetted": "2026-11-19",
-    "why": "README declares membership and configures anoieu's policy contract 1 at b1c20dc, and still does at 5661141, where both CI workflows pass; previously a research child of eschaton, now its own repository",
-    "short": "Verified SMT rewriter and preprocessor in Lean, ports of cvc5's",
-    "what": "a verified rewriter and preprocessor for SMT in Lean 4: ports of cvc5's rewriter and preprocessing passes, each step justified by a checked CPC rule or by a Lean theorem against Logos's semantics, with machine-checked proofs that both preserve equivalence and differential fuzzing against cvc5"
+    "vetted": "2026-12-05",
+    "why": "README declares membership and configures anoieu's policy contract 1 at b1c20dc, and still does at 08f9a65, where both CI workflows pass; previously a research child of eschaton, now its own repository",
+    "short": "Verified SMT solver in Lean, a port of cvc5",
+    "what": "a verified SMT solver in Lean 4: a port of cvc5's rewriter, preprocessing passes and theory engine with its SAT solver, which runs SMT-LIB scripts as cvc5 does and answers sat with a model or unsat with a full CPC proof; machine-checked theorems, against Logos's semantics, that every sat and unsat it gives is correct and that rewriting and preprocessing preserve meaning, so a bug in the untrusted search can only yield unknown, never a wrong answer; theories include UF, linear arithmetic, datatypes and arrays, and in part nonlinear arithmetic, strings, sets and quantifiers, with no bit-vector solver yet; agreement with cvc5's choices is tested by differential fuzzing"
   },
   "kairos": {
     "status": "member",

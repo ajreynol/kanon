@@ -498,16 +498,19 @@ study of the evidence behind claims in documentation. From Greek τεκμήρι�
 [Charter](https://github.com/ajreynol/anoieu/blob/main/tools/tekmerion/README.md).
 
 <a id="telos"></a>
-**telos** (Eunoia member; *proper noun*): A verified rewriter and preprocessor
-for SMT, written in Lean 4: ports of [cvc5](#cvc5)’s rewriter and preprocessing
-passes, with machine-checked proofs that each preserves equivalence under
-[logos](#logos)’s semantics. Each step is either a CPC rule checked by logos or
-a faster method with a Lean theorem that it is equivalent to one. Agreement with
-cvc5’s choices is tested by differential fuzzing, not proved, and only some
-theories and passes are ported. It began as a research child project of
-[eschaton](#eschaton). From Greek τέλος, “end” or “goal” — which its README
-reads as a verified SMT solver, the goal this rewriter and preprocessor are
-steps toward.
+**telos** (Eunoia member; *proper noun*): A verified SMT solver written in
+Lean 4: a port of [cvc5](#cvc5)’s rewriter, preprocessing passes and theory
+engine with its SAT solver. It runs SMT-LIB scripts as cvc5 does, answering
+`sat` with a model or `unsat` with a full CPC proof. Machine-checked theorems
+against [logos](#logos)’s semantics state that every `sat` and `unsat` it gives
+is correct and that rewriting and preprocessing preserve meaning; the search is
+untrusted, so a bug in it can only make telos answer `unknown`. Theories include
+uninterpreted functions, linear arithmetic, datatypes and arrays, and in part
+nonlinear arithmetic, strings, sets and quantifiers; bit-vectors have no solver
+yet. Agreement with cvc5’s choices is tested by differential fuzzing, not proved.
+It began as a research child project of [eschaton](#eschaton). From Greek
+τέλος, “end” or “goal” — a verified SMT solver being the goal of the
+verification and Eunoia efforts it builds on.
 [Repository](https://github.com/ajreynol/telos).
 
 <a id="tracking"></a>
