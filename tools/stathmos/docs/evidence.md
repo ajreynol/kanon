@@ -1,274 +1,364 @@
 # Evidence for the report card
 
-**Recorded 2026-09-19, before writing the corresponding
+**Recorded 2026-12-05, before writing the corresponding
 [report card](report-card.md).** [evidence.json](evidence.json) holds full commit
-pins, counts, tooling observations and size subsets. This page records what was
-measured and what the sources establish; grades belong in the other file.
+pins, counts, CI observations, tooling observations and size subsets. This page
+records what was measured and what the sources establish; grades belong in the
+other file. It replaces the evidence of 2026-09-19.
 
 ## Sources and scope
 
-The starting evidence is epikrisis's September 19 [history note][history-note],
-[history figures][history-figures] and [LOC report][loc-report], read at
-`447ddb1657ed55a7c974d00a5279cb07eccc1945`. Its September 18
-[historical assessment][history-assessment] explains governance-heavy activity,
-project migrations and the limits of matching prose to changes.
+This edition covers **nineteen repositories**: every entry of
+[ecosystem.json](../../../scripts/ecosystem/ecosystem.json) that is neither a child
+nor an outsider. Since September, telos (2026-11) and kairos (2026-11) joined
+as members, hermeneia was promoted from eudaimonia on 2026-12-05, and pathos
+was proposed as a candidate. Ethos-eoc and stathmos keep their separate entries.
 
-The September 19 published census covers fourteen repositories. This update
-also includes iogos and measures the fifteen fixed local revisions below, using
-epikrisis's [history instrument][history-tool] and [LOC instrument][loc-tool]
-at that same implementation commit. These are **new local measurements using
-epikrisis**, not figures claimed to appear in its published report. No report
-was written into epikrisis and its published snapshots were not changed.
+The cutoff is **2026-12-05 21:05:44 UTC**. **Every pin is the repository's origin
+default branch** after a fetch at the cutoff — what an install gets — rather
+than whatever branch a local checkout had. The September edition used local
+heads instead, so its logos and ethos pins (on `housekeep-0918` and
+`rmDeprecated`) are not ancestors of these, and its cvc5 pin was older than
+upstream. Every other previous pin is an ancestor of its new pin. Uncommitted
+changes in local checkouts are excluded; pathos was cloned for this review.
 
-The cutoff is **2026-09-19 15:53:09 UTC**. Revisions were captured before this
-report was edited. They are checked-out branch heads, not a claim about latest
-upstream: ethos is on `rmDeprecated`, logos on `housekeep-0918`, the others on
-`main`. In particular, the local cvc5 pin is older than epikrisis's September 19
-cvc5 pin. Uncommitted changes in anoieu, dokimasia, ethos, eunoia, iogos and
-paideia are excluded. All fifteen Git histories were available without shallow
-history truncation.
+Size uses epikrisis's [LOC instrument][loc-tool] at epikrisis `6f73f49`, the
+same counting rules v2 as September, run over the committed trees at these
+pins and replayed with `check_run`. Epikrisis's own [December 4 runs][loc-run]
+cover seventeen repositories at slightly different pins and omit hermeneia and
+iogos, so they are not this table. No report was written into epikrisis.
 
-The tooling inventory and audit implementation are kanon's
-`443cc8d7909ebab58cb4fc042569c0dfbcb43091`. The audit's `inspect` function was
-given committed Git trees at the same pins as the measurements, instead of
-its ordinary live working trees.
+The tooling inventory, its audit and the registry are kanon's `8e6c865`.
+CI results are `gh run list --commit PIN` at the cutoff: a recorded hosted run,
+not a build repeated here. The reading behind each assessment was done at the
+pins with `git show`, `ls-tree` and `grep`; nothing from any repository was
+built or executed, except the one policy-check reproduction named below.
 
 ## Activity and size
 
-Activity uses epikrisis's stretch-two interval:
-**2026-09-15 16:15:46 -05:00 through the cutoff**. It counts reachable commits
-selected by Git's committer-date filter, including merges. It is a rough
-indicator of current attention and importance, not effort, usefulness, authorship
-or adoption. A short window underweights mature dependencies; a move between
-repositories is not new ecosystem output. No AI-authorship estimate is made.
+Activity counts commits reachable from each pin with a committer date
+**after the previous cutoff, 2026-09-19 15:53:09 UTC**, including merges. It is a
+rough indicator of attention, not effort, usefulness or authorship. It is a
+weaker one than in September: some projects are committed by agents in many
+small commits (pathos 451, telos 237), others by a person in a few large ones.
+A count comparison across projects says more about their habits than their
+output. No AI-authorship estimate is made.
 
-LOC uses epikrisis's counting rules v2: physical lines including blanks and
-comments, tests, generated code and vendored source. Documentation includes
-docs, prompts, licenses and recognized document filenames. JSON/JSONL,
-`.github/`, metadata and unrecognized data/text are ignored; binaries,
-symlinks and submodules are not counted. No additional exclusions were applied.
-These are maintenance and reading surfaces, not runtime, token or labor costs.
-Documentation can itself be the intended tutorial or research output.
+LOC uses counting rules v2: physical lines including blanks and comments,
+tests, generated code and vendored source. Documentation includes docs,
+prompts, licenses and recognized document filenames. JSON/JSONL, `.github/`,
+metadata and unrecognized text are ignored. These are maintenance and reading
+surfaces, not runtime, token or labor costs.
 
-| repository, fixed revision | footing | stretch commits | implementation LOC | documentation LOC |
-| --- | --- | ---: | ---: | ---: |
-| [aisthesis `262c93d`][aisthesis] | member | 10 | 0 | 2,281 |
-| [anoieu `4f1fb0a`][anoieu] | member | 28 | 15,850 | 8,085 |
-| [cvc5 `a07d513`][cvc5] | foundation | 7 | 1,038,850 | 15,509 |
-| [dokimasia `54983f1`][dokimasia] | member | 23 | 9,943 | 6,799 |
-| [epikrisis `447ddb1`][epikrisis] | member | 27 | 4,403 | 4,932 |
-| [eschaton `7729239`][eschaton] | member | 17 | 0 | 2,552 |
-| [ethos `9aed682`][ethos] | candidate | 3 | 48,261 | 5,752 |
-| [eudaimonia `b465b9d`][eudaimonia] | member | 33 | 28,868 | 13,398 |
-| [eunoia `8cfb3ac`][eunoia] | member | 8 | 1,591 | 6,422 |
-| [iogos `e716d73`][iogos] | associate | 6 | 84 **incomplete** | 586 |
-| [kanon `443cc8d`][kanon] | president | 119 | 3,322 | 12,236 |
-| [koine `98e9179`][koine] | member | 42 | 7,059 | 2,335 |
-| [logos `e8fa244`][logos] | member | 5 | 814,910 | 6,923 |
-| [paideia `8240ce9`][paideia] | member | 12 | 1,079 | 9,200 |
-| [tachyon `e400a97`][tachyon] | member | 39 | 5,703 | 7,396 |
+| repository, fixed revision | footing | commits since 09-19 | implementation LOC | documentation LOC | CI at the pin |
+| --- | --- | ---: | ---: | ---: | --- |
+| [aisthesis `cc7856b`][aisthesis] | member | 1 | 0 | 2,614 | policy passed |
+| [anoieu `0e8414b`][anoieu] | member | 23 | 18,805 | 8,382 | passed |
+| [cvc5 `2747bdb`][cvc5] | foundation | 245 | 1,038,116 | 16,601 | passed, with `cpc-logos` |
+| [dokimasia `88185b3`][dokimasia] | member | 24 | 21,069 | 5,541 | passed |
+| [epikrisis `6f73f49`][epikrisis] | member | 5 | 4,544 | 5,574 | passed |
+| [eschaton `2ca9fb3`][eschaton] | member | 7 | 0 | 2,882 | policy passed |
+| [ethos `4387d4c`][ethos] | candidate | 51 | 59,914 | 5,445 | passed |
+| [eudaimonia `08ccaad`][eudaimonia] | member | 12 | 37,514 | 11,384 | passed |
+| [eunoia `e45cec7`][eunoia] | member | 8 | 2,317 | 8,261 | passed |
+| [hermeneia `30245e1`][hermeneia] | member | 17 | 3,843 | 3,045 | **policy failed**; no other CI |
+| [iogos `9059131`][iogos] | associate | 6 | 698 **incomplete** | 931 | passed |
+| [kairos `e98c461`][kairos] | member | 44 | 236,905 | 607 | passed |
+| [kanon `8e6c865`][kanon] | president | 43 | 4,664 | 6,685 | passed |
+| [koine `a20a578`][koine] | member | 13 | 11,852 | 2,406 | passed |
+| [logos `c88e4c2`][logos] | member | 70 | 845,100 | 7,738 | passed, full proof |
+| [paideia `a047b76`][paideia] | member | 6 | 1,146 | 9,177 | policy passed |
+| [pathos `a152553`][pathos] | candidate | 451 | 1,240,665 | 8,270 | passed; proofs nightly |
+| [tachyon `029e149`][tachyon] | member | 58 | 7,258 | 14,556 | **`checks` failed** |
+| [telos `08f9a65`][telos] | member | 237 | 102,173 | 5,256 | passed, with TelosFull |
 
-There are **379 commits**, of which **363** belong to members or the president.
-Kanon accounts for **119/363 = 32.8%** of that attention. Koine (42), tachyon
-(39) and eudaimonia (33) follow it within this group. These figures support
-prioritizing review of those projects; they do not establish that a cvc5 or
-ethos commit matters less. Repository totals are **1,979,923 implementation
-and 104,406 documentation lines**, with the iogos omission below.
+There are **1,321 commits**, of which **568** belong to members or the president:
+telos 237, logos 70, tachyon 58, kairos 44, kanon 43. Kanon's share fell from
+32.8% in September's four-day window to **7.6%**. Repository totals are
+**3,636,583 implementation and 125,355 documentation lines**, with the iogos
+omission below.
 
-**Known coverage defect:** the classifier does not recognize Isabelle `.thy`.
-Iogos's `Cpc/Cpc_Checker.thy`, `Cpc/Cpc_Spec.thy` and
-`Cpc/Soundness/Soundness.thy` total **2,276,986 bytes** and were ignored.
-The JSON records their paths and Git object IDs. Its 84 reported implementation
-lines cannot support a favorable frugality grade. The older history report's
-prose ratios use a different classifier and are not comparable to this table.
-In particular, raw benchmark text is not counted as prose here.
+**Generated code dominates three totals.** About 97% of kairos's Lean is
+generated (`Kairos/Gen/` 54,287 of 57,227; `verification/KairosVerification/Gen/`
+169,291 of 173,570). Pathos's 1,055,806 Lean lines are about 1,030,800 generated
+(`proofs-cpc/` 788,159, `generated/` 204,419, `proofs/` 63,228), and 149,008 of
+its 166,446 Rust lines are generated; its hand-written `crates/` are 17,573.
+Logos's `Cpc/Proofs/` is 755,157 lines, which its README says are AI-generated
+per-rule proofs. Cvc5's count includes 317,238 lines of SMT-LIB regressions.
+
+**Known coverage defect, still unfixed:** the classifier recognizes neither
+Isabelle `.thy` nor `.ML`. Iogos's four `.thy` files total **2,277,768 bytes**
+(11,207 lines) and its hand-written `.ML` (579 lines) is not counted either. Its
+698 reported implementation lines cannot support a frugality grade.
 
 ## What the tooling audit establishes
 
-At the recorded commits, **all 32 entries are present: 23 tools and 9 artifacts**.
-There are no inventory gaps, intentional exclusions or unverified repositories.
-The one advisory layout gap is `ethos_eoc`: the Python driver is under
-`tools/eoc/` and the C++ implementation is shared across `plugins/`.
-This is presence and inventory coverage, not a build or a correctness result.
-Discovery skips reserved directories and cannot discover every nested tool.
+At the recorded commits, **all 41 registered entries are present: 27 tools and
+14 artifacts**. There are **eight inventory gaps**, all directories without an
+entry: hermeneia's `Hermeneia`, `Instances`, `bench` and `probes`, and pathos's
+`crates`, `generated`, `proofs` and `proofs-cpc`. Neither project has a tooling
+entry yet. Five advisory layout notes remain: `ethos_eoc` (driver under
+`tools/eoc/`, implementation in `plugins/`), `kairos_eoc` and
+`kairos_verification` (split), `logos_verification` (sources under `Cpc/`) and
+`telos_solver` (executables at the root). This is presence and inventory
+coverage, not a build or a correctness result.
 
 | repository | registered tools | registered artifacts |
 | --- | --- | --- |
 | aisthesis | — | — |
 | anoieu | analyzer, fuzzer, policy checker | bug database |
 | cvc5 | solver | proof signatures |
-| dokimasia | analyzer | bug database |
+| dokimasia | analyzer, regression audit | bug database, rewriter report |
 | epikrisis | history analyzer, LOC analyzer | report webpage |
 | eschaton | — | — |
 | ethos | checker, eoc compiler, plugins | — |
 | eudaimonia | checker generator; euthyna's measurement tool | euthyna's webpage |
 | eunoia | formatter | mimesis's tutorials |
+| hermeneia | — (gap) | — |
 | iogos | experimental Isabelle checker | — |
+| kairos | checker, kairos-eoc | verification project |
 | kanon | stathmos's audits | — |
 | koine | bug database manager, ecosystem commands | — |
-| logos | Cpc checker, CpcMini checker library, parser, installer | — |
+| logos | Cpc checker, CpcMini checker library, parser, installer | verification project |
 | paideia | — | bootcamp tutorial |
-| tachyon | job launcher, statistics profiler | heuresis's and elaphros's webpages |
+| pathos | — (gap) | — |
+| tachyon | job launcher, statistics profiler | heuresis's and elaphros's webpages, metagraphe's rewrite database |
+| telos | solver | verification project |
 
-Child ownership remains distinct: euthyna, mimesis, stathmos, heuresis and
-elaphros own their listed contributions. A hosting repository gets credit for
-making them available, not a second count of the same output. Stathmos and the
-previously assessed ethos-eoc retain separate report-card entries; their sizes
-are subsets of their hosts. No new child is separately graded in this round.
-Sapheneia's documentation supports eunoia's purpose but is not tooling.
-Webpages present results; generators are their recorded entry points.
+**The inventory's own prose is stale in three places at kanon's pin.** The
+`kairos_checker` entry says "no parser or CLI yet" and its note says CI does not
+build `soundness/`; at `e98c461` both are false. The older telos note says CI does
+not build `TelosFull`; at `08f9a65` it does. The registry's `why` for hermeneia
+says the policy check passes; at `30245e1` the hosted run fails.
 
-[LAW 11](../../../docs/laws.md#law-11--productive-entities) permits a central
-purpose or a special role instead of tooling. Aisthesis's purpose is referenced
-by LAW 8; kanon holds the presidency. Eschaton has no registered deliverable or
-qualifying central reference/role at this pin. These observations are not
-quality grades and do not change anybody's footing.
+Child ownership remains distinct: euthyna, mimesis, stathmos, heuresis, elaphros
+and metagraphe own their contributions, and their hosts get credit for making
+them available, not a second count. No new child is separately graded.
+[LAW 11](../../../docs/laws.md#law-11--productive-entities) observations: aisthesis
+keeps its LAW 8 reference and kanon the presidency; eschaton still has no
+registered deliverable or qualifying reference at its pin.
+
+## Policy integration and databases
+
+**Fifteen other repositories configure anoieu's policy check at their pins.**
+Eleven call the shared workflow at `main` with contract `1`: epikrisis,
+eschaton, eunoia, hermeneia, kairos, kanon, koine, logos, paideia, tachyon and
+telos. Four pin a checker commit: aisthesis (`154228a`, contract 1), dokimasia
+(`cde5672`), iogos (`662c79f`) and eudaimonia (`dc2c613`, dated 2026-08-31, before
+the contract-1 commit). Fourteen are green at their pins; hermeneia is red.
+Running anoieu `0e8414b`'s `policy_check.py --policy-version 1` locally on a
+`git archive` of hermeneia's pin reports **0 failures**, so the hosted failure's
+cause is undetermined; its log was not retrievable. A green run against `@main`
+records anoieu's `main` at run time, not today's.
+
+| database, at its pin | records | closed with a date | of those, with a commit |
+| --- | ---: | ---: | ---: |
+| [anoieu `bug_db/bugs.json`][anoieu-db] | 91 | 44 | 34 |
+| [dokimasia `bug_db/bugs.json`][dokimasia-db] | 197 | 1 | 1 |
+| [metagraphe `rewrite_db/rewrites.json`][metagraphe-db] | 19 | 0 | 0 |
+
+Anoieu's 34 dated closures with commits are 25 cvc5 and 2 ethos analyzer rows,
+and 7 fuzzer rows against ethos and logos. Dokimasia's database is byte-for-byte
+unchanged since 2026-09-19; its later review lives in README prose. Metagraphe's
+19 rows are all `candidate`. All three write through koine `e4e4e2e`, 12 commits
+behind koine's pin. These are owner-recorded outcomes; no upstream fix was
+reverified here.
 
 ## Reading behind the assessment
 
-The measurements table links to each fixed front README. These observations
-add specific evidence, without presuming that a documented command passed in
-this session.
+The measurements table links to each fixed front README. These observations add
+specific evidence, without presuming that a documented command passed.
 
-- **cvc5:** the solver, APIs and proof signatures are concrete contributions.
-  Logos, ethos, eudaimonia and the analyzers describe consuming this proof
-  infrastructure. The old card's unverified `cvc5-1` claim was not reproduced
-  and supplies no current adverse evidence. A million implementation lines
-  across a general-purpose solver and its tests is not itself evidence of waste.
-- **ethos and ethos-eoc:** the checker README distinguishes checking supplied
-  rules from establishing their soundness, and identifies experimental plugins
-  and tools. The [eoc README][eoc] documents selected-rule Lean and VC generation,
-  including `vc ... RULE` and `lean ... RULE1 RULE2`; the old claim that only a
-  whole-signature loop exists is stale. `tools/eoc/` contains 9,348 implementation
-  and 2,756 documentation lines; `plugins/` adds 17,338 and 206 shared lines,
-  which cannot all be attributed exclusively to eoc. No compiler build or
-  backend equivalence proof was attempted.
-- **anoieu:** its three tools and database are present. **Eleven other
-  repositories** configure anoieu policy checking: aisthesis, dokimasia,
-  epikrisis, eschaton, eudaimonia, eunoia, kanon, koine, logos, paideia and tachyon.
-  Evidence is `.github/workflows/anoieu.yml` in each pinned tree except
-  dokimasia's `.github/workflows/policy.yml`. Configuration proves integration,
-  not a successful CI run. [Its database][anoieu-db] has 82 records, 25 carrying
-  closure dates and commit coordinates. These are owner-recorded outcomes;
-  upstream fixes and causal attribution were not independently reverified.
-  The former blanket claim that nothing was filed is not retained.
-- **dokimasia:** [its database][dokimasia-db] has 197 records, one carrying a
-  closure date and commit coordinate. Records include static observations;
-  their count is not a count of reproduced bugs or accepted upstream changes.
-  The analyzer and persistent database replace the old card's account of a
-  nearly empty findings pipeline.
-- **koine:** `bug_db_manager/` and `eo_cmd/` are two distinct contributions.
-  Anoieu's [reporting lock][anoieu-koine] and dokimasia's
-  [scripts lock][dokimasia-koine] both select
-  `8efe59ca20b5d684d8d00fce330b6a6968444493`. These are concrete consumer
-  integrations. The present koine revision is newer than those consumer pins;
-  adoption of every new change is not established.
-- **logos:** its front page describes both checker libraries, parser and
-  regeneration workflow, and distinguishes the theorem from parsing and
-  unproved obligations. `Cpc/` contains 751,932 implementation lines, including
-  352,795 in `Proofs/RuleSupport/` and 279,000 in `Proofs/Rules/`. The README
-  reports full builds exceeding two hours and CI using a representative subset;
-  these are documented limits, not fresh timings. This edition does not repeat
-  the unverified allegation that its installer lacks drift control.
-- **eudaimonia:** `new_checker/` accounts for 21,220 implementation lines.
-  Euthyna's measurement and presentation directories contribute another 4,594
-  and 826. The 632-line README explicitly limits generated-checker guarantees.
-  Generated examples contribute to the code count; the full 28,868 lines are
-  not all handwritten generator logic. Measurement infrastructure is a delivered
-  contribution without claiming that all proof obligations are solved.
-- **eunoia:** `eo_format/eo_format.py` is 1,093 implementation lines and mimesis
-  has tutorials. The same fixed README still says that nothing here is a
-  program: it does not yet describe the formatter it contains. Migration of
-  mimesis and sapheneia explains part of its size and new-repository activity;
-  it is not eight commits of wholly new ecosystem work.
-- **paideia:** 7,790 of its 9,200 documentation lines are in `bootcamp/`.
-  They are the tutorial artifact, not incidental governance. Its front page
-  records a source-reading baseline and states the limits of exercise
-  validation. This review did not execute every tutorial path or establish
-  that a new contributor completed it unaided.
-- **tachyon:** the two tools and two child webpages exist. The launcher is
-  1,063 implementation lines and profiler 1,306; the repository total includes
-  more scripts and presentation code. Its README keeps raw benchmark outputs
-  on the execution host or in ignored working space. Presentations and recorded jobs establish
-  research output, not an independently replayed speedup in cvc5.
-- **epikrisis:** its current paired history and LOC reports supply this
-  assessment, an actual downstream use. The historical assessment warns about
-  corpus changes and lexical claim matching; this round also found the concrete
-  `.thy` coverage omission. A replayable count is not necessarily a complete
-  measurement, and a matched word is not a verified historical claim.
-- **aisthesis:** its 2,281 documentation lines hold readings, an assessment and
-  explicitly speculative fiction. The central research role explains the
-  absence of tooling. This review inspected the repository's account, not every
-  external paper, and does not independently confirm its novelty judgments.
-- **eschaton:** the README explicitly says there is no solver or tested claim
-  yet. Seventeen stretch commits and 2,552 documentation lines establish active
-  proposal work, not an implemented solver. Unlike aisthesis, the inventory has
-  no alternative LAW 11 basis for this member at the recorded pin.
-- **kanon and stathmos:** kanon now contains working audit implementations;
-  the old statement that it ships no instrument is false. Stathmos accounts
-  for 3,154 implementation and 756 documentation lines inside kanon's totals.
-  Kanon's `docs/misc/` alone accounts for 2,643 documentation lines. At the
-  assessed pin, stathmos's evidence is dated September 2 and its card September
-  16. This patch repairs that mismatch, but is outside the graded pin and earns
-  no retrospective credit. Both entries are self-assessments.
+- **cvc5:** the CPC signature `proofs/eo/cpc/` (55 files, 15,881 lines) changed by
+  +6,539/−3,203 lines since September. Cvc5 now pins both downstream checkers
+  in its own tree (`contrib/get-logos-checker`, logos `926cb3a`;
+  `contrib/get-ethos-checker`, ethos `c75bebd`), and its `cpc-logos` workflow
+  requires that the pinned logos was regenerated from this signature and passed
+  its own CI. That workflow's header states what it does not check: CpcMini, a
+  changed rule statement, or any Lean build. Consumers copy the signature rather
+  than pin a cvc5 commit (logos `install/defs/Cpc.cached.eo`, pathos
+  `generated/cpc-checker/Cpc.cached.eo`). No solver build was run.
+- **ethos:** the README still separates checking against supplied rules from
+  establishing their soundness, and states "The core of Ethos, the checker in
+  `src/`, is maintained by human developers". `NEWS.md` 0.2.6 lists about twenty
+  fixes, including a term-table deletion bug and control characters in string
+  literals. `src/` is 14,836 physical lines; the experimental `plugins/` is
+  28,430, of which the new `rust_meta/` is 9,086. Cvc5's CI and pathos's
+  differential harness both pin an ethos commit.
+- **ethos-eoc:** `tools/eoc/README.md` documents Lean, per-rule SMT-LIB VC, SyGuS
+  and a new Rust target from one `.eos` semantics set, and says it does not prove
+  generated obligations or establish equivalence with the checker. CI builds the
+  compiler, runs its tests and compiles and tests an emitted Rust checker.
+  Three verified-checker projects pin an ethos commit for it: logos
+  (`604726b`, `install/get-eo-compiler.sh`), pathos (`604726b`, `GENERATED.md`)
+  and kairos (`d0302c1`, forked as kairos-eoc in `eoc/FORK_BASE`). Eudaimonia's
+  template pins `947c5cd`, which is not on ethos `main`; iogos's `isabelle-meta`
+  backend is on no branch found. `tools/eoc/` is 9,033 implementation and 1,679
+  documentation lines; `plugins/` is shared and not attributable.
+- **anoieu:** the analyzer (8,660 lines), fuzzer (3,427) and policy checker
+  (2,425) are present, and the README says a clean run "does not establish
+  soundness". `docs/experience.md` E10–E12 record ethos and logos fixes for fuzzer
+  findings that "hold on replay": owner-recorded, not repeated here. Its
+  generated tally lists 17 logos rows as not audited and 9 ethos fixes as
+  awaiting landing. Growth since September is 2,955 lines, mostly fuzzer,
+  analyzer, policy checker and tests.
+- **logos:** the README states the theorem `correct___logos_check_proof` over
+  parsed input, and names its boundaries: unverified parser and `Sexp`, ignored
+  `include` and `reference`, run-time side conditions that fall back to
+  `incomplete`, and an array semantics narrower than SMT-LIB. **CI now builds
+  the full proof** on every non-draft PR and on `main`, split into a base job and
+  six rule batches — about 6.7 hours of Lean from scratch — and publishes the
+  build, which kairos, telos and pathos (`0fddfb6`, `926cb3a`) and cvc5 pin.
+  `Cpc/Proofs/` is 755,157 lines (`Rules/` 291,930, `RuleSupport/` 357,886, single
+  files near 1 MB); the README says these per-rule proofs and the parser are
+  the only AI-generated parts, and "Logos is written and maintained by people."
+- **telos:** an SMT solver: a Lean 4 port of cvc5's rewriter, preprocessor and
+  theory engine with its SAT solver. `verification/TelosFull/Main.lean` states
+  `solve_unsat_correct` and `solve_sat_correct` against Logos's satisfiability
+  of the parsed input assertions, and `rewrite_correct` and `preprocess_correct`;
+  `#assert_axioms` restricts them to the three standard axioms. **CI built the
+  unconditional `TelosFull` theorems at the pin**, against Logos's published
+  proof build, which it therefore trusts. Parsing, printing and the term
+  translation are trusted (`TRUSTED.md`); there is no bit-vector solver, and
+  strings, sets, quantifiers and nonlinear arithmetic are partial. Ethos checking
+  of printed proofs and the cvc5-regression testbed are not in CI; the testbed
+  record (`test/testbed/results.tsv`, 2026-12-01) solves 1,161 of 1,366 at 20 s
+  with no wrong answer recorded. `Telos/` is 66,541 lines (Solver 32,130) and
+  `verification/` 25,672, each about 7k generated.
+- **kairos:** `kairos_refines_logos` states that Kairos accepting a refutation
+  implies Logos accepting it, and the build checks that the statement uses no
+  verification-only definition; `soundness/` composes it with Logos's soundness.
+  A parser and CLI now exist (`lake exe kairos [--reference=…]`). CI checks
+  regeneration, agreement with Logos on Logos's regressions, 25 test files, the
+  verification and soundness builds, and standard axioms only. The speed claim
+  rests on prototype figures in `docs/design.md`; no benchmark result is
+  committed. Elaborating the generated programs peaks near 15.5 GB (CI comment).
+  The README's rule and program counts lag the generated manifest.
+- **hermeneia:** two Lean tactics, `telos` and `kairos`, share one bridge that
+  turns a producer's refutation into `False` for the goal. Goals are
+  quantifier-free `Int`, `Nat` and `Bool` with uninterpreted functions. Each
+  proof uses one `native_decide`, so the Lean compiler is trusted, and the
+  README says so; `Bridge.lean` and the README disagree about whether Logos
+  contributes two more. The committed comparison (`bench/compare-2026-12-05*`)
+  records 38/38 for both tactics against lean-smt's 27/38 on goals written here,
+  but predates the last two code commits. The instance projects pin telos
+  `11f2d74` and kairos `e98c461` and are not built by any CI; the README says
+  "There is no CI". It is the only project at any pin that consumes telos or
+  kairos.
+- **eudaimonia:** `new_checker/` holds no generated checker output: about 16.8k
+  of its 29,448 lines are Logos specification snapshots, including three
+  byte-identical 2,381-line `smt.eos` copies, and about 12.4k are templates. The
+  README says generated rule proofs "still begin as `sorry`". CI generates,
+  builds and byte-reproduces seven configurations on Linux and one on macOS.
+  Euthyna's December 4 snapshot records Logos `760d46c` with 630/630 rules
+  proved, but with build measures off. Only eunoia's mimesis tutorial documents
+  running the generator, with no pinned revision. Eight of the twelve commits
+  were hermeneia's, now gone; noesis and apodeixis are untouched since
+  2026-09-20.
+- **dokimasia:** the new `rewriter_report/` is 909 SMT-LIB probes (8,681 lines)
+  and 437 lines of Python over 447 rules, reproducing cvc5#13039 and listing
+  five proof-side defects; its README says the reviewers were model agents and
+  the probes ran on binaries 193 and 478 commits before the pin. Two cvc5 changes
+  are recorded as acting on its outputs (#12959, #12973; owner-recorded). The five
+  defects are not in its database.
+- **koine:** `bug_db_manager/` (1,780 lines) and `eo_cmd/` (4,320) are present.
+  Three consumers pin `e4e4e2e` by lock file — anoieu, dokimasia and, new,
+  metagraphe — and since that revision the append path they call is unchanged.
+  `eo_cmd` has no pinned consumer. No commits since 2026-09-28.
+- **epikrisis:** its December 4 history and LOC runs cover seventeen repositories
+  and this review reused its LOC instrument at its pin. The `.thy` omission the
+  September edition found is not fixed, and its subject rule drops associates.
+  Five commits, two of them report refreshes; 2,260 of its documentation lines
+  are the research children martyria and zetesis.
+- **tachyon:** the launcher (1,063) and profiler (1,306) are unchanged in code
+  since September; the last recorded launch is 2026-09-23. `tools/` holds 12,408
+  documentation lines, all the three children's research markdown, including
+  two directions files of 2,688 and 1,008 lines. Raw results stay host-only by
+  design. Its own `checks` workflow has failed on every run since 2026-11-14.
+- **eunoia:** the README now describes `eo_format` ("the one program in this
+  tree") with its `--check` and `--diff` modes, and CI runs its 14 cases. The
+  README also says it "has no consumer outside this tree", which `git grep` at
+  the other pins confirms. Sapheneia's `.eos` reference (1,370 lines, copied
+  from ethos on 2026-09-19) is linked from ethos, logos and eudaimonia.
+- **paideia:** `bootcamp/` (7,902 documentation lines) is the tutorial, with a
+  stated cvc5 baseline and a link checker that CI does not run. The children's
+  ledgers both read "Empty": no pull request reviewed, no issue worked. No
+  commits since 2026-09-21.
+- **iogos:** "EXPERIMENTAL … NOT FOR USE … no soundness proof"; `Soundness.thy`
+  is still a 39-line placeholder. No commits since 2026-09-20. The
+  `isabelle-meta` backend it needs is on neither ethos `main` nor `ethosEoc3`.
+- **pathos:** `check_proof_correct_64` proves, without `sorry`, that `Correct` on
+  64-bit implies the assumptions are unsatisfiable in Logos's semantics, for a
+  checker compiled from CPC to Rust by ethos-eoc and translated to Lean by
+  Charon and Aeneas. The trusted base is listed: parser, elaborator, adapter,
+  33 allowed axioms, the translators and Logos's definitions. The proof runs
+  nightly, not on push. `generated/cpc-checker/proofs/` (188,441 lines) duplicates
+  `proofs-cpc/CpcProofs/`. The registry's "ethos reimplementation" lags the README,
+  which says pathos "no longer aims to replace Ethos". No other pin depends on it.
+- **aisthesis:** documents only; one commit since September, which added a
+  brainstorm and removed its recommendations. Its LAW 8 role is unchanged, and
+  eudaimonia's `docs/autarkeia.md` cites it. Three of its ten survey rows are
+  unsettled by its own account.
+- **eschaton:** research notes; "No solver is built here." Its `tools/telos/`
+  notes describe telos at `5661141`, 165 commits before the graded pin, still
+  saying "No solver is built", while the registry describes a solver. The
+  children cvc6 and hawkeye are one-page proposals.
+- **kanon and stathmos:** kanon's documentation fell from 12,236 to 6,685 lines
+  and `docs/misc/` is gone; implementation rose from 3,322 to 4,664, of which
+  stathmos is 4,458 (with tests) and 980 documentation lines. Ynoia, a kanon
+  child, is 1,497 documentation lines. At kanon's pin the report card and its
+  evidence are dated 2026-09-19 — consistent with each other, eleven weeks old,
+  and silent on three members — and the inventory has the hermeneia gap and the
+  stale notes above. Both entries are self-assessments.
 
 ## Reproducing the measurements
 
-Use the full pins in `evidence.json`, including the epikrisis implementation
-pin, rather than whatever branch heads exist when repeating the review.
-For each repository, use its checkout path and recorded commit:
+Use the full pins in `evidence.json`. For each repository:
 
 ```sh
 git -C CHECKOUT rev-list --count \
-  --since-as-filter=2026-09-15T16:15:46-05:00 \
-  --until=2026-09-19T15:53:09+00:00 COMMIT
+  --since-as-filter=2026-09-19T15:53:09+00:00 \
+  --until=2026-12-05T21:05:44+00:00 COMMIT
 ```
 
 For LOC, export `loc_analyzer/bin/loc` with `git show` at the recorded epikrisis
-commit and import that file with Python's `SourceFileLoader`. Pass each source
-record to `count_tree(source, checkouts, [])`, where `checkouts/ID` is its Git
-checkout. Concatenate records in the JSON source order. `write_run` writes the
-corpus, file records, totals and report; `check_run(run_dir, checkouts)` replays
-them. Its serialized per-file SHA-256 must match `method.loc_files_digest_sha256`
-in our JSON. Every subset above is a sum by repository, path prefix and category.
-The generated evidence was checked with `check_run` against the pinned trees.
+commit and import it with `SourceFileLoader`. Pass each source record to
+`count_tree(source, checkouts, [])`, where `checkouts/ID` is its Git checkout,
+in the JSON's source order; `write_run` then `check_run(run_dir, checkouts)`
+replays them. The per-file SHA-256 must equal `method.loc_files_digest_sha256`.
+Subsets are sums by repository, path prefix and category.
 
-For tooling, load both inventories and the audit implementation at the kanon pin.
-Build `Tree` objects from `git ls-tree -r` at each source pin, with files and
-their parent directories and `root=None`, and supply them to `inspect` through
-`local_tree`. A normal `eo_tooling_audit --check --local` instead inspects current
-working trees and may legitimately differ. Our JSON records the observed entries
-and exceptions; the source inventory supplies their required entry points, files
-and documentation.
+For tooling, load both inventories and the audit at kanon's pin, build `Tree`
+objects from `git ls-tree -r` at each pin with `root=None`, and pass them to
+`inspect` in place of `local_tree`. A normal `eo_tooling_audit --check --local`
+reads working trees and may differ.
 
-This round did not rebuild cvc5, ethos, Logos or generated checkers, rerun remote
-benchmarks, execute all tutorials, check deployed webpages, or verify upstream
-issue outcomes. Those limits constrain the judgments: file presence, a workflow
-declaration and a passed execution are distinct evidence.
+This round did not build any project, rerun benchmarks, execute tutorials,
+check deployed webpages or verify upstream outcomes. A CI pass is a hosted
+record; a documented command, a file's presence and a passed execution remain
+distinct evidence.
 
-[history-note]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/history_analyzer/runs/eunoia-ecosystem-s2/2026-09-19/note.md
-[history-figures]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/history_analyzer/runs/eunoia-ecosystem-s2/2026-09-19/figures.json
-[history-assessment]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/history_analyzer/runs/eunoia-ecosystem-s2/2026-09-18/report.md
-[loc-report]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/loc_analyzer/runs/eunoia-ecosystem/2026-09-19/report.md
-[history-tool]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/history_analyzer/bin/epikrisis
-[loc-tool]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/loc_analyzer/bin/loc
-[aisthesis]: https://github.com/ajreynol/aisthesis/blob/262c93d2c0bab8b527ab65bc7b63e44ac40a3524/README.md
-[anoieu]: https://github.com/ajreynol/anoieu/blob/4f1fb0aac1c58541f2cd1a4cacfbf9411e6d31c6/README.md
-[cvc5]: https://github.com/cvc5/cvc5/blob/a07d51307598ec718af427c4fb97645d2013ebb8/README.md
-[dokimasia]: https://github.com/ajreynol/dokimasia/blob/54983f1bf19ea88dc555a2d4ff4b07d9640e5249/README.md
-[epikrisis]: https://github.com/ajreynol/epikrisis/blob/447ddb1657ed55a7c974d00a5279cb07eccc1945/README.md
-[eschaton]: https://github.com/ajreynol/eschaton/blob/772923914e9e4f62cc2744e203dba5c332d982fc/README.md
-[ethos]: https://github.com/cvc5/ethos/blob/9aed6823725d6ed9c0cdcbfa73d623e47f57d8e8/README.md
-[eudaimonia]: https://github.com/ajreynol/eudaimonia/blob/b465b9d954bb021992ff4ac6c28c9d72975f9894/README.md
-[eunoia]: https://github.com/ajreynol/eunoia/blob/8cfb3ac5c3f6c01e453178de72200e265884a7bc/README.md
-[iogos]: https://github.com/ajreynol/iogos/blob/e716d73c00c8e269f0d8aae65c69e9af0f04ec4e/README.md
-[kanon]: https://github.com/ajreynol/kanon/blob/443cc8d7909ebab58cb4fc042569c0dfbcb43091/README.md
-[koine]: https://github.com/ajreynol/koine/blob/98e917993425eb2fec0047da4fa9ac0a3730627d/README.md
-[logos]: https://github.com/cvc5/logos/blob/e8fa24414aa69ede1f065f2cecf41fafb5aa05d8/README.md
-[paideia]: https://github.com/ajreynol/paideia/blob/8240ce9e82c2ea5847b5884ceb621c15169c83e4/README.md
-[tachyon]: https://github.com/ajreynol/tachyon/blob/e400a97fc9fd7138500996f3176871a2871bee3d/README.md
-[eoc]: https://github.com/cvc5/ethos/blob/9aed6823725d6ed9c0cdcbfa73d623e47f57d8e8/tools/eoc/README.md
-[anoieu-db]: https://github.com/ajreynol/anoieu/blob/4f1fb0aac1c58541f2cd1a4cacfbf9411e6d31c6/bug_db/bugs.json
-[dokimasia-db]: https://github.com/ajreynol/dokimasia/blob/54983f1bf19ea88dc555a2d4ff4b07d9640e5249/bug_db/bugs.json
-[anoieu-koine]: https://github.com/ajreynol/anoieu/blob/4f1fb0aac1c58541f2cd1a4cacfbf9411e6d31c6/anoieu_analyzer/reporting/config/koine.lock
-[dokimasia-koine]: https://github.com/ajreynol/dokimasia/blob/54983f1bf19ea88dc555a2d4ff4b07d9640e5249/scripts/koine.lock
+[loc-tool]: https://github.com/ajreynol/epikrisis/blob/6f73f49f1208dfa51d68f0bcf17337c90cb64ee1/loc_analyzer/bin/loc
+[loc-run]: https://github.com/ajreynol/epikrisis/tree/6f73f49f1208dfa51d68f0bcf17337c90cb64ee1/loc_analyzer/runs/eunoia-ecosystem/2026-12-04
+[aisthesis]: https://github.com/ajreynol/aisthesis/blob/cc7856b8cefab59dcbc8e8ee9167e4ddf1227b94/README.md
+[anoieu]: https://github.com/ajreynol/anoieu/blob/0e8414b5ed496a7a58dd4942cdb7a508a21ca963/README.md
+[cvc5]: https://github.com/cvc5/cvc5/blob/2747bdb2be1195a6d45199884d8dfe140c1e6311/README.md
+[dokimasia]: https://github.com/ajreynol/dokimasia/blob/88185b327fc540f7ebbf4de1d0a8dcfd803a6b97/README.md
+[epikrisis]: https://github.com/ajreynol/epikrisis/blob/6f73f49f1208dfa51d68f0bcf17337c90cb64ee1/README.md
+[eschaton]: https://github.com/ajreynol/eschaton/blob/2ca9fb382198328083773c2a6bd242c9b6e97c17/README.md
+[ethos]: https://github.com/cvc5/ethos/blob/4387d4c6a757cb43ca465959bccd4c4b4a04d84a/README.md
+[eudaimonia]: https://github.com/ajreynol/eudaimonia/blob/08ccaad86bc855b59ae3de59cb7e2ba194b4a0d8/README.md
+[eunoia]: https://github.com/ajreynol/eunoia/blob/e45cec743637ef5bb272d7b7a12bbd6e3d442bb0/README.md
+[hermeneia]: https://github.com/ajreynol/hermeneia/blob/30245e1a2d5dd858921610767820c96497e39413/README.md
+[iogos]: https://github.com/ajreynol/iogos/blob/9059131dd0ce5840fc860bfacd468d1b1078c337/README.md
+[kairos]: https://github.com/ajreynol/kairos/blob/e98c461a77e70c17565c6d4e1727e72ad931522e/README.md
+[kanon]: https://github.com/ajreynol/kanon/blob/8e6c865ef33ca250af7cf73125f580d6b98307f3/README.md
+[koine]: https://github.com/ajreynol/koine/blob/a20a5784818b726d5f83d53ecb158f4558b33868/README.md
+[logos]: https://github.com/cvc5/logos/blob/c88e4c2d16e9e5da9c5a234552a259092a669219/README.md
+[paideia]: https://github.com/ajreynol/paideia/blob/a047b764b3b521cd8c5ca0e83cc302feb20a7ff7/README.md
+[pathos]: https://github.com/daniel-larraz/pathos/blob/a152553d351836e53d3eb0c2f56a891d81b4ef3d/README.md
+[tachyon]: https://github.com/ajreynol/tachyon/blob/029e1492ea622d2604cfef42950c57433295bdbf/README.md
+[telos]: https://github.com/ajreynol/telos/blob/08f9a65d349b6a8c61779d90f66a7ffd6f30f55e/README.md
+[anoieu-db]: https://github.com/ajreynol/anoieu/blob/0e8414b5ed496a7a58dd4942cdb7a508a21ca963/bug_db/bugs.json
+[dokimasia-db]: https://github.com/ajreynol/dokimasia/blob/88185b327fc540f7ebbf4de1d0a8dcfd803a6b97/bug_db/bugs.json
+[metagraphe-db]: https://github.com/ajreynol/tachyon/blob/029e1492ea622d2604cfef42950c57433295bdbf/tools/metagraphe/rewrite_db/rewrites.json

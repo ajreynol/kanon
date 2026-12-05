@@ -1,22 +1,23 @@
 # The report card
 
-**Graded 2026-09-19 against the five tenets of
-[vision.md](../../../docs/vision.md).** Stathmos's assessment now starts from
-what the [tooling audit](evidence.md#what-the-tooling-audit-establishes) actually
-lists, epikrisis's history reports, and its LOC measurements. The
-[evidence](evidence.md) was assembled first; [evidence.json](evidence.json)
-records the fixed revisions and measurements behind every entry.
+**Graded 2026-12-05 against the five tenets of
+[vision.md](../../../docs/vision.md).** The [evidence](evidence.md) was assembled
+first, at fixed pins recorded in [evidence.json](evidence.json): each
+repository's origin default branch at the cutoff, epikrisis's LOC instrument,
+the tooling audit over committed trees, and the hosted CI record at each pin.
 
 **This is a judgment, not a build step.** Counts are mechanical; grades are
 argued. A person may overrule any paragraph without giving a reason. The card
 neither changes membership nor reports a code defect through another project's
 findings process. A foundation or candidate owes no compliance to this page.
 
-This edition replaces the September 16 assessment. It covers fifteen
-repositories and retains the two separately assessed projects, ethos-eoc and
-stathmos. Other children's contributions are credited within their hosts without
-separate grades or double-counted size. The assessed revisions precede this
-patch; it does not award itself credit for its own corrections.
+This edition replaces the September 19 assessment. It covers nineteen
+repositories — telos, kairos and hermeneia as new members and pathos as a new
+candidate among them — and keeps the separately assessed ethos-eoc and stathmos.
+Other children's contributions are credited within their hosts. It was written
+by an agent; the maintainer asked for a full edition, setting aside for this
+once the five-line bound of [maintenance.md](../../../docs/maintenance.md). The
+assessed kanon revision precedes this edition and earns no credit for it.
 
 ## How to read the grades
 
@@ -26,347 +27,388 @@ missing tooling, many lines or little recent activity. **Unrated** means the
 available evidence cannot support a judgment on that axis.
 
 - **Delivered:** usable tools, artifacts or a central contribution, with stronger
-  credit for demonstrated use by another project. A tutorial or database counts;
-  an inventory entry alone does not establish quality or adoption.
+  credit for demonstrated use by another project — shown, in this edition, by a
+  file at that project's pin. An inventory entry alone does not establish
+  quality or adoption.
 - **Legible:** a newcomer can find the contributions and understand their limits.
 - **Checkable:** the claims have recorded inputs, reproducible procedures and
-  explicit verification boundaries. A documented test is not a passed run here.
+  explicit verification boundaries. A hosted CI pass at the pin counts as a
+  recorded run; a documented command does not.
 - **Frugal:** the implementation and reading burden are proportionate to the
   delivered purpose. LOC makes that burden visible; it does not set a quota.
-  Proofs, tests, tutorials, generated examples and governance have different uses.
+  Generated code counts as burden where it is committed, built or read.
 
-**Activity is a rough signal of importance and where to spend review attention.**
-It is not a fifth quality grade. In stretch two, kanon has 119 of the
-363 member/president commits (32.8%), followed by koine (42), tachyon (39) and
-eudaimonia (33). That makes the president's cost and those active interfaces
-immediate review priorities. Five recent Logos commits or seven cvc5 commits
-cannot capture those mature projects' importance to their consumers.
+**Activity is a rough signal of where to spend review attention, and a weaker
+one than in September.** Since the last cutoff, members and the president made
+568 commits: telos 237, logos 70, tachyon 58, kairos 44, kanon 43. Pathos, a
+candidate, made 451 and cvc5 245. Agents committing in small steps inflate some
+counts, so the numbers rank habits as much as work. Kanon's share fell from
+32.8% to 7.6%; the immediate review priorities are now the new verified tools
+and their consumers.
 
-The tooling audit finds **23 tools and 9 artifacts present**, with no inventory
-gaps and one advisory split-layout exception in ethos. That clears several old
-criticisms; it proves neither that every artifact works nor that every entity
-has a deliverable. LAW 11's mechanical `productive` result is a separate question.
+The tooling audit finds **41 registered entries present, 27 tools and 14
+artifacts**, and **eight inventory gaps**: hermeneia and pathos have no tooling
+entries. The registry's own prose is stale about kairos's CLI, the CI that builds
+telos's and kairos's unconditional proofs, and hermeneia's policy status.
 
 ## The standing
 
-All rows were graded on September 19 at the [recorded versions](evidence.md#activity-and-size).
+All rows were graded on December 5 at the [recorded versions](evidence.md#activity-and-size).
 
 | project | delivered | legible | checkable | frugal | main reason |
 | --- | --- | --- | --- | --- | --- |
-| cvc5 | excellent | good | good | unrated | solver and signatures underpin the ecosystem; size needs a solver-specific comparison |
-| ethos | excellent | good | good | fair | reusable checker; experimental tooling shares a substantial implementation |
-| ethos-eoc | good | good | good | unrated | selected-rule generation exists; shared plugins prevent isolated size attribution |
-| anoieu | good | good | good | fair | eleven other policy integrations; outcome records need separate interpretation |
-| logos | excellent | good | good | fair | four contributions; proof size and slow full builds constrain feedback |
-| eudaimonia | good | fair | good | fair | generator plus measurement and presentation; a large entry surface |
-| dokimasia | good | good | fair | fair | analyzer and database exist; observations are not all reproduced bugs |
-| koine | good | good | good | good | two shared tools and concrete consumer pins |
-| kanon | good | good | fair | fair | executable audits now exist; governance still dominates recent attention |
-| tachyon | good | good | good | fair | launch, profiling and two webpages; raw results are untracked |
-| eschaton | fair | excellent | fair | fair | active proposals, with no deliverable or alternative productive basis yet |
-| epikrisis | good | good | good | good | current reports support this review; Isabelle LOC is a demonstrated blind spot |
-| aisthesis | good | good | fair | good | a central research contribution, appropriately made of documents |
-| eunoia | good | fair | fair | good | formatter and tutorials exist; the front page denies having programs |
-| paideia | good | good | fair | good | bootcamp is a tutorial artifact; learner outcomes remain unestablished |
-| iogos | fair | good | fair | unrated | checker scaffold is explicit about limits; LOC misses the checker itself |
-| stathmos | good | good | fair | fair | real audits; the assessed card and evidence had different dates |
+| cvc5 | excellent | good | excellent | unrated | signature and solver underpin everything; CI now gates on Logos staying in step |
+| ethos | excellent | good | good | fair | reference checker pinned by cvc5 and pathos; experimental plugins now twice the trusted core |
+| ethos-eoc | excellent | good | good | unrated | three verified checkers pin it; CI compiles and tests an emitted Rust checker |
+| pathos | good | good | excellent | fair | no-sorry theorem from compiled Rust to Logos; ~97% generated, a duplicated proof tree |
+| logos | excellent | good | excellent | fair | full proof built in CI and pinned by four projects; 755k lines of proof |
+| telos | excellent | good | excellent | good | verified solver, unconditional theorems built in CI, used by hermeneia; no bit-vectors |
+| kairos | good | good | good | fair | refinement theorem checked in CI; the speed it exists for is unmeasured |
+| hermeneia | good | good | fair | good | working tactics over two verified producers; no CI build, policy red |
+| anoieu | excellent | good | good | fair | fifteen policy integrations, 34 closures with commits; uneven consumer pins |
+| eudaimonia | good | fair | good | fair | reproducible generator; no consumer pins it; copied specification text |
+| dokimasia | good | good | fair | fair | rewriter probes and two upstream changes; database frozen since September |
+| koine | good | good | good | good | three consumers pin the same revision; `eo_cmd` has none |
+| kanon | good | good | fair | good | governance halved; its own card and inventory went stale |
+| tachyon | good | good | fair | fair | metagraphe database added; own checks red, tools unchanged |
+| eschaton | fair | good | fair | fair | one proposal became telos; no deliverable; stale telos notes |
+| epikrisis | good | good | good | good | current replayable census used here; Isabelle still uncounted |
+| aisthesis | good | good | fair | good | LAW 8 role, cited by eudaimonia; one commit since September |
+| eunoia | good | good | good | good | formatter now on the front page and in CI; no consumer |
+| paideia | good | good | fair | good | bootcamp stands; both children's ledgers empty |
+| iogos | fair | good | fair | unrated | honest scaffold; placeholder soundness, backend gone, idle |
+| stathmos | good | good | fair | fair | real audits; this card was eleven weeks stale at its pin |
 
 Read across each row. These projects have different purposes, and the table is
 not a league table. Each entry has **arete** (what works), **elleipsis** (the
 supported shortfall or uncertainty), and **parainesis** (what follows). Human
 maintained projects receive observations; agent maintained projects receive
 instructions, following their own maintenance statements. Mixed projects retain
-their stated experimental boundaries.
+their stated boundaries.
 
 ## cvc5
 
-**Arete.** The solver and proof-signature artifact are both present. The other
-projects' documented consumption of CPC makes cvc5 foundational even with only
-seven commits in this local stretch window. Its delivery is established by
-those interfaces and consumers, not by its position in an activity ranking.
+**Arete.** The CPC signature changed by more than nine thousand lines this
+period, and cvc5 now carries the consequences itself: it pins both downstream
+checkers in its tree and its `cpc-logos` workflow requires the pinned Logos to
+be regenerated from this signature and green. That is the foundation making its
+consumers' compatibility a checked property, not a hope.
 
-**Elleipsis.** The 1,038,850 implementation lines include tests and a broad solver;
-this review has no comparable scope or performance evidence with which to call
-that frugal or wasteful. No solver build was run here. The old unverified
-`cvc5-1` criticism supplies no current evidence and is retired from this card.
+**Elleipsis.** The workflow's header says what it misses — CpcMini, a changed rule
+statement, any Lean build — and consumers copy the signature rather than pin a
+cvc5 commit. The million implementation lines include 317k of SMT-LIB
+regressions; there is still no comparison that could make frugality a judgment.
 
-**Parainesis.** A useful next comparison would isolate proof-production changes,
-consumer compatibility and measured cost. This foundation's value is clearer
-from those dependencies than from a whole-repository line count.
+**Parainesis.** Measuring proof-production and signature churn separately from the
+whole repository, with its effect on each consumer, would make the cost of this
+period's signature work visible.
 
 ## ethos
 
-**Arete.** The checker, compiler and plugins are actual contributions. The front
-page clearly distinguishes checking a proof against supplied rules from proving
-those rules sound. Its human maintained checker remains a reference point for
-other implementations despite only three commits in the measured local window.
+**Arete.** The human-maintained checker is the reference others pin: cvc5's CI
+and pathos's differential harness both select an ethos commit. Release 0.2.6
+fixed about twenty concrete problems, and the README still separates checking
+against supplied rules from proving those rules sound.
 
-**Elleipsis.** Of 48,261 implementation lines, 17,338 are in shared plugins and
-9,348 in `tools/eoc/`. Treating all of that as the small trusted checker would
-hide the experimental surface. The split compiler layout is the tooling audit's
-one advisory exception; neither that exception nor candidate status is a defect.
+**Elleipsis.** The trusted `src/` is 14,836 lines; the experimental `plugins/` has
+grown to 28,430, mostly the new Rust backend. A whole-repository count now hides
+that the unguaranteed part is twice the guaranteed one. Candidate status is not
+a defect.
 
-**Parainesis.** Separate measurements of checker cost and experimental compiler
-cost would make future frugality claims meaningful. The explicit boundary in
-its README is worth preserving in downstream descriptions.
+**Parainesis.** Reporting checker and compiler sizes and CI separately would let
+the next frugality grade be about the checker rather than the repository.
 
 ## ethos-eoc
 
-**Arete.** The current README documents per-rule VC generation and selected-rule
-Lean generation. The old adverse claim about needing to compile everything is
-stale. The driver and compiler plugins support concrete downstream generation
-workflows described by Logos and eudaimonia.
+**Arete.** Use is now demonstrated rather than described: logos, pathos and kairos
+each pin an ethos commit for this compiler, and pathos's verified pipeline runs
+the Rust backend's output. CI builds the compiler and compiles and tests an
+emitted Rust checker. The README keeps generation distinct from soundness.
 
-**Elleipsis.** Its directory's 9,348 implementation and 2,756 documentation lines
-are only part of its cost: shared plugins cannot be attributed exclusively to
-this compiler. The generated package still needs handwritten destination
-components; generation is not a completed soundness proof. Nothing was compiled
-in this assessment.
+**Elleipsis.** Consumer pins have drifted apart: eudaimonia's template pins a
+commit not on `main`, and the Isabelle backend iogos needs is on no branch
+found. Shared plugins still prevent attributing size. Nothing was compiled here.
 
-**Parainesis.** A timed selected-rule run, with its input and downstream revision,
-would establish the feedback improvement more directly than a claim about
-agility. Isolating that run's dependencies would also support a frugality grade.
+**Parainesis.** A short record of which consumer pins are on `main`, and a timed
+selected-rule run with its input and consumer revision, would address both the
+drift and the long-standing feedback claim.
 
-## anoieu
+## pathos
 
-**Arete.** The analyzer, fuzzer, policy checker and bug database are all present.
-Eleven other repositories configure its policy checker, a concrete integration
-signal. Its database records 82 findings or observations and 25 closures with
-commit coordinates. The old blanket statement that nothing was filed is removed.
+*Candidate; graded for the first time.*
 
-**Elleipsis.** A configured workflow is not evidence of a green run, and a closure
-record is not independent confirmation of an upstream fix caused by the tool.
-At 15,850 implementation and 8,085 documentation lines, the three tools carry a
-substantial reading burden; policy uptake alone cannot establish analyzer or
-fuzzer impact.
+**Arete.** A no-sorry theorem connects a checker compiled from CPC to Rust,
+through Charon and Aeneas, to Logos's semantics, with a listed trusted base and
+an audited axiom list. It is the clearest demonstration so far that ethos-eoc's
+Rust backend and Logos's published proofs compose.
 
-**Parainesis.** In the next assessment, separate policy adoption from one
-reproduced analyzer/fuzzer outcome with the consumer's resolution. Reuse the
-existing database evidence and shared koine workflow instead of adding another
-parallel narrative of findings.
+**Elleipsis.** About 97% of its Lean and 90% of its Rust is generated, including a
+188k-line second copy of its proof tree. The 17.6k-line hand-written front end
+is outside the theorem, the proof builds nightly rather than on push, and no
+other project pins pathos. The registry still calls it an ethos reimplementation.
+
+**Parainesis.** If pathos wants to be counted in kanon's audits, it should drop or
+derive the duplicated proof tree and accept tooling entries for its hand-written
+crates and generated trees; it owes neither.
 
 ## logos
 
-**Arete.** The inventory now credits Cpc, CpcMini, the parser and the installer.
-A library is a contribution without a standalone executable. The README makes
-proof and parser boundaries explicit; the installer is part of keeping the
-checker aligned with its supplied CPC source.
+**Arete.** CI now builds the full soundness proof on every non-draft PR and on
+`main`, splitting about 6.7 hours of Lean into batches, and publishes the build
+that kairos, telos, pathos and cvc5 pin. The README's boundaries — unverified
+parser, run-time side conditions, a narrower array semantics — are explicit.
+September's "representative subset" criticism no longer applies.
 
-**Elleipsis.** There are 814,910 implementation lines, including 631,795 in
-`Cpc/Proofs/RuleSupport/` and `Cpc/Proofs/Rules/`. Proof volume is not automatically
-waste. The concrete feedback constraint is the README's report of full builds
-over two hours and CI checking a representative subset. Those builds and timings
-were not repeated here, so the old blanket excellent checkability grade narrows.
+**Elleipsis.** 755,157 lines of AI-generated proof, with single files near a
+megabyte, are a real build and review cost even when cached; a from-scratch build
+is still hours. The parser stays outside the theorem.
 
-**Parainesis.** Published measurements of proof structure, rebuild cost and what
-the CI subset covers would make the burden assessable. Euthyna now provides
-measurement infrastructure for that conversation; line deletion alone would
-not establish an improvement.
+**Parainesis.** Tracking per-rule proof size and build time over revisions — the
+measurement euthyna already takes — would show whether the proof burden is
+shrinking or merely being cached.
+
+## telos
+
+*New member; graded for the first time.*
+
+**Arete.** A solver whose `sat` and `unsat` answers carry kernel-checked theorems
+against Logos's semantics, on standard axioms only, with the unconditional
+theorems built by CI at the pin. The search is untrusted by design, so its bugs
+can only produce `unknown`. Hermeneia uses it.
+
+**Elleipsis.** There is no bit-vector solver, and strings, sets, quantifiers and
+nonlinear arithmetic are partial. Ethos checking of printed proofs and the cvc5
+testbed (1,161 of 1,366 solved, recorded 2026-12-01) are outside CI, and the
+unconditional build trusts Logos's published proofs. Roughly 92k lines are
+proportionate to a verified solver port; about 7k of them are generated.
+
+**Parainesis.** A fixed testbed subset and the external proof check in CI would
+record, at each pin, how much it solves and whether its printed proofs check.
+
+## kairos
+
+*New member; graded for the first time.*
+
+**Arete.** `kairos_refines_logos` is checked in CI, with a build-time check that
+its statement introduces nothing trusted, and composed with Logos's soundness.
+A parser and CLI now exist, regeneration is checked, and hermeneia pins the exact
+revision. The registry's "no parser or CLI" is kanon's error, not kairos's.
+
+**Elleipsis.** Kairos exists to be fast, and no benchmark result is committed at
+the pin. About 97% of its Lean is generated, and elaborating it needs about
+15.5 GB. The README's rule counts lag its generated manifest.
+
+**Parainesis.** Commit dated `scripts/bench.py` results against Logos and pathos at
+a recorded revision, and regenerate the README's counts from the manifest.
+
+## hermeneia
+
+*New member, promoted from eudaimonia on 2026-12-05; graded for the first time.*
+
+**Arete.** Two working tactics share one bridge into Lean over two verified
+producers, and it is the only project at any pin that consumes telos or kairos.
+The README states its trust plainly: one `native_decide` per goal, where
+lean-smt trusts only the kernel.
+
+**Elleipsis.** Nothing builds the instance projects in CI, and the committed
+38-goal comparison predates the last two code commits. Its hosted policy check
+is red at the pin although a local run of the same checker passes. The bridge
+and README disagree about inherited `native_decide` axioms, and its ledger's
+evidence baseline is stale.
+
+**Parainesis.** Add a CI job, or a dated committed run at the pin, that builds both
+instances and reruns `compare.py`; resolve the policy failure and the
+`native_decide` discrepancy.
+
+## anoieu
+
+**Arete.** Fifteen other repositories configure its policy checker, fourteen green
+at their pins. Its database records 34 dated closures with commits — 25 cvc5 and
+2 ethos analyzer findings, 7 fuzzer findings against ethos and logos — and its
+outcome log records fuzzer fixes holding on replay.
+
+**Elleipsis.** Consumers run it in uneven forms: eudaimonia pins a pre-contract
+checker and two pinned forms name no contract. Seventeen logos rows are not
+audited and nine ethos fixes await landing. The closures and replays are its own
+records. At 18,805 implementation lines it keeps growing faster than its
+consumers change.
+
+**Parainesis.** Audit the seventeen logos rows. Ask eudaimonia to move to a
+contract-1 pin or the `@main` form, and record why the hermeneia run fails.
 
 ## eudaimonia
 
-**Arete.** The checker generator is joined by euthyna's measurement tool and
-webpage. Those are three present contributions with separate purposes. The
-front page now states the limits of generated checkers explicitly, so the
-previous instruction to surface that warning has been satisfied.
+**Arete.** CI generates, builds and byte-reproduces seven checker configurations
+on Linux and one on macOS, and the README is explicit that generated rule proofs
+begin as `sorry`. Euthyna's December snapshot records 630 of 630 Logos rules
+proved.
 
-**Elleipsis.** The repository has 28,868 implementation and 13,398 documentation
-lines, including generated examples and child work. The 632-line front README
-is a substantial entry cost. Euthyna presents measurements; neither its presence
-nor generated Lean proves that every emitted checker has discharged its obligations.
+**Elleipsis.** No project pins or builds a generated checker; only a tutorial
+documents running it. About 17k of `new_checker/`'s lines are copied Logos
+specification text, including three identical `smt.eos` files, against a Logos
+baseline 37 commits old. Untouched children (noesis, apodeixis) still sit on the
+front of the tree, and most of the period's commits were hermeneia's.
 
-**Parainesis.** Keep the front page focused on choosing and running a contribution,
-with detailed contracts in the existing documentation. Use euthyna's dated
-measurements to demonstrate one reduction in downstream proof or rebuild cost.
+**Parainesis.** Get one consumer — mimesis's resolution example is the obvious one
+— to pin a revision and build its generated checker in CI. Deduplicate the
+specification copies, and record whether noesis and apodeixis are parked.
 
 ## dokimasia
 
-**Arete.** The analyzer and database are delivered artifacts, and the shared koine
-integration is pinned. The database has 197 records, so the previous picture of
-an almost empty reporting pipeline no longer describes this version.
+**Arete.** The rewriter report adds 909 replayable probes over 447 rules,
+reproducing a fixed cvc5 issue and naming five proof-side defects. Two cvc5
+changes are recorded as acting on its outputs.
 
-**Elleipsis.** The records include static observations; one records closure with
-a commit. Neither 197 records nor 23 recent commits establishes 197 bugs or a
-corresponding number of fixes. This review did not reproduce a C++ finding.
-The 9,943 implementation and 6,799 documentation lines make careful prioritization
-more useful than another broad catalogue.
+**Elleipsis.** The database is byte-for-byte unchanged since September 19; later
+review lives in README prose, and the five new defects are in neither. No probe
+ran at the pinned cvc5, and the report says its reviewers were model agents.
 
-**Parainesis.** Take one high-value open observation through reproduction and a
-recorded consumer disposition. Report that outcome separately from database
-size, including a reasoned rejection if that is what the evidence supports.
+**Parainesis.** Record the reproduced defects and the October dispositions in the
+database through koine, rerun the probes at the pinned cvc5, and carry one
+defect upstream.
 
 ## koine
 
-**Arete.** There are two tools, `bug_db_manager/` and `eo_cmd/`. Anoieu and dokimasia
-both pin the shared database manager, and its ownership boundary is clear:
-koine supplies machinery while consumers own records. The old one-script
-assessment is obsolete.
+**Arete.** Three consumers — anoieu, dokimasia and now metagraphe — pin the same
+database-manager revision by lock file and keep ownership of their records. The
+append path they call is unchanged since that revision.
 
-**Elleipsis.** Its 42 stretch commits make it the busiest member after the
-president, but its two observed database consumers pin an older commit than
-the assessed head. That limits what recent activity proves about adoption.
-The current 7,059 implementation lines serve two jobs; keeping them shared is
-a stronger frugality case than simply keeping them few.
+**Elleipsis.** `eo_cmd`, 4.3k lines with tests, has no pinned consumer, and no
+consumer has adopted the newer close and check commands. No commits since
+September 28.
 
-**Parainesis.** Demonstrate one current command or database change at a consumer's
-chosen revision. Keep common behavior here and user-specific records in their
-owners; a third customer is not an arbitrary requirement for a better grade.
+**Parainesis.** Move one consumer's lock to the head and close a record with the
+newer `koine_close_db`, or record why the newer revision is not needed.
 
 ## kanon
 
 *Self-assessment: stathmos lives in this repository.*
 
-**Arete.** The status and tooling audits now exist under stathmos, and this review
-uses the inventory they inspect. The claim that kanon ships no instrument is
-withdrawn. Its central rules and presidency also have a purpose independent of
-owning an executable.
+**Arete.** Documentation fell from 12,236 to 6,685 lines, `docs/misc/` is gone, and
+the president made 43 of 568 member commits rather than a third of them. The
+September parainesis to review settled material has visibly been acted on.
 
-**Elleipsis.** It accounts for 119 of 363 member/president stretch commits and
-12,236 documentation lines against 3,322 implementation lines. Those figures
-identify an attention and reading cost, not proof of waste. A concrete place
-to review is the 2,643 lines in `docs/misc/`. The stale card/evidence pair at
-this pin shows that documentation volume has not ensured currency.
+**Elleipsis.** At the pin the registry had just recorded hermeneia's promotion
+without a tooling entry, its `why` claimed a policy pass that is red, and three
+tooling notes describe kairos and telos as they were weeks ago. The governance
+the ecosystem relies on was less current than the projects it describes.
 
-**Parainesis.** Review the miscellaneous discussions for material already settled
-or owned elsewhere. For the next governance addition, name the decision it
-clarifies or the reading it removes, then compare the resulting LOC at a fixed
-revision. Moving prose into a child or another repository is not an ecosystem
-saving by itself.
+**Parainesis.** Update registry and inventory notes when a member changes footing
+or capability, in the same change; add hermeneia's tooling entry.
 
 ## tachyon
 
-**Arete.** The job launcher and statistics profiler are real tools, and heuresis
-and elaphros each present research through a webpage. Its 39 stretch commits
-are accompanied by concrete outputs, correcting the earlier delivery grade
-based only on whether a result had reached cvc5.
+**Arete.** Metagraphe adds a koine-backed database of nineteen rewrite candidates,
+five from a benchmark comparison with recorded binary hashes and revisions. The
+published-reports workflow is green.
 
-**Elleipsis.** The repository carries 5,703 implementation and 7,396 documentation
-lines. Raw benchmark outputs stay on the execution host or in ignored working
-space, so a committed
-presentation is not enough to replay every claim from this checkout. This review
-establishes neither an upstream speedup nor who acted on the results.
+**Elleipsis.** Its own `checks` workflow has failed on every run since November 14.
+The launcher and profiler are unchanged since September and last launched a job
+on September 23, while research markdown grew to 12.4k lines. No candidate has a
+disposition.
 
-**Parainesis.** Tie one prominent presented result to the exact inputs, raw-output
-location, revision and interpretation needed to repeat it. Prefer that complete
-example over expanding the research queue, and use it to justify further reporting
-surface.
+**Parainesis.** Fix `scripts/check.py` until the pin is green. Carry one p1
+metagraphe candidate to a recorded cvc5 disposition before extending the
+directions documents.
 
 ## eschaton
 
-**Arete.** The front page is unusually clear that there is no solver and no tested
-claim yet. Its 17 commits and 2,552 documentation lines are explicitly proposals,
-so readers can distinguish activity from an implemented result.
+**Arete.** One of its proposals became telos, now a member. The front page separates
+notes from results and states the limits of what a Logos correctness statement
+would give.
 
-**Elleipsis.** There is no registered tool or artifact, nor an alternative
-qualifying central reference or role at the recorded pin. The LAW 11 gap and
-the limited delivery evidence agree here; the absence of code alone is not
-what determines the grade.
+**Elleipsis.** It still has no deliverable or recorded LAW 11 basis. Its
+`tools/telos/` notes describe a revision 165 commits old and still say no solver
+is built, contradicting the registry. The cvc6 and hawkeye children are one-page
+proposals.
 
-**Parainesis.** Produce one small, reproducible experiment from an existing
-proposal, or bring the intended central research purpose to a person for an
-explicit decision. Do not invent a tooling entry for ordinary documentation
-merely to turn the productive indicator green.
+**Parainesis.** Retire or refresh `tools/telos/` now that telos is its own member,
+and ask a person to record a LAW 11 basis or a parking decision.
 
 ## epikrisis
 
-**Arete.** The history analyzer, LOC analyzer and report webpage all exist. The
-September 19 reports have fourteen-source coverage and are used by this card;
-the old missing-census criticism is stale. A shared measurement instrument with
-4,403 implementation lines and an actual consumer is a good frugality case.
+**Arete.** Its December 4 census and LOC runs are pinned and replayable, and this
+edition's size table was produced with its instrument at its pin — an actual
+downstream use, checked by its own `check_run`.
 
-**Elleipsis.** Replaying a classifier faithfully does not establish complete
-coverage. This round found that it ignores iogos's three Isabelle theories,
-reporting only 84 implementation lines for that repository. Historical lexical
-matches also need interpretation, as its own report explains. The 4,932 document
-lines include research children and cannot all be charged to the two analyzers.
+**Elleipsis.** The `.thy` omission found in September is not fixed: 11,207 Isabelle
+lines in iogos remain invisible, with `.ML` besides. Its subject rule silently
+drops associates, and its census predates hermeneia's membership.
 
-**Parainesis.** Recognize Isabelle sources in the LOC classifier and recount the
-same revisions before making an iogos size comparison. Keep source coverage,
-classification changes and historical migrations explicit in subsequent reports.
+**Parainesis.** Teach the classifier Isabelle sources, include associates
+explicitly, and recount at this edition's pins.
 
 ## aisthesis
 
-**Arete.** Its readings and assessments serve the central research purpose named
-by LAW 8. The 2,281 documentation lines are the contribution; adding an invented
-program or registering ordinary docs as tooling would not improve it.
+**Arete.** It holds LAW 8's account of what the ecosystem does not intend to
+pursue, and eudaimonia's autarkeia cites it. Its README says exactly how much of
+its survey is settled.
 
-**Elleipsis.** Ten recent commits show attention, not that the literature
-judgments are correct or that a project changed direction because of them.
-This review did not independently read the external papers behind those judgments.
+**Elleipsis.** One commit since September; three of ten survey rows are unsettled,
+and its novelty judgments have, by its own account, not been checked by anyone.
 
-**Parainesis.** In the next review, connect one assessment to a specific ecosystem
-decision and the source passage supporting it. Keep speculative scenarios visibly
-separate from established research and keep the central account concise.
+**Parainesis.** Settle one open row, or tie one brainstorm item to a decision
+recorded in another project.
 
 ## eunoia
 
-**Arete.** The formatter is a concrete 1,093-line implementation, and mimesis's
-tutorials are an artifact. Housing language work together makes these
-contributions easier to find in principle; sapheneia need not be listed as a tool.
+**Arete.** The front page now describes the formatter, its check and diff modes
+and its refusal to guess, and CI runs its cases. September's entry-point failure
+is fixed. Sapheneia's `.eos` reference is linked from ethos, logos and
+eudaimonia.
 
-**Elleipsis.** The assessed README still says nothing here is a program, despite
-containing `eo_format/`. That is a specific entry-point failure. Its 6,422 document
-lines and eight commits partly reflect projects moving here, so they are not
-measures of newly created output. Formatter behavior was not exercised here.
+**Elleipsis.** No project at any pin runs the formatter, as the README itself says.
+The 295-file corpus measurement is documented, not replayed, and mimesis's
+example checks are outside CI.
 
-**Parainesis.** Put the formatter's purpose, invocation and check mode on the
-front page, alongside the tutorials and language documents. Remove the stale
-no-program claim and demonstrate one consumer using the formatter.
+**Parainesis.** Get one consuming repository to run `--check` in its workflow, or
+rerun the corpus measurement at recorded pins.
 
 ## paideia
 
-**Arete.** Bootcamp is a registered tutorial artifact. Its 7,790 lines explain
-most of the repository's 9,200 documentation lines and are intended output,
-not evidence that a tutorial should have been a program. The source baseline
-and exercise limitations are visible.
+**Arete.** The bootcamp remains a readable, source-pinned tutorial with a stated
+baseline and a link checker.
 
-**Elleipsis.** Twelve recent commits and source-linked chapters do not establish
-that a newcomer can complete an exercise. This review did not execute the
-bootcamp paths or observe a learner's result; delivery is available material,
-not established educational effectiveness.
+**Elleipsis.** Both children's ledgers are empty: no pull request reviewed, no
+issue worked. The checker is not in CI, and there have been no commits since
+September 21; no learner outcome is recorded.
 
-**Parainesis.** Record one end-to-end exercise attempt against its source baseline,
-including where instructions were insufficient. Use that result to shorten or
-repair a chapter before treating more chapters as the next improvement.
+**Parainesis.** Run one anakrisis review or one empeiria issue into its ledger, or
+ask a person to park the children. Put `check_guide.py` in CI.
 
 ## iogos
 
-**Arete.** The generated Isabelle checker and obligations are present, and its
-README states the missing soundness proof, model, parser and standalone runner.
-That makes an experimental scaffold legible without claiming a finished checker.
+**Arete.** The README is unambiguous — experimental, not for use, no soundness
+proof — and CI builds the Isabelle session and runs its fixtures.
 
-**Elleipsis.** Six commits establish early work, not an independently usable proof
-checking path. The reported 84 implementation LOC exclude three `.thy` files
-containing 2,276,986 bytes, so frugality is unrated. The documented generation
-path also depends on an older compiler revision.
+**Elleipsis.** The soundness theory is still a placeholder, the `isabelle-meta`
+backend it needs is on no maintained ethos branch, and there have been no commits
+since September 20. Its size is unmeasurable while `.thy` and `.ML` go uncounted.
 
-**Parainesis.** Demonstrate one reproducible generation-and-checking example with
-its precise compiler revision and unresolved obligations. Revisit the size grade
-only after epikrisis's classifier covers the actual Isabelle implementation.
+**Parainesis.** Land the backend on an ethos branch pinned by commit, or ask a
+person to record the project as paused.
 
 ## stathmos
 
-*Self-assessment: the project writing this page, already separately assessed.*
+*Self-assessment: the project writing this page.*
 
-**Arete.** Its executable audits now support inventory and productivity review.
-They provide the 32-entry tooling evidence used here; this is a delivered tool,
-not only a role or a paragraph. Its 3,154 implementation lines include its tests
-and are already counted inside kanon.
+**Arete.** Its audits produced this edition's tooling evidence over committed
+trees at every pin, and the evidence and card were again written in one review.
 
-**Elleipsis.** At the fixed kanon revision, the evidence was dated September 2 and
-the card September 16. The 756 documentation lines did not form a current,
-consistent assessment. This update addresses that defect but is outside the
-assessed revision; writing it cannot retroactively improve the grade.
+**Elleipsis.** At the assessed kanon revision this card was eleven weeks old and
+silent on three members, and the inventory it audits had a gap and stale notes.
+A stathmos that only acts when asked is not keeping the card current. This
+edition repairs that but is outside the graded pin.
 
-**Parainesis.** Keep future evidence and assessments in the same review, name the
-fixed pins, and check classifier coverage before interpreting totals. Reuse
-epikrisis's instruments instead of growing another history or LOC implementation.
-The next round can judge whether this edition actually made a decision easier.
+**Parainesis.** Re-pin and regrade when a member joins or changes footing, not on
+request. Reuse epikrisis's instruments rather than growing new ones, and keep
+running the pinned-tree audit this edition used.
 
 ## How to get a paragraph changed
 
 Say which claim or inference is wrong. A new recorded version can replace stale
 evidence; no issue, membership change or automatic grade follows. The most
-uncertain judgments here concern unexecuted pipelines, independently unverified
-outcomes and iogos's incomplete LOC coverage. The evidence page names those limits
-so they can be resolved rather than carried forward as undated allegations.
+uncertain judgments here are the hosted policy failure in hermeneia that a local
+run did not reproduce, kairos's unmeasured speed, and iogos's uncounted size.
+The evidence page names those limits so they can be resolved rather than
+carried forward as undated allegations.

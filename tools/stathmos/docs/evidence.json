@@ -1,327 +1,469 @@
 {
   "schema_version": 1,
   "snapshot": {
-    "date": "2026-09-19",
-    "cutoff": "2026-09-19T15:53:09+00:00",
-    "since": "2026-09-15T16:15:46-05:00",
-    "epikrisis_commit": "447ddb1657ed55a7c974d00a5279cb07eccc1945",
-    "kanon_commit": "443cc8d7909ebab58cb4fc042569c0dfbcb43091",
+    "date": "2026-12-05",
+    "cutoff": "2026-12-05T21:05:44+00:00",
+    "since": "2026-09-19T15:53:09+00:00",
+    "epikrisis_commit": "6f73f49f1208dfa51d68f0bcf17337c90cb64ee1",
+    "kanon_commit": "8e6c865ef33ca250af7cf73125f580d6b98307f3",
     "sources": [
       {
         "id": "aisthesis",
         "origin": "https://github.com/ajreynol/aisthesis",
-        "ref": "HEAD",
-        "commit": "262c93d2c0bab8b527ab65bc7b63e44ac40a3524",
+        "ref": "origin/main",
+        "commit": "cc7856b8cefab59dcbc8e8ee9167e4ddf1227b94",
         "first_commit": "2026-09-14",
-        "last_commit": "2026-09-18",
-        "commits": 11,
+        "last_commit": "2026-09-20",
+        "commits": 12,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 10,
+        "activity": 1,
         "implementation_lines": 0,
-        "documentation_lines": 2281,
-        "registered_deliverables": []
+        "documentation_lines": 2614,
+        "registered_deliverables": [],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu passed"
       },
       {
         "id": "anoieu",
         "origin": "https://github.com/ajreynol/anoieu",
-        "ref": "HEAD",
-        "commit": "4f1fb0aac1c58541f2cd1a4cacfbf9411e6d31c6",
+        "ref": "origin/main",
+        "commit": "0e8414b5ed496a7a58dd4942cdb7a508a21ca963",
         "first_commit": "2026-08-29",
-        "last_commit": "2026-09-19",
-        "commits": 269,
+        "last_commit": "2026-12-04",
+        "commits": 292,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 22,
-        "activity": 28,
-        "implementation_lines": 15850,
-        "documentation_lines": 8085,
+        "activity": 23,
+        "implementation_lines": 18805,
+        "documentation_lines": 8382,
         "registered_deliverables": [
           "anoieu_analyzer",
           "anoieu_bug_db",
           "anoieu_fuzz",
           "policy_check"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/policy.yml"
+        ],
+        "ci_at_pin": "ci passed"
       },
       {
         "id": "cvc5",
         "origin": "https://github.com/cvc5/cvc5",
-        "ref": "HEAD",
-        "commit": "a07d51307598ec718af427c4fb97645d2013ebb8",
+        "ref": "origin/main",
+        "commit": "2747bdb2be1195a6d45199884d8dfe140c1e6311",
         "first_commit": "2009-09-26",
-        "last_commit": "2026-09-17",
-        "commits": 14093,
+        "last_commit": "2026-12-05",
+        "commits": 14344,
         "branch": "main",
         "status": "foundation",
-        "uncommitted_paths": 0,
-        "activity": 7,
-        "implementation_lines": 1038850,
-        "documentation_lines": 15509,
+        "activity": 245,
+        "implementation_lines": 1038116,
+        "documentation_lines": 16601,
         "registered_deliverables": [
           "cvc5",
           "cvc5_proof_signatures"
-        ]
+        ],
+        "anoieu_policy_workflow": [],
+        "ci_at_pin": "CI and cpc-logos passed"
       },
       {
         "id": "dokimasia",
         "origin": "https://github.com/ajreynol/dokimasia",
-        "ref": "HEAD",
-        "commit": "54983f1bf19ea88dc555a2d4ff4b07d9640e5249",
+        "ref": "origin/main",
+        "commit": "88185b327fc540f7ebbf4de1d0a8dcfd803a6b97",
         "first_commit": "2026-08-30",
-        "last_commit": "2026-09-19",
-        "commits": 66,
+        "last_commit": "2026-11-14",
+        "commits": 90,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 42,
-        "activity": 23,
-        "implementation_lines": 9943,
-        "documentation_lines": 6799,
+        "activity": 24,
+        "implementation_lines": 21069,
+        "documentation_lines": 5541,
         "registered_deliverables": [
           "dokimasia_analyzer",
-          "dokimasia_bug_db"
-        ]
+          "dokimasia_bug_db",
+          "dokimasia_regression_audit",
+          "dokimasia_rewriter_report"
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "checks and anoieu passed"
       },
       {
         "id": "epikrisis",
         "origin": "https://github.com/ajreynol/epikrisis",
-        "ref": "HEAD",
-        "commit": "447ddb1657ed55a7c974d00a5279cb07eccc1945",
+        "ref": "origin/main",
+        "commit": "6f73f49f1208dfa51d68f0bcf17337c90cb64ee1",
         "first_commit": "2026-09-01",
-        "last_commit": "2026-09-19",
-        "commits": 50,
+        "last_commit": "2026-12-04",
+        "commits": 55,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 27,
-        "implementation_lines": 4403,
-        "documentation_lines": 4932,
+        "activity": 5,
+        "implementation_lines": 4544,
+        "documentation_lines": 5574,
         "registered_deliverables": [
           "epikrisis_site",
           "history_analyzer",
           "loc_analyzer"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu and Pages passed"
       },
       {
         "id": "eschaton",
         "origin": "https://github.com/ajreynol/eschaton",
-        "ref": "HEAD",
-        "commit": "772923914e9e4f62cc2744e203dba5c332d982fc",
+        "ref": "origin/main",
+        "commit": "2ca9fb382198328083773c2a6bd242c9b6e97c17",
         "first_commit": "2026-09-16",
-        "last_commit": "2026-09-18",
-        "commits": 17,
+        "last_commit": "2026-11-20",
+        "commits": 24,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 17,
+        "activity": 7,
         "implementation_lines": 0,
-        "documentation_lines": 2552,
-        "registered_deliverables": []
+        "documentation_lines": 2882,
+        "registered_deliverables": [],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu passed"
       },
       {
         "id": "ethos",
         "origin": "https://github.com/cvc5/ethos",
-        "ref": "HEAD",
-        "commit": "9aed6823725d6ed9c0cdcbfa73d623e47f57d8e8",
+        "ref": "origin/main",
+        "commit": "4387d4c6a757cb43ca465959bccd4c4b4a04d84a",
         "first_commit": "2023-07-18",
-        "last_commit": "2026-09-19",
-        "commits": 1063,
-        "branch": "rmDeprecated",
+        "last_commit": "2026-12-05",
+        "commits": 1113,
+        "branch": "main",
         "status": "candidate",
-        "uncommitted_paths": 19,
-        "activity": 3,
-        "implementation_lines": 48261,
-        "documentation_lines": 5752,
+        "activity": 51,
+        "implementation_lines": 59914,
+        "documentation_lines": 5445,
         "registered_deliverables": [
           "ethos_checker",
           "ethos_eoc",
           "ethos_plugins"
-        ]
+        ],
+        "anoieu_policy_workflow": [],
+        "ci_at_pin": "CI passed"
       },
       {
         "id": "eudaimonia",
         "origin": "https://github.com/ajreynol/eudaimonia",
-        "ref": "HEAD",
-        "commit": "b465b9d954bb021992ff4ac6c28c9d72975f9894",
+        "ref": "origin/main",
+        "commit": "08ccaad86bc855b59ae3de59cb7e2ba194b4a0d8",
         "first_commit": "2026-08-29",
-        "last_commit": "2026-09-19",
-        "commits": 104,
+        "last_commit": "2026-12-05",
+        "commits": 116,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 33,
-        "implementation_lines": 28868,
-        "documentation_lines": 13398,
+        "activity": 12,
+        "implementation_lines": 37514,
+        "documentation_lines": 11384,
         "registered_deliverables": [
           "euthyna_measurement",
           "euthyna_site",
           "new_checker"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "CI and anoieu passed"
       },
       {
         "id": "eunoia",
         "origin": "https://github.com/ajreynol/eunoia",
-        "ref": "HEAD",
-        "commit": "8cfb3ac5c3f6c01e453178de72200e265884a7bc",
+        "ref": "origin/main",
+        "commit": "e45cec743637ef5bb272d7b7a12bbd6e3d442bb0",
         "first_commit": "2026-09-19",
-        "last_commit": "2026-09-19",
-        "commits": 8,
+        "last_commit": "2026-10-06",
+        "commits": 16,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 1,
         "activity": 8,
-        "implementation_lines": 1591,
-        "documentation_lines": 6422,
+        "implementation_lines": 2317,
+        "documentation_lines": 8261,
         "registered_deliverables": [
           "eunoia_formatter",
           "mimesis_tutorials"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "tests and anoieu passed"
+      },
+      {
+        "id": "hermeneia",
+        "origin": "https://github.com/ajreynol/hermeneia",
+        "ref": "origin/main",
+        "commit": "30245e1a2d5dd858921610767820c96497e39413",
+        "first_commit": "2026-09-16",
+        "last_commit": "2026-12-05",
+        "commits": 24,
+        "branch": "main",
+        "status": "member",
+        "activity": 17,
+        "implementation_lines": 3843,
+        "documentation_lines": 3045,
+        "registered_deliverables": [],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu failed (step: check the selected policy contract); no other CI"
       },
       {
         "id": "iogos",
         "origin": "https://github.com/ajreynol/iogos",
-        "ref": "HEAD",
-        "commit": "e716d73c00c8e269f0d8aae65c69e9af0f04ec4e",
+        "ref": "origin/main",
+        "commit": "9059131dd0ce5840fc860bfacd468d1b1078c337",
         "first_commit": "2026-09-17",
-        "last_commit": "2026-09-19",
-        "commits": 6,
+        "last_commit": "2026-09-20",
+        "commits": 12,
         "branch": "main",
         "status": "associate",
-        "uncommitted_paths": 8,
         "activity": 6,
-        "implementation_lines": 84,
-        "documentation_lines": 586,
+        "implementation_lines": 698,
+        "documentation_lines": 931,
         "registered_deliverables": [
           "iogos_checker"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "CI passed"
+      },
+      {
+        "id": "kairos",
+        "origin": "https://github.com/ajreynol/kairos",
+        "ref": "origin/main",
+        "commit": "e98c461a77e70c17565c6d4e1727e72ad931522e",
+        "first_commit": "2026-11-22",
+        "last_commit": "2026-12-04",
+        "commits": 44,
+        "branch": "main",
+        "status": "member",
+        "activity": 44,
+        "implementation_lines": 236905,
+        "documentation_lines": 607,
+        "registered_deliverables": [
+          "kairos_checker",
+          "kairos_eoc",
+          "kairos_verification"
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "CI and anoieu passed"
       },
       {
         "id": "kanon",
         "origin": "https://github.com/ajreynol/kanon",
-        "ref": "HEAD",
-        "commit": "443cc8d7909ebab58cb4fc042569c0dfbcb43091",
+        "ref": "origin/main",
+        "commit": "8e6c865ef33ca250af7cf73125f580d6b98307f3",
         "first_commit": "2026-09-02",
-        "last_commit": "2026-09-19",
-        "commits": 139,
+        "last_commit": "2026-12-05",
+        "commits": 182,
         "branch": "main",
         "status": "president",
-        "uncommitted_paths": 0,
-        "activity": 119,
-        "implementation_lines": 3322,
-        "documentation_lines": 12236,
+        "activity": 43,
+        "implementation_lines": 4664,
+        "documentation_lines": 6685,
         "registered_deliverables": [
           "stathmos_audits"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "checks and anoieu passed"
       },
       {
         "id": "koine",
         "origin": "https://github.com/ajreynol/koine",
-        "ref": "HEAD",
-        "commit": "98e917993425eb2fec0047da4fa9ac0a3730627d",
+        "ref": "origin/main",
+        "commit": "a20a5784818b726d5f83d53ecb158f4558b33868",
         "first_commit": "2026-08-31",
-        "last_commit": "2026-09-19",
-        "commits": 55,
+        "last_commit": "2026-09-28",
+        "commits": 68,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 42,
-        "implementation_lines": 7059,
-        "documentation_lines": 2335,
+        "activity": 13,
+        "implementation_lines": 11852,
+        "documentation_lines": 2406,
         "registered_deliverables": [
           "bug_db_manager",
           "eo_cmd"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "koine and anoieu passed"
       },
       {
         "id": "logos",
         "origin": "https://github.com/cvc5/logos",
-        "ref": "HEAD",
-        "commit": "e8fa24414aa69ede1f065f2cecf41fafb5aa05d8",
+        "ref": "origin/main",
+        "commit": "c88e4c2d16e9e5da9c5a234552a259092a669219",
         "first_commit": "2026-03-03",
-        "last_commit": "2026-09-18",
-        "commits": 716,
-        "branch": "housekeep-0918",
+        "last_commit": "2026-12-05",
+        "commits": 784,
+        "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 5,
-        "implementation_lines": 814910,
-        "documentation_lines": 6923,
+        "activity": 70,
+        "implementation_lines": 845100,
+        "documentation_lines": 7738,
         "registered_deliverables": [
           "logos_checker",
           "logos_cpcmini",
           "logos_installer",
-          "logos_parser"
-        ]
+          "logos_parser",
+          "logos_verification"
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "CI passed, including the cpc-proofs jobs"
       },
       {
         "id": "paideia",
         "origin": "https://github.com/ajreynol/paideia",
-        "ref": "HEAD",
-        "commit": "8240ce9e82c2ea5847b5884ceb621c15169c83e4",
+        "ref": "origin/main",
+        "commit": "a047b764b3b521cd8c5ca0e83cc302feb20a7ff7",
         "first_commit": "2026-09-18",
-        "last_commit": "2026-09-19",
-        "commits": 12,
+        "last_commit": "2026-09-21",
+        "commits": 18,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 1,
-        "activity": 12,
-        "implementation_lines": 1079,
-        "documentation_lines": 9200,
+        "activity": 6,
+        "implementation_lines": 1146,
+        "documentation_lines": 9177,
         "registered_deliverables": [
           "paideia_bootcamp"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu passed"
+      },
+      {
+        "id": "pathos",
+        "origin": "https://github.com/daniel-larraz/pathos",
+        "ref": "origin/main",
+        "commit": "a152553d351836e53d3eb0c2f56a891d81b4ef3d",
+        "first_commit": "2026-11-13",
+        "last_commit": "2026-12-05",
+        "commits": 451,
+        "branch": "main",
+        "status": "candidate",
+        "activity": 451,
+        "implementation_lines": 1240665,
+        "documentation_lines": 8270,
+        "registered_deliverables": [],
+        "anoieu_policy_workflow": [],
+        "ci_at_pin": "CI passed; nightly proofs workflow last green at 4b480a3, six scripts-only commits earlier"
       },
       {
         "id": "tachyon",
         "origin": "https://github.com/ajreynol/tachyon",
-        "ref": "HEAD",
-        "commit": "e400a97fc9fd7138500996f3176871a2871bee3d",
+        "ref": "origin/main",
+        "commit": "029e1492ea622d2604cfef42950c57433295bdbf",
         "first_commit": "2026-09-14",
-        "last_commit": "2026-09-19",
-        "commits": 51,
+        "last_commit": "2026-11-14",
+        "commits": 109,
         "branch": "main",
         "status": "member",
-        "uncommitted_paths": 0,
-        "activity": 39,
-        "implementation_lines": 5703,
-        "documentation_lines": 7396,
+        "activity": 58,
+        "implementation_lines": 7258,
+        "documentation_lines": 14556,
         "registered_deliverables": [
           "elaphros_site",
           "heuresis_site",
           "job_launcher",
+          "metagraphe_rewrite_db",
           "stats_profiler"
-        ]
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "anoieu and reports passed; checks failed (scripts/check.py), red since 2026-11-14"
+      },
+      {
+        "id": "telos",
+        "origin": "https://github.com/ajreynol/telos",
+        "ref": "origin/main",
+        "commit": "08f9a65d349b6a8c61779d90f66a7ffd6f30f55e",
+        "first_commit": "2026-11-12",
+        "last_commit": "2026-12-05",
+        "commits": 237,
+        "branch": "main",
+        "status": "member",
+        "activity": 237,
+        "implementation_lines": 102173,
+        "documentation_lines": 5256,
+        "registered_deliverables": [
+          "telos_solver",
+          "telos_verification"
+        ],
+        "anoieu_policy_workflow": [
+          ".github/workflows/anoieu.yml"
+        ],
+        "ci_at_pin": "CI (including TelosFull) and anoieu passed"
       }
     ]
   },
   "method": {
     "history_window": "git rev-list --count --since-as-filter=SINCE --until=CUTOFF COMMIT",
-    "history_tool": "history_analyzer/bin/epikrisis",
+    "pins": "each repository's origin default branch (refs/remotes/origin/HEAD) after git fetch at the cutoff",
     "loc_tool": "loc_analyzer/bin/loc",
     "loc_rules_version": 2,
     "loc_exclude": [],
-    "loc_files_digest_sha256": "91a46dc7e585e0ac83d649043fc1502635897a3306b53010debdcebcb605967c",
+    "loc_files_digest_sha256": "986b17ed3cbd36fa86f98a3548ebbad3a9bbbad3b7bc013fcf3df297ed7de83c",
     "loc_functions": [
       "count_tree",
       "write_run",
       "check_run"
     ],
     "working_tree_changes": "excluded",
-    "tooling": "tooling_audit.inspect over Git trees at snapshot commits; Tree.root=None"
+    "tooling": "tooling_audit.inspect over Git trees at snapshot commits; Tree.root=None",
+    "ci": "gh run list --commit PIN, read at the cutoff; a pass is a recorded run, not a build repeated here",
+    "policy_reproduction": "hermeneia@30245e1 checked locally with anoieu@0e8414b scripts/policy_check.py --policy-version 1 over a git archive of the pin: 0 failures, 13 skipped; the hosted failure's cause was not determined"
   },
   "totals": {
-    "activity": 379,
-    "member_president_activity": 363,
-    "implementation_lines": 1979923,
-    "documentation_lines": 104406,
-    "tools": 23,
-    "artifacts": 9
+    "activity": 1321,
+    "member_president_activity": 568,
+    "implementation_lines": 3636583,
+    "documentation_lines": 125355,
+    "tools": 27,
+    "artifacts": 14
   },
   "tooling": {
-    "gaps": [],
+    "gaps": [
+      "hermeneia/Hermeneia: unregistered directory; record tooling or an exclusion with a reason",
+      "hermeneia/Instances: unregistered directory; record tooling or an exclusion with a reason",
+      "hermeneia/bench: unregistered directory; record tooling or an exclusion with a reason",
+      "hermeneia/probes: unregistered directory; record tooling or an exclusion with a reason",
+      "pathos/crates: unregistered directory; record tooling or an exclusion with a reason",
+      "pathos/generated: unregistered directory; record tooling or an exclusion with a reason",
+      "pathos/proofs: unregistered directory; record tooling or an exclusion with a reason",
+      "pathos/proofs-cpc: unregistered directory; record tooling or an exclusion with a reason"
+    ],
     "unverified": [],
     "notes": [
-      "ethos_eoc: layout gap: Python driver is under tools/eoc/; C++ implementation is shared across plugins/ (ethos/tools/eoc)"
+      "ethos_eoc: layout gap: Python driver is under tools/eoc/; C++ implementation is shared across plugins/ (ethos/tools/eoc)",
+      "kairos_eoc: layout gap: implementation spans multiple directories (kairos/eoc)",
+      "kairos_verification: layout gap: implementation spans multiple directories (kairos/verification)",
+      "logos_verification: layout gap: verification/ holds only the Lake configuration; with srcDir set to the repository root it builds the Cpc.Spec, Cpc.SmtModel and Cpc.Proofs modules (and their CpcMini counterparts) that live under Cpc/ and CpcMini/ (logos/verification)",
+      "telos_solver: layout gap: the executables' roots, Main.lean and FuzzMain.lean, sit at the repository root beside the Telos/ library (telos/Telos)"
     ],
     "entries": [
       {
@@ -385,7 +527,7 @@
         "repo": "dokimasia",
         "availability": "present",
         "layout": "top-level",
-        "path": "dokimasia"
+        "path": "dokimasia_analyzer"
       },
       {
         "id": "dokimasia_bug_db",
@@ -395,6 +537,24 @@
         "availability": "present",
         "layout": "top-level",
         "path": "bug_db"
+      },
+      {
+        "id": "dokimasia_regression_audit",
+        "kind": "tool",
+        "owner": "dokimasia",
+        "repo": "dokimasia",
+        "availability": "present",
+        "layout": "top-level",
+        "path": "regression_audit"
+      },
+      {
+        "id": "dokimasia_rewriter_report",
+        "kind": "artifact",
+        "owner": "dokimasia",
+        "repo": "dokimasia",
+        "availability": "present",
+        "layout": "top-level",
+        "path": "rewriter_report"
       },
       {
         "id": "elaphros_site",
@@ -514,6 +674,33 @@
         "path": "job_launcher"
       },
       {
+        "id": "kairos_checker",
+        "kind": "checker",
+        "owner": "kairos",
+        "repo": "kairos",
+        "availability": "present",
+        "layout": "top-level",
+        "path": "Kairos"
+      },
+      {
+        "id": "kairos_eoc",
+        "kind": "tool",
+        "owner": "kairos",
+        "repo": "kairos",
+        "availability": "present",
+        "layout": "split",
+        "path": "eoc"
+      },
+      {
+        "id": "kairos_verification",
+        "kind": "artifact",
+        "owner": "kairos",
+        "repo": "kairos",
+        "availability": "present",
+        "layout": "split",
+        "path": "verification"
+      },
+      {
         "id": "loc_analyzer",
         "kind": "tool",
         "owner": "epikrisis",
@@ -557,6 +744,24 @@
         "availability": "present",
         "layout": "top-level",
         "path": "Logos"
+      },
+      {
+        "id": "logos_verification",
+        "kind": "artifact",
+        "owner": "logos",
+        "repo": "logos",
+        "availability": "present",
+        "layout": "exception",
+        "path": "verification"
+      },
+      {
+        "id": "metagraphe_rewrite_db",
+        "kind": "database",
+        "owner": "metagraphe",
+        "repo": "tachyon",
+        "availability": "present",
+        "layout": "top-level",
+        "path": "tools/metagraphe/rewrite_db"
       },
       {
         "id": "mimesis_tutorials",
@@ -611,6 +816,24 @@
         "availability": "present",
         "layout": "top-level",
         "path": "stats_profiler"
+      },
+      {
+        "id": "telos_solver",
+        "kind": "solver",
+        "owner": "telos",
+        "repo": "telos",
+        "availability": "present",
+        "layout": "exception",
+        "path": "Telos"
+      },
+      {
+        "id": "telos_verification",
+        "kind": "artifact",
+        "owner": "telos",
+        "repo": "telos",
+        "availability": "present",
+        "layout": "top-level",
+        "path": "verification"
       }
     ]
   },
@@ -618,73 +841,79 @@
     {
       "repo": "eunoia",
       "prefix": "eo_format/",
-      "implementation_lines": 1093,
+      "implementation_lines": 1348,
       "documentation_lines": 0
     },
     {
       "repo": "ethos",
       "prefix": "tools/eoc/",
-      "implementation_lines": 9348,
-      "documentation_lines": 2756
+      "implementation_lines": 9033,
+      "documentation_lines": 1679
     },
     {
       "repo": "ethos",
       "prefix": "plugins/",
-      "implementation_lines": 17338,
-      "documentation_lines": 206
+      "implementation_lines": 27422,
+      "documentation_lines": 875
     },
     {
       "repo": "kanon",
       "prefix": "tools/stathmos/",
-      "implementation_lines": 3154,
-      "documentation_lines": 756
+      "implementation_lines": 4458,
+      "documentation_lines": 980
     },
     {
       "repo": "kanon",
-      "prefix": "docs/misc/",
+      "prefix": "tools/ynoia/",
       "implementation_lines": 0,
-      "documentation_lines": 2643
+      "documentation_lines": 1497
+    },
+    {
+      "repo": "kanon",
+      "prefix": "docs/",
+      "implementation_lines": 0,
+      "documentation_lines": 4082
     },
     {
       "repo": "paideia",
       "prefix": "bootcamp/",
       "implementation_lines": 0,
-      "documentation_lines": 7790
+      "documentation_lines": 7902
     },
     {
       "repo": "eudaimonia",
       "prefix": "new_checker/",
-      "implementation_lines": 21220,
-      "documentation_lines": 955
+      "implementation_lines": 29448,
+      "documentation_lines": 1045
     },
     {
       "repo": "eudaimonia",
-      "prefix": "tools/euthyna/measurement/",
-      "implementation_lines": 4594,
-      "documentation_lines": 62
-    },
-    {
-      "repo": "eudaimonia",
-      "prefix": "tools/euthyna/report_site/",
-      "implementation_lines": 826,
-      "documentation_lines": 24
+      "prefix": "tools/euthyna/",
+      "implementation_lines": 6797,
+      "documentation_lines": 1358
     },
     {
       "repo": "logos",
       "prefix": "Cpc/",
-      "implementation_lines": 751932,
+      "implementation_lines": 773650,
       "documentation_lines": 0
     },
     {
       "repo": "logos",
-      "prefix": "Cpc/Proofs/RuleSupport/",
-      "implementation_lines": 352795,
+      "prefix": "Cpc/Proofs/",
+      "implementation_lines": 755157,
       "documentation_lines": 0
     },
     {
       "repo": "logos",
-      "prefix": "Cpc/Proofs/Rules/",
-      "implementation_lines": 279000,
+      "prefix": "CpcMini/",
+      "implementation_lines": 19441,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "logos",
+      "prefix": "Logos/",
+      "implementation_lines": 2328,
       "documentation_lines": 0
     },
     {
@@ -698,49 +927,220 @@
       "prefix": "stats_profiler/",
       "implementation_lines": 1306,
       "documentation_lines": 0
+    },
+    {
+      "repo": "tachyon",
+      "prefix": "tools/",
+      "implementation_lines": 3923,
+      "documentation_lines": 12408
+    },
+    {
+      "repo": "telos",
+      "prefix": "Telos/",
+      "implementation_lines": 66541,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "telos",
+      "prefix": "Telos/Solver/",
+      "implementation_lines": 32130,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "telos",
+      "prefix": "verification/",
+      "implementation_lines": 25672,
+      "documentation_lines": 223
+    },
+    {
+      "repo": "telos",
+      "prefix": "test/",
+      "implementation_lines": 2240,
+      "documentation_lines": 138
+    },
+    {
+      "repo": "telos",
+      "prefix": "TelosTests/",
+      "implementation_lines": 779,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "kairos",
+      "prefix": "Kairos/",
+      "implementation_lines": 57227,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "kairos",
+      "prefix": "Kairos/Gen/",
+      "implementation_lines": 54287,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "kairos",
+      "prefix": "eoc/",
+      "implementation_lines": 4421,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "kairos",
+      "prefix": "verification/",
+      "implementation_lines": 173570,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "kairos",
+      "prefix": "soundness/",
+      "implementation_lines": 158,
+      "documentation_lines": 33
+    },
+    {
+      "repo": "hermeneia",
+      "prefix": "Hermeneia/",
+      "implementation_lines": 177,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "hermeneia",
+      "prefix": "Instances/",
+      "implementation_lines": 2944,
+      "documentation_lines": 71
+    },
+    {
+      "repo": "hermeneia",
+      "prefix": "bench/",
+      "implementation_lines": 479,
+      "documentation_lines": 77
+    },
+    {
+      "repo": "hermeneia",
+      "prefix": "probes/",
+      "implementation_lines": 132,
+      "documentation_lines": 49
+    },
+    {
+      "repo": "pathos",
+      "prefix": "crates/",
+      "implementation_lines": 17573,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "pathos",
+      "prefix": "generated/",
+      "implementation_lines": 362109,
+      "documentation_lines": 836
+    },
+    {
+      "repo": "pathos",
+      "prefix": "proofs/",
+      "implementation_lines": 63228,
+      "documentation_lines": 31
+    },
+    {
+      "repo": "pathos",
+      "prefix": "proofs-cpc/",
+      "implementation_lines": 788159,
+      "documentation_lines": 38
+    },
+    {
+      "repo": "anoieu",
+      "prefix": "anoieu_analyzer/",
+      "implementation_lines": 8660,
+      "documentation_lines": 2246
+    },
+    {
+      "repo": "anoieu",
+      "prefix": "anoieu_fuzz/",
+      "implementation_lines": 3427,
+      "documentation_lines": 779
+    },
+    {
+      "repo": "anoieu",
+      "prefix": "policy_check/",
+      "implementation_lines": 2425,
+      "documentation_lines": 446
+    },
+    {
+      "repo": "dokimasia",
+      "prefix": "dokimasia_analyzer/",
+      "implementation_lines": 6617,
+      "documentation_lines": 180
+    },
+    {
+      "repo": "dokimasia",
+      "prefix": "regression_audit/",
+      "implementation_lines": 372,
+      "documentation_lines": 211
+    },
+    {
+      "repo": "dokimasia",
+      "prefix": "rewriter_report/",
+      "implementation_lines": 9118,
+      "documentation_lines": 815
+    },
+    {
+      "repo": "iogos",
+      "prefix": "Cpc/",
+      "implementation_lines": 193,
+      "documentation_lines": 0
+    },
+    {
+      "repo": "koine",
+      "prefix": "bug_db_manager/",
+      "implementation_lines": 1780,
+      "documentation_lines": 513
+    },
+    {
+      "repo": "koine",
+      "prefix": "eo_cmd/",
+      "implementation_lines": 4320,
+      "documentation_lines": 667
+    },
+    {
+      "repo": "epikrisis",
+      "prefix": "history_analyzer/",
+      "implementation_lines": 3002,
+      "documentation_lines": 2583
+    },
+    {
+      "repo": "epikrisis",
+      "prefix": "loc_analyzer/",
+      "implementation_lines": 1035,
+      "documentation_lines": 400
     }
   ],
   "loc_coverage_gaps": [
     {
+      "source": "iogos",
+      "path": "Cpc/Cpc_Checker.thy",
+      "object": "e0fb73c321cdf1b306e050e25e4dfe13cecebcaa",
       "bytes": 2118602,
       "category": "ignored",
-      "mode": "100644",
-      "object": "e0fb73c321cdf1b306e050e25e4dfe13cecebcaa",
-      "path": "Cpc/Cpc_Checker.thy",
-      "reason": "data-or-unrecognized-text",
-      "source": "iogos"
-    },
-    {
-      "bytes": 156404,
-      "category": "ignored",
-      "mode": "100644",
-      "object": "c05129484c987fb41f71ffa0d48ceb24954f875c",
-      "path": "Cpc/Cpc_Spec.thy",
-      "reason": "data-or-unrecognized-text",
-      "source": "iogos"
-    },
-    {
-      "bytes": 1980,
-      "category": "ignored",
-      "mode": "100644",
-      "object": "8e26d017121c79cebd92a375787d348a9c82e08b",
-      "path": "Cpc/Soundness/Soundness.thy",
-      "reason": "data-or-unrecognized-text",
-      "source": "iogos"
+      "reason": "data-or-unrecognized-text"
     }
   ],
   "bug_database_records": [
     {
       "repo": "anoieu",
       "path": "bug_db/bugs.json",
-      "records": 82,
-      "closed_with_commit": 25
+      "records": 91,
+      "closed_on": 44,
+      "closed_with_commit": 34
     },
     {
       "repo": "dokimasia",
       "path": "bug_db/bugs.json",
       "records": 197,
+      "closed_on": 1,
       "closed_with_commit": 1
+    },
+    {
+      "repo": "tachyon",
+      "path": "tools/metagraphe/rewrite_db/rewrites.json",
+      "records": 19,
+      "closed_on": 0,
+      "closed_with_commit": 0
     }
-  ]
+  ],
+  "loc_coverage_gaps_note": "the classifier recognizes neither Isabelle .thy nor .ML; iogos's four .thy files total 2,277,768 bytes (11,207 lines); only files over 200,000 bytes are listed"
 }
