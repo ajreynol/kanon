@@ -313,8 +313,9 @@ Isabelle lemmas from RARE rewrite rules, tracked for comparison.
 **kairos** (Eunoia member; *proper noun*): A fast CPC proof checker written in
 Lean 4 and generated from CPC, with a machine-checked proof that it accepts only
 what [logos](#logos) accepts — so it inherits logos’s soundness theorem and adds
-nothing to what must be trusted. It covers all of CPC’s rules but has no parser
-or executable yet. An experiment in the same bet as [pathos](#pathos), made in
+nothing to what must be trusted. It covers all of CPC’s rules, and its
+executable reads proofs with logos’s parser and can check them against an
+SMT-LIB input with `--reference`. An experiment in the same bet as [pathos](#pathos), made in
 Lean rather than Rust. From Greek καιρός, “the right moment,” the rhetorical
 mode beside ethos, pathos and logos; its README reads it as the one about time,
 for the checker built for speed.
@@ -425,8 +426,8 @@ checkers sharing one front end. The `pathos` executable checks
 [CPC](#cpc) proofs alone, running a checker that ethos’s `rust-meta` stage
 compiles from CPC, and answers `correct`, `incorrect` or `incomplete` as
 [logos](#logos) does. That checker is translated to Lean and is being proved
-against logos: the theorem is done for a checker compiled from CpcMini, logos’s
-five-rule calculus, and not yet for the full CPC that `pathos` runs. The front
+against logos: the theorem holds, with no `sorry`, for the full CPC that
+`pathos` runs, and covers its `correct` only. The front
 end is tested rather than verified. **`pathos-eo`**, the executable called
 `pathos` until 2026-11-16, interprets any Eunoia signature as a drop-in
 replacement for [ethos](#ethos), kept equal to it by differential testing; it is

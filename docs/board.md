@@ -10,39 +10,48 @@ decisions about what to park. Figures come from that review at the named
 revisions. Its scratch runs are not committed, so re-take a figure before
 relying on it.
 
+**Rechecked on 2026-12-05** against logos `0fddfb6b`, cvc5's pin and CI
+workflow, ethos `97ce8fce`, anoieu `0e8414b5`, pathos `4b480a3`, kairos
+`e98c461` and dokimasia's and tachyon's latest hosted runs. `B49` and `B54`
+were not rechecked.
+
 ## B45 — check the full logos proof, and report its axioms
 
 **Task:** make a scheduled job establish what logos's soundness claim rests on.
 **Entities:** `logos`
-**Status:** ready — read 2026-11-05 at logos `75c7ee67`. `scripts/run-ci.sh`
-builds 3 of the 607 rule files (`Refl`, `Contra`, `Trans`). No `#print axioms`
-exists anywhere in the tree. `native_decide` appears on 611 lines in 205 files
-and `scripts/check-proof-hygiene.sh` does not look for it, so the compiler is
-trusted by the proofs as well as by the executable. The review's 607-of-609
-rule figure is a text scan for `sorry`, not a build, and no full build was run
-at this revision. #491 patched rule files right after #489, which may mean
-breakage got past CI; that is unconfirmed.
+**Status:** in progress — rechecked 2026-12-05 at logos `0fddfb6b`. Most of
+this has landed. Since #544 (12-03), CI builds every rule proof, the checker
+and `Cpc.ApiCorrect` on every pull request and on main
+(`.github/workflows/cpc-proofs.yml`, about 6.7 hours cold, in parallel batches).
+Main's build is published as a pre-release. #514 (11-18) removed
+`native_decide`. `scripts/check-proof-hygiene.sh` now rejects it and the other
+compiled-code axioms, and no `.lean` file contains `sorry`. **What is left:** CI
+prints no axioms of the fully built theorem. The axiom check in
+`scripts/check-checker-soundness.sh` runs with the rule lemmas stubbed by `sorry`
+and allowlists `sorryAx`, and `run-ci.sh` notes that CI does not run it. pathos's
+`scripts/proofs-axioms` and kairos's README report standard axioms downstream,
+over logos's proofs.
 **Channel:** **upstream, by a person**.
-**Next:** run the full rule build once at a recorded revision, then schedule it
-with `#print axioms correct___logos_check_proof` in its output.
-**Prompt — `logos`:** add a scheduled job that builds every rule file and
-`Cpc.ApiCorrect`, records the commit, and prints the theorem's axioms. Keep the
-axiom list visible and decide whether to allowlist it.
+**Next:** add `#print axioms correct___logos_check_proof` to the `final` job of
+`cpc-proofs.yml`, failing on anything beyond Lean's three.
+**Prompt — `logos`:** after the full build, print the soundness theorem's axioms
+in CI and fail on anything outside `propext`, `Classical.choice` and
+`Quot.sound`.
 **HUMAN FEEDBACK:**
 
 ## B46 — state exactly what `correct` establishes
 
 **Task:** correct logos's documents where they say more or less than the code.
 **Entities:** `logos`
-**Status:** ready — read 2026-11-05 at logos `75c7ee67`. `reference` is ignored
-(`Logos/Parser/Core.lean`, comment: *the input problem is not checked against*),
-so `correct` covers the proof's own assumptions and not an input file. The
-README's wording is accurate but easy to misread. `Cpc/SmtModel.lean` is
-generated from the signature by the compiler that generates the checker, while
-the README and `docs/smt-lib-conformance.md` call it independent. Those two pages
-also predate #489's handling of uninterpreted-sort cardinality. `native_decide`
-is undocumented. `scripts/run-ci.sh` and `scripts/check-checker-soundness.sh`
-still say 591 rule files.
+**Status:** ready — rechecked 2026-12-05 at logos `0fddfb6b`. `reference` is
+still ignored (`Logos/Parser/Core.lean`: *the input problem is not checked
+against*), so `correct` covers the proof's own assumptions and not an input
+file. Kairos now checks a reference, with a proof that an accepted assumption is
+an assertion (`--reference`, at `e98c461`), which shows it can be done over
+logos's definitions. `Cpc/SmtModel.lean` is still generated from the signature,
+as its header says, while the README's opening still calls it an independent
+model semantics. The `native_decide` and 591-rule-file points are resolved:
+both are gone from the tree.
 **Channel:** **upstream, by a person**.
 **Next:** decide whether `reference` should be honoured or the limit only stated.
 **Prompt — `logos`:** correct these statements against the code, and state the
@@ -54,10 +63,11 @@ the generated specification.
 
 **Task:** protect the end-to-end path, which nothing runs automatically today.
 **Entities:** `cvc5`, `logos`
-**Status:** ready — read 2026-11-05. cvc5's `cpc_logos.yml` checks signature sync
-and that logos's CI passed at the pin; it does not pass `--tester cpc-logos`.
-cvc5's logos pin (`contrib/get-logos-checker`) is `a4ab2f8`, 9 logos commits
-behind `75c7ee67` and before #484 and #489. A one-off run on 2026-11-04, with a
+**Status:** ready — rechecked 2026-12-05. cvc5's logos pin
+(`contrib/get-logos-checker`) is now `926cb3a1` (logos #545, 12-04), past #484
+and #489. `cpc_logos.yml`, revised 12-04 (cvc5 #13254), still only checks that
+logos's CI passed at the pinned content, on every push and daily. No cvc5
+workflow passes `--tester cpc-logos`. Earlier figures, read 2026-11-05: A one-off run on 2026-11-04, with a
 modified safe-mode cvc5 build, returned `correct` on 709 of 758 applicable
 regressions; 711 of the 1,469 `unsat` files were not applicable. Ethos passed
 757, and logos accepted nothing ethos rejected.
@@ -65,7 +75,7 @@ regressions; 711 of the 1,469 `unsat` files were not applicable. Ethos passed
 its maintainers' decision.
 **Next:** repeat the run on an unmodified safe-mode build and record the result.
 **Prompt — `cvc5`:** consider a nightly safe-mode job running
-`--tester cpc-logos`, and moving the logos pin past #489.
+`--tester cpc-logos` at the current pin.
 **Prompt — `logos`:** say which revision is ready to be pinned.
 **HUMAN FEEDBACK:**
 
@@ -80,7 +90,10 @@ buckets still disagree: 21 where logos refuses, 8 where logos accepts what ethos
 refuses, 1 ethos fatal. Five of the 8 were read: parser laxity on assumption sets
 that really are contradictory, such as `(step -1 ...)`, not soundness failures.
 Three remain unread. Bucket `ty-bbdf0a` matches a row withdrawn as a shrinker
-artefact and needs another look.
+artefact and needs another look. Since then both parsers have changed: logos
+#514, #552 and #553, and ethos #308 and #309. On 12-04 anoieu closed one
+lambda disagreement (`FUZ0005`, fixed by logos `e0cdc333`), but this campaign
+has not been replayed.
 **Channel:** **findings**, through anoieu and carried by a person.
 **Next:** rebuild both checkers, replay, and read the remaining 3 buckets.
 **Prompt — `anoieu`:** promote what survives into the bug database with its
@@ -109,6 +122,27 @@ timing and rejection rates with a recorded baseline.
 apply after #484.
 **HUMAN FEEDBACK:**
 
+## B57 — time the verified checkers against ethos on one corpus
+
+**Task:** turn one run into an answer to whether a verified checker can stand in
+for ethos.
+**Entities:** `pathos`, `kairos`, `logos`, `ethos`
+**Status:** ready — read 2026-12-05. Both verified checkers now prove their
+`correct` sound for the full CPC: pathos at `4b480a3`, with no `sorry`, and kairos
+at `e98c461`, refining logos with standard axioms. Each has an executable.
+Pathos's `docs/pathos-cpc.md` records one run, from 2026-11-18, on one machine,
+over 400 safe-corpus proofs: `pathos` 10.8 s, ethos 31.6 s, logos 880.9 s with 6
+timeouts. Kairos's `docs/vision.md` plans its row in the same harness, and it
+has not been taken.
+**Channel:** **upstream, by a person**.
+**Next:** run kairos in pathos's `scripts/compare-logos` at the current pins and
+record the table.
+**Prompt — `kairos`:** add your row to pathos's harness, on both corpora, with
+the revisions and machine recorded.
+**Prompt — `pathos`:** rerun the table now that the full theorem holds, at the
+same pins.
+**HUMAN FEEDBACK:**
+
 ## B50 — write the logos and ethos-eoc paper
 
 **Task:** publish the construction, with its theorem stated exactly.
@@ -128,33 +162,29 @@ regeneration costs, using `docs/smt-model-definitions.pdf` as the starting point
 
 **Task:** give outsiders a clear right to reuse this work.
 **Entities:** `kanon`, `logos`
-**Status:** waiting on the maintainer — read 2026-11-05. Of the 16 checkouts on the
-maintainer's machine, only ethos licenses its own code; logos's `licenses/` covers
-lean-smt alone. Choosing a licence is a person's decision, and for a repository
-with other contributors it is not one person's alone.
+**Status:** waiting on the maintainer — rechecked 2026-12-05. **logos is done:**
+#549 (12-04) added a BSD 3-clause licence (`COPYING`, `AUTHORS`) beside the
+lean-smt notice, and pathos applied it to the parts it generates from logos's
+signature (`ab2939a`). In the 11-05 review, ethos was the only other checkout
+that licensed its own code. Choosing a licence is a person's decision, and for a
+repository with other contributors it is not one person's alone.
 **Channel:** **internal** decision, then each repository's own.
-**Next:** choose a licence for logos first, because the paper depends on it, then
-for tutorials and the rest.
+**Next:** choose licences for the tutorials and the remaining repositories.
 **Prompt — `kanon`:** policy states no licence requirement; do not add one as part
 of this item.
-**Prompt — `logos`:** once chosen, add the licence alongside the existing lean-smt
-notice.
 **HUMAN FEEDBACK:**
 
 ## B52 — turn the two red members green
 
-**Task:** repair dokimasia's tests and tachyon's policy check.
-**Entities:** `dokimasia`, `tachyon`
-**Status:** ready — read 2026-11-04. dokimasia's `checks` run on `b9102ba` failed.
-`tests/test_pin.py` fails at that commit and passes with the uncommitted link
-cleanup in the maintainer's checkout applied to a scratch copy; the `ratchets` job
-needs a cvc5 checkout and was not run. tachyon's local check fails one link,
-`tools/heuresis/docs/progress.md` to `directions.md#the-reference`. Its hosted
-result was not read, because the API limit was reached.
-**Channel:** **internal** to each repository.
-**Next:** commit dokimasia's cleanup after review, and read both hosted runs.
-**Prompt — `dokimasia`:** review and commit the uncommitted cleanup.
-**Prompt — `tachyon`:** repair that link.
+**Task:** repair tachyon's failing check; dokimasia's is repaired.
+**Entities:** `tachyon`
+**Status:** ready — rechecked 2026-12-05. **dokimasia is green:** `checks`
+passed at `88185b3` (11-14). **tachyon is still red:** `checks` failed at
+`029e149` (11-14), its latest run. The log was not read. On 11-04 its local check
+failed one link, `tools/heuresis/docs/progress.md` to `directions.md#the-reference`.
+**Channel:** **internal** to the repository.
+**Next:** read tachyon's failing run and repair what it reports.
+**Prompt — `tachyon`:** repair the failing check, starting with that link.
 **HUMAN FEEDBACK:**
 
 ## B53 — bring anoieu's bug database up to date
@@ -168,7 +198,13 @@ ethos main. `48d0d199` has changed behaviour, and `4bdbda42`'s note that `forall
 also fails is stale. The fuzzer's default logos binary predates logos #471, so it
 can report defects that are already fixed.
 **Channel:** **findings**, carried by a person where another owner is involved.
-**Next:** rebuild both checkers, set `$LOGOS` and `$ETHOS`, and run closure.
+**Update 2026-12-05:** at `0e8414b5` anoieu replayed `FUZ0005` against ethos
+`6a4c7d13` and logos `0243b00e` and closed it. Fuzzing pathos, `pathos-eo` and
+kairos beside ethos and logos (about 31,000 cases) found nothing against the
+three. It did find an ethos segfault in `TypeChecker::evaluateNil`, which ethos
+#307 fixed on 12-05, citing anoieu. A full closure run is not recorded.
+**Next:** rebuild both checkers, set `$LOGOS` and `$ETHOS`, and run closure; close
+the `evaluateNil` row against ethos #307.
 **Prompt — `anoieu`:** run `prompts/close_bug_db` against those builds and stop
 defaulting to a stale binary.
 **HUMAN FEEDBACK:**
@@ -198,7 +234,8 @@ report already drafted in `docs/upstream-questions.md`.
 work is under way.
 **Entities:** `kanon`, `paideia`, `tachyon`, `eudaimonia`, `eschaton`, `iogos`
 **Status:** waiting on the maintainer — read 2026-11-04. Since 10-10 only logos and
-ethos have moved. The review recommends keeping anoieu's fuzzer and dokimasia,
+ethos had moved; by 12-05 telos, kairos, pathos and anoieu have also. None of them is
+on the list below. The review recommends keeping anoieu's fuzzer and dokimasia,
 which feed `B48` and `B53`, and parking the following with a one-line status each:
 anakrisis and empeiria (no real PR or bug handled), elaphros (no experiments),
 noesis, hermeneia, apodeixis and workflow-launcher (no consumer found), eschaton's
@@ -348,7 +385,7 @@ coverage with that decision.
 ## How to maintain this page
 
 - Order items by priority, highest first. Move whole items without changing
-  their ids. Never reuse an id. **The next unused id is `B57`.**
+  their ids. Never reuse an id. **The next unused id is `B58`.**
 - Keep at most 24 active items. Remove completed or abandoned work; Git and
   the relevant project records preserve the outcome. Review the cap when the
   entity count changes, recording any increase and its reason in

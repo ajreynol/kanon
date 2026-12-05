@@ -97,10 +97,14 @@ The boundary matters more than the goals, so it is stated first.
 
 ## Status
 
-**Brought up to date on 2026-12-05.** Three things happened since the account
+**Brought up to date on 2026-12-05.** Four things happened since the account
 was last revised that bear on it. **Kairos** joined as a member on 2026-11-22: a
 fast CPC checker in Lean, proved to accept only what logos accepts, which makes
-pathos's bet in a second language and is now discussed beside it. **Telos**
+pathos's bet in a second language and is now discussed beside it. **Pathos**
+finished its theorem for the full CPC, and its documents hold the first timing
+of ethos against logos and a verified checker on the same proofs. That is the
+measurement this project had called the one worth taking, and it was taken
+elsewhere. **Telos**
 left eschaton for a repository of its own on 2026-11-14, and its verified
 rewriting is a second large artifact built against logos's Lean semantics. And
 the presidency became a standing office on 2026-12-04, which changes nothing

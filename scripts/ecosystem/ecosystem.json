@@ -304,8 +304,8 @@
     "released": "https://github.com/daniel-larraz/pathos",
     "vetted": "2026-11-19",
     "short": "Rust CPC checker and ethos reimplementation",
-    "what": "two memory-safe Rust proof checkers on one front end: pathos, a checker for CPC alone, compiled through ethos's rust-meta stage and translated to Lean to be proved against logos; and pathos-eo, a drop-in replacement for ethos on any Eunoia signature",
-    "why": "an attempt at a CPC checker that is both fast and verified, and a second implementation of the checker every other reading of the language is measured against, kept equal to ethos by differential testing on ethos's six CI platforms; a soundness theorem is proved for the compiled checker of CpcMini, logos's five-rule calculus, and the full CPC's is in progress; description last revised by an agent reading 97df366 on 2026-11-24"
+    "what": "two memory-safe Rust proof checkers on one front end: pathos, a checker for CPC alone, compiled through ethos's rust-meta stage and translated to Lean and proved against logos; and pathos-eo, a drop-in replacement for ethos on any Eunoia signature",
+    "why": "an attempt at a CPC checker that is both fast and verified, and a second implementation of the checker every other reading of the language is measured against, kept equal to ethos by differential testing on ethos's six CI platforms; its soundness theorem, with no sorry, covers the compiled checker for the full CPC; description last revised by an agent reading 4b480a3 on 2026-12-05"
   },
   "logos": {
     "status": "member",

@@ -323,7 +323,7 @@ calculus cvc5 emits proofs in.
 ## pathos
 
 Holds no role. Its `pathos-eo` re-implements `R10`; see the note under `R10`. Its
-`pathos` is a checker for CPC alone, with proofs against logos in progress.
+`pathos` is a checker for CPC alone, proved sound against logos for the full CPC.
 
 ## sapheneia
 

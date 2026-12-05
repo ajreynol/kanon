@@ -75,16 +75,24 @@ measured.** That belongs at the top.
 
 | the claim | what stands behind it | what would settle it |
 | --- | --- | --- |
-| **1 — the proof and the problem are in one language** | **A feature that exists and does what the argument says.** ethos's `(reference "problem.smt2")` parses the benchmark and refuses any `assume` that is not one of its assertions. This is the strongest claim here and the only one resting on a mechanism a reader can go and run | nothing; it is established. What is open is whether the seam could be *verified* on the Lean side instead — open question 2 |
+| **1 — the proof and the problem are in one language** | **A feature that exists and does what the argument says.** ethos's `(reference "problem.smt2")` parses the benchmark and refuses any `assume` that is not one of its assertions. This is the strongest claim here and the only one resting on a mechanism a reader can go and run | nothing; it is established. Whether the seam could be *verified* on the Lean side, open question 2, now has a first answer: kairos's `--reference`, added by 2026-12-04, proves that an accepted assumption is an assertion of the `.smt2` input, leaving its reader of the input trusted |
 | **2 — a narrow fragment is analyzable** | **Evidence in anoieu's tree**: 64 checks and an analyzer of about eight and a half thousand lines as read on 2026-09-19, and a desugarer validated case by case against the real parser | it is evidence about *this analyzer*, not about the language. A second analyzer, or an analyzer of a wide fragment failing where this one succeeds, would make it about the language |
 | **3 — the proof is data, not a program** | **Argued.** The counter, that a calculus moves too, is stated and not resolved | a case where a CPC proof survived a change that would have broken an equivalent Lean proof, or the reverse |
-| **4 — enormous proofs make the fragment's cheapness decisive** | **Explicitly folklore, by this document's own admission.** No measurement of ours, and open question 5 records that nobody has compared ethos with the generated Lean checker on the same proofs | the measurement. It is described below and it is runnable today |
+| **4 — enormous proofs make the fragment's cheapness decisive** | **One measurement, not ours.** [pathos's documents](https://github.com/daniel-larraz/pathos/blob/main/docs/pathos-cpc.md) record a run on 2026-11-18, one machine, one run each, on 400 cvc5 proofs: ethos 31.6 s in all, logos's generated Lean checker 880.9 s with 6 timeouts, and the verified `pathos` 10.8 s. On the 376 every checker decided, ethos and logos were close (28.7 s and 26.8 s); the gap is in the tail, where logos recomputes shared subterms | a second run by somebody else, and kairos's row in it. Below |
 | **6 — the Lean side is generated rather than chosen** | **True of the pipeline as built**, and untested as an *independence* claim | `iogos` — a second prover — which **now exists** as an associate repository, vetted 2026-09-17: an Isabelle/HOL checker compiled from the same CPC signature, whose own front page warns it is a research scaffold with no soundness proof. So the independence claim is being tested rather than untestable, and until that development says something, "generated rather than chosen" is still a fact about one backend |
 | **O2 — the `.eos` layer is the tell** | **Argued, and conceded**: this is where the arrangement's own case is weakest, and the document says so | `noesis`, now a child project in eudaimonia and not yet landed |
 | **arrangements A–F** | **Laid out fairly. None costed.** No estimate of what moving to any of them would take | any one of them costed by somebody who would have to do it |
 | **the named projects** | **One does not exist** — elenchos. Two that ynoia did not name now bear on them: **kairos**, recorded as a member on 2026-11-22, makes pathos's bet in Lean, and **telos**, recorded as a member on 2026-11-14, builds verified rewriting against logos's semantics. **Six have been started**, all documented at their sources: `pathos`, a candidate in a repository of its own, `euthyna`, `noesis` and `hermeneia` in eudaimonia, `mimesis` in eunoia, and `iogos` as a repository of its own on an associate footing. The register of the rest, in priority order, is [`tools.md`](tools.md) | another one being started |
 
 ### The one measurement that is runnable today
+
+**Since taken, by somebody else — see the table's row 4.** Pathos's harness,
+`scripts/compare-logos`, timed ethos, logos and pathos on the same proofs on
+2026-11-18. What follows was written before that, and is kept because its point
+stands: one number settled more than this page's argument had. The number says
+reason 4 is right about the generated Lean checker on large proofs and wrong
+that a fast checker has to be unverified. Kairos plans to add its row with the
+same harness; it is not in the table yet.
 
 **Reason 4 is the load-bearing argument for keeping a separate fast checker in
 production, and it is the one with nothing behind it.** Open question 5 names
@@ -372,8 +380,9 @@ definitions say, is Noesis, now a child project in eudaimonia.
 One implementation instead of two, soundness by construction, and no seams
 between a C++ checker and a Lean one to keep in step.
 
-**What it costs, and one cost we had not counted.** Performance, which nobody
-has measured. The `.smt2` reference check, which would have to move too — and
+**What it costs, and one cost we had not counted.** Performance, measured once
+since (row 4 above): logos is close to ethos on most proofs and far behind on
+large ones. The `.smt2` reference check, which would have to move too — and
 which is argument 1's sharpest point. And an asset we only noticed by reading
 eudaimonia: it builds ethos *alongside* the compiler and cross-checks its
 regression proofs against the generated checker. Two independent implementations
@@ -507,12 +516,12 @@ Argument 1 is only partly satisfied: solver developers can read the generated
 signature but do not edit it.
 
 **D, one checker.** Retire ethos from production and ship what logos proves. The
-cleanest story about trust, blocked on a measurement nobody has taken, and it
-gives up the two-implementation cross-check that eudaimonia currently relies on.
-Pathos and kairos are the projects that would unblock it — not by taking the
-measurement but by removing the trade-off it measures. Kairos is D's own
-candidate: a fast checker generated from CPC, in Lean, proved to accept only
-what logos accepts.
+cleanest story about trust, and it gives up the two-implementation cross-check
+that eudaimonia currently relies on. It was blocked on a measurement; the one
+since taken says logos itself is too slow on large proofs, and that pathos is
+not. Pathos and kairos remove the trade-off rather than measure it, and both
+now exist: pathos in Rust, and kairos, D's own candidate, generated from CPC
+in Lean and proved to accept only what logos accepts.
 
 **E, kernel and elaborator.** The LFSC-shaped alternative: a minimal core with a
 handful of rules, and CPC's rules as macro expansions checked against it, with
@@ -553,8 +562,8 @@ bet it repeats in Lean.
 **The argument stays, the specification goes.** The started projects'
 descriptions have been deleted from this page and they are referred to below
 wherever they carry an argument. Pathos and Iogos keep sections rather than
-descriptions for that reason: what Pathos carries is the trade-off it has not yet
-dissolved, and what Iogos carries is the fork with noesis, which no repository
+descriptions for that reason: what Pathos carries is the trade-off it has now
+dissolved, with kairos beside it, and what Iogos carries is the fork with noesis, which no repository
 existing has settled.
 
 The three are named here because the costs and open questions above are stated
@@ -564,15 +573,16 @@ merely about its current state.
 
 ## Pathos — an efficient verified proof checker
 
-*Started, and not finished.* [The repository](https://github.com/daniel-larraz/pathos)
-holds `pathos`, a checker for CPC alone compiled by ethos's `rust-meta` stage,
-whose Lean translation is being proved against logos. Its documents, read at
-`97df366` on 2026-11-24, report the soundness theorem for the compiled checker
-of CpcMini, logos's five-rule calculus; for the full CPC the generated proofs
-are partial and there is no top-level theorem. The same repository has
-`pathos-eo`, a Rust replacement for ethos, which is faster than ethos but is not
-what is being verified. So what follows is still about what finishing would
-settle.
+*Built, for the full CPC.* [The repository](https://github.com/daniel-larraz/pathos)
+holds `pathos`, a checker for CPC alone compiled by ethos's `rust-meta` stage.
+Its README, read at `4b480a3` on 2026-12-05, states a theorem proved with no
+`sorry`: when the compiled checker answers `correct`, the assumptions are
+unsatisfiable as logos defines it, with every one of the checker's 1,134
+programs proved. On 2026-11-24 the theorem covered only CpcMini, logos's
+five-rule calculus. Partial correctness only: `incorrect`, `incomplete` and
+non-termination carry no guarantee. The same repository has `pathos-eo`, a
+Rust replacement for ethos, which is not what is verified. What follows was
+written about what finishing would settle, and is now about what it has.
 It continues the line the ecosystem names itself along — ethos and logos are two
 of Aristotle's three modes of persuasion, and pathos is the third.
 
@@ -583,9 +593,9 @@ question.
 
 **What it settles.** Reason 4 — machine-generated proofs are enormous, and the
 fragment is what makes checking them cheap — is the load-bearing argument for
-keeping a separate C++ checker in production, and open question 5 admits that
-nobody has measured it. Pathos is an attempt to *dissolve* that trade-off rather
-than to measure it. If it lands:
+keeping a separate C++ checker in production, and open question 5 admitted that
+nobody had measured it. Pathos is an attempt to *dissolve* that trade-off rather
+than to measure it. It has landed, so:
 
 - arrangement **D** becomes viable, since its only stated blocker is the
   measurement;
@@ -612,13 +622,20 @@ it is where the work would go.
 as the [glossary](../../../docs/glossary.md#kairos) records it on 2026-11-22,
 holds a CPC checker generated from CPC by its own `ethos-eoc` stage, with
 hash-consed terms and cached side conditions, and a machine-checked proof that
-it accepts only what logos accepts. It covers all of CPC's rules, but has no
-parser or executable yet, so it cannot yet be timed. Its trusted base would
-leave out pathos's Rust-to-Lean translation and Rust toolchain, at the cost of
-whatever speed compiled Lean gives up. **Two attempts at the same artifact are
-the comparison this section lacked:** once both run on the same proofs, which of
-Rust and Lean pays for efficiency in a verified checker becomes a measurement
-rather than an argument, and so does reason 4.
+it accepts only what logos accepts, for all 616 of CPC's rules with Lean's
+standard axioms only. By 2026-12-04, its README says, it also has an
+executable, `lake exe kairos`, reading proofs with logos's parser. Its trusted
+base leaves out pathos's Rust-to-Lean translation and Rust toolchain, at the
+cost of whatever speed compiled Lean gives up. It also does what logos does
+not: `--reference` checks the assumptions against the `.smt2` input, with a
+proof that an accepted assumption is an assertion — the seam of argument 1,
+verified on the Lean side. **Two attempts at the same artifact are the
+comparison this section lacked.** Kairos plans to run pathos's harness. Once
+both checkers are timed on the same proofs, the question of whether Rust or
+Lean costs less for an efficient verified checker becomes a measurement. On
+2026-12-04 anoieu fuzzed both, with `pathos-eo`, beside ethos and logos (about
+31,000 cases). It found nothing against the three, and kairos said `correct`
+only where logos did.
 
 **And a consequence for this argument.** A verified checker is an expensive
 artifact, and expensive artifacts want a stable interface to be built against.
@@ -764,10 +781,10 @@ claim rather than an adjective.
 because the argument still turns on them.*
 
 
-Two of the cost columns are dated rather than wrong. Arrangement **D** is
-blocked on a measurement that Pathos would replace with an artifact, and reason
-4's folklore status matters much less if the trade-off it rests on is dissolved
-instead of settled.
+Two of the cost columns are dated rather than wrong. Arrangement **D** was
+blocked on a measurement that Pathos has since replaced with an artifact, and a
+measurement besides, and reason 4's folklore status matters much less now that
+the trade-off it rests on has been dissolved twice.
 
 They do not point the same way, which is worth being explicit about. Pathos
 improves the *checker* and touches nothing else. Elenchos improves nothing and
@@ -1074,11 +1091,12 @@ is something a type system would have given for nothing.
 4. **Where is the line between a rule and a side condition?** Every computation
    moved into a program is work not proved, and work whose meaning must be
    modelled somewhere.
-5. **How much does the fast checker actually buy?** Nobody here has measured
-   ethos against the generated Lean checker on the same proofs. Until somebody
-   does, reason 4 is folklore and arrangement **D** cannot be argued either way —
-   and if Pathos succeeds the question becomes "did the third checker work"
-   rather than "which of the two do we keep".
+5. **How much does the fast checker actually buy?** Measured once, in pathos's
+   documents on 2026-11-18: ethos is far ahead of logos on large proofs and
+   behind the verified `pathos`. With pathos and kairos both proved, the
+   question has become the one this item predicted: not "which of the two do
+   we keep" but whether a verified checker can replace ethos. One run on one
+   machine is not yet an answer to that.
 6. **Was the kernel-and-elaborator arrangement (E) rejected, or just left
    behind?** The ecosystem came from LFSC; the reasons for moving away from a
    tiny kernel with expandable rules are worth writing down while people still
@@ -1100,7 +1118,11 @@ is something a type system would have given for nothing.
 - **A measurement** showing the generated Lean checker is fast enough on
   solver-scale proofs, or **a verified checker that is fast by construction**
   (Pathos). Reason 4 goes, and with it much of the case for a separate C++
-  checker.
+  checker. **The second has happened**, twice: pathos is proved and timed
+  ahead of ethos on one corpus, and kairos is proved and runs. What is left
+  for ethos is the reference check, which kairos now also does with a proof,
+  the cross-check, and the edit loop. This page has not yet changed its mind
+  to match, which is the part a reader should push on.
 - **Hermeneia: a correspondence between the embedded semantics and Lean's own
   logic.** The
   arrangement would then have a consumer that is a proof rather than a checker,
@@ -1137,5 +1159,5 @@ lines written, what each catches before it runs, what each catches only at use,
 who on the team could maintain it, and how long checking takes for a real proof
 using them.
 
-Most of the disagreements above are empirical, and none of them has been
-measured.
+Most of the disagreements above are empirical, and only one of them has been
+measured — by a project this page described before it existed.

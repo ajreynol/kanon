@@ -92,7 +92,10 @@ signature through the same compiler.
 **Today:** the baseline, [`anoieu_fuzz/fuzzing.md`](https://github.com/ajreynol/anoieu/blob/main/anoieu_fuzz/fuzzing.md) —
 grammar-directed generation, a mutated seed corpus, three verdict-level oracles,
 and no instrumentation anywhere. It is deliberately the floor, which is what
-makes *research-quality* a measurable claim rather than an adjective.
+makes *research-quality* a measurable claim rather than an adjective. On
+2026-12-04 it ran against ethos, logos, pathos, `pathos-eo` and kairos together,
+about 31,000 cases: nothing against the three newer checkers, and one ethos
+segfault, fixed in ethos #307 the next day.
 **Why here:** behind the narrower CPC reducer, ahead of the new verified
 checker proposals. It has a floor already built, it needs no question settled
 first, and it tests the value of generation through defects found in its
