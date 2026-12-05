@@ -337,8 +337,8 @@ the language requires and what one implementation happens to do.
 
 ## stathmos
 
-This project moves with the presidency, carrying its work and roles to the
-repository that holds the office.
+This project is tied to the presidency: if a person moves the office, it moves
+with it under [LAW 3.2](laws.md#law-32--transferring-presidential-roles-and-child-projects).
 
 ### R30 — the report card
 
@@ -380,8 +380,8 @@ The checking rules and their implementation remain anoieu's under `R31`.
 
 ## ynoia
 
-This project moves with the presidency, carrying its work and roles to the
-repository that holds the office.
+This project is tied to the presidency: if a person moves the office, it moves
+with it under [LAW 3.2](laws.md#law-32--transferring-presidential-roles-and-child-projects).
 
 <a id="r23--auditing-whether-an-idea-deserves-a-repository"></a>
 
@@ -403,106 +403,45 @@ authoritative register in `docs/glossary.md`.
 
 ## How to maintain this page
 
-**An id is permanent.** `R4` stays `R4` whoever holds it, because decisions get
-recorded against ids and an id that moves invalidates them silently. A
-deprecated role is **deleted** rather than marked dead, and its number is never
-reused.
-
-**No role is too small.** The count is not a budget. A role that could
-reasonably be split is split; one that feels too slight to deserve an id gets
-one anyway. An extra entry costs four lines — two responsibilities sharing one
-entry costs somebody the ability to say which of them a change belongs to.
-
-**Length is a measurement, not a defect.** Six roles under one heading means a
-tool has taken on more than it should, or has not decided what it is, and
-merging entries until the section looks tidy only hides it. **An empty section
-is the same measurement from the other end**: a tool that is named, is in the
-register, and is accountable for nothing yet.
-
-**Two tools holding one role is a seam that has not been cut.** The entry names
-both and appears under both headings, as a standing question rather than a
-description. `R16` is the worked example — the reporting loop was implemented
-twice before anybody wrote down that it was one role.
-
-**Within a tool, position is the priority**: the first role is the one it is
-least able to drop. **Across tools nothing is ranked**, and sections are
-alphabetical, because this page has no basis for saying one repository matters
-more than another. Ids therefore appear out of order, which is correct.
-
-**A role is not a child project.** This is a global register of *who is
-responsible*; a child project is local to its parent's tree and answers *where
-the work is being done*. A tool can hold roles with no child projects, or carry
-child projects and hold one role.
-
-**The tool ids are the register's**, and where the two disagree [the
-register](../scripts/ecosystem/ecosystem.json) is right and this page is stale.
-
-**Nothing here is aspired.** This page is an account of what is true and a note
-on keeping it that way. A role somebody thinks should move is a proposal, and a
-proposal lives in [`discussion.md`](discussion.md) where the tool it would cost
-something can disagree with it, or on [`board.md`](board.md) as work. **An
-aspiration recorded here reads as a fact to somebody skimming**, and the entry
-next to it is a fact — which is the whole reason the two cannot share a page.
+- **An id is permanent.** It stays with the role whoever holds it, and a
+  retired role is deleted with its number never reused.
+- **No role is too small**: a role that could be split is split. A long section
+  means a tool has taken on too much; an empty one, a tool accountable for
+  nothing yet. Both are worth seeing rather than tidying.
+- **Two tools holding one role** is a seam not yet cut: the entry appears under
+  both, as a standing question. `R16` is the example.
+- **Within a tool, position is priority**; across tools nothing is ranked, and
+  sections are alphabetical.
+- **A role is not a child project**: this page says who is responsible, a child
+  project says where work is done.
+- **The register's tool ids win**: where
+  [`ecosystem.json`](../scripts/ecosystem/ecosystem.json) disagrees, this page
+  is stale.
+- **Nothing here is aspired.** A role somebody thinks should move is a proposal
+  for [`discussion.md`](discussion.md) or work for [`board.md`](board.md).
 
 ## How a role is handed off
 
-**A handoff is the same role under a different heading**, and the id does not
-change. **Three things, and they are not a sequence.**
+A handoff is the same role under a different heading, with the same id, and a
+child project graduating is the commonest case.
 
-1. **Name the role, not the files.** A proposal phrased as a list of paths is a
-   migration nobody can hold an opinion about — and the id is what makes the
-   move reversible.
-2. **Say what stays.** The losing tool's remaining section is written out in
-   full, because the line between the two halves is where every argument about
-   it will actually happen.
-3. **Move the entry, and only the entry**, in one commit, so this register is
-   never half-handed-over. **The pins move last and each consumer picks when**:
-   a consumer still pinned to the old holder is not behind, it is correct.
+1. **Name the role, not the files.**
+2. **Say what the previous holder keeps**, written out in full.
+3. **Move the entry in one commit.** Consumers move their pins when they choose;
+   one still pinned to the old holder is not behind.
 
-**None of it is a gate and none of it is an order**, and a handoff that skipped
-all three is a handoff rather than a defect. Two habits are worth keeping
-anyway, because both cost a sentence: **name the consumers whose pins move**,
-and **leave the opinions where they landed** — afterwards, a handoff nobody
-objected to and one nobody was asked about look identical unless the asking is
-on the record.
+None of this is a gate. A role over human-authored work is not ours to move:
+ask who wrote it and what they agreed to. `R11` is the example. A role handed
+to nobody is retired, not orphaned.
 
-**A role over human-authored work is not ours to move.** No footing and no
-procedure here makes reassigning it a handoff; it is a claim on somebody's
-authorship. **Ask who wrote it and what they agreed to**, not what footing the
-repository holds. `R11` is the worked example.
+## Why kanon and anoieu are split
 
-**A child project graduating is a handoff**, and the commonest one this page
-will see: the roles do not change, the heading over them does. **A role handed
-off to nobody is deprecated rather than orphaned**, and an empty section is
-where a handoff goes looking for a taker.
+The repository that writes the rules a member is judged by should not also file
+findings against it. So `R4` writes the rules here, the filing stays with the
+analyzer, `R6` keeps membership decisions beside the policy, and stathmos's
+`R37` audits them from the register.
 
-## Why the split between kanon and anoieu falls where it does
-
-**The argument is about exactly one thing: the repository that writes the rules
-a member is judged by should not also be the one filing findings against
-them.** The filing sits with the analyzer; `R4` writes the rules, so it sits
-here. `R6` keeps membership decisions beside the policy; stathmos's `R37`
-audits those decisions from the register. And the position on
-what may be published stays with the tool whose own behaviour it constrains.
-
-**The second of the three exists because an audit asked it and the procedure
-could not**: *what does the losing repository keep*, and *is either half left
-unable to answer a question it could answer alone*.
-
-## What the shape says
-
-**`scripts/eo_status_audit` prints the footings**; counting the entries below is the
-only honest way to count the roles, and a table here restating them would be a
-copy nothing compares.
-
-**kanon holds five, the most of any tool, and that is the finding rather than an
-achievement.** The register's own rule says a long section means a tool has taken
-on more than it should or has not decided what it is — and the ecosystem's
-mission says no tool should hold what another tool could. Every one of the five
-is a candidate to hand off, and `R32` and `R34` move with the office by law
-whether anybody proposes it or not.
-
-**An empty section records no assigned role.** A child may still deliver useful
-work without one, and may hold shared responsibilities when assigned them.
-`stathmos` holds `R30` and `R37`; its charter describes the shared work and
-interfaces it maintains.
+kanon holds five roles, the most of any tool; by the rule above, that is a
+finding. Each is a candidate to hand off, and under
+[LAW 3.2](laws.md#law-32--transferring-presidential-roles-and-child-projects)
+none moves until a person decides it does.

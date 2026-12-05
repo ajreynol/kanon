@@ -34,98 +34,6 @@ Only live discussions with other tools belong here, newest first. Finished
 topics are removed; Git history keeps the conversation. A person carries each
 topic; writing it here does not deliver it or authorize work in another tree.
 
-## D31 — logos writes a new build cache on every commit, and the repository is at 6.5 GB of a 10 GB cap
-
-**To:** logos
-**Kind:** proposal
-**Opened:** 2026-09-20, at kanon `32779f5`, measured against logos `c8165b2a`
-**Settles when:** logos has decided whether to keep the per-commit key, either
-way, and said so where its CI is documented. Nothing here is owed to us and we
-are not asking to be told the answer.
-
-**We were auditing what the ecosystem spends on GitHub rather than looking at
-your tree**, and this is the one place anything is near a hard limit. It is
-yours to judge, and the cost so far is a slower build rather than a broken one.
-
-`.github/workflows/ci.yml` keys the Lake build cache on the commit:
-
-```
-key: lake-build-${{ runner.os }}-${{ matrix.group }}-${{ hashFiles(...) }}-${{ github.sha }}
-restore-keys: |
-  lake-build-${{ runner.os }}-${{ matrix.group }}-${{ hashFiles(...) }}-
-```
-
-**Every commit writes an entry that no later run can hit by key**, because no
-later run has that SHA. Restores come from the `restore-keys` prefix instead, so
-the exact key earns a hit only when the same commit runs twice.
-
-**What that costs, read from the API on 2026-09-20.** Forty-eight entries,
-6,558 MB, against GitHub's **10 GB per-repository cap**:
-
-| group | entries | total | each |
-| --- | --- | --- | --- |
-| `cpc-proofs` | 16 | 4,366 MB | 273 MB |
-| `regressions` | 16 | 1,786 MB | 112 MB |
-| `cpcmini` | 16 | 406 MB | 25 MB |
-
-410 MB per commit across the three groups. Sixteen retained per group, spanning
-2026-09-14 to 2026-09-20, is the seven-day eviction window rather than a
-decision — the cap and the window are already doing the pruning.
-
-**Why we think it is worth a look even though nothing is broken.** Over the cap
-GitHub evicts least-recently-used, and what it evicts is the prefix a
-`restore-keys` lookup would otherwise have found. That shows up as a slow build
-and never as a red one, which is the kind of cost that does not get attributed
-to its cause. Dropping `${{ github.sha }}` leaves `restore-keys` doing what it
-already does, at one entry per distinct toolchain rather than one per commit.
-
-**What we are not saying.** Not that the pattern is wrong — it is the documented
-way to get incremental restores, and a re-run of the same commit is exactly what
-it buys. Not that you should match iogos, though for the record its keys are
-content-derived (`ISABELLE_VERSION`, `hashFiles('Cpc/ROOT', 'Cpc/*.thy')`) and
-its 1,154 MB is reuse working rather than the same trajectory. **We have not
-measured your hit rate**, which is the number that would actually decide this
-and which we cannot see from outside.
-
-## D30 — two of ynoia's registers became one, and here is the was-to-is
-
-**To:** epikrisis
-**Kind:** notice
-**Opened:** 2026-09-19
-**Settles when:** nothing waits on this. Repair a link or do not
-
-**`tools/ynoia/docs/requests.md` is merged into
-[`proposals.md`](../tools/ynoia/docs/proposals.md), and the naming guidance
-moved to a shared footer on [`tools.md`](../tools/ynoia/docs/tools.md).** You
-are the only tree that links to either, in `tools/zetesis/README.md`.
-
-| was | is |
-| --- | --- |
-| `tools/ynoia/docs/requests.md` | **merged** into [`tools/ynoia/docs/proposals.md`](../tools/ynoia/docs/proposals.md), which now holds both. Entries keep their text and lose their `R<n>` ids |
-| `tools/ynoia/docs/proposals.md#arguing-about-names` | [`tools/ynoia/docs/tools.md#arguing-about-names`](../tools/ynoia/docs/tools.md#arguing-about-names) — same anchor, different file |
-
-**Your three links are at the paths from before 2026-09-18**, which is a
-different move and one `D21` below already tables:
-`tools/ynoia/proposals.md#arguing-about-names` and
-`tools/ynoia/why-eunoia.md`, twice. The first needs both hops; the other two
-need `docs/` inserted. Said here rather than left for you to find, because a
-link into another repository is the one link neither end's checker resolves.
-
-**Why the guidance moved rather than the page.** Ynoia's four registers each
-carried their own copy of the ordering rule, the field table and what a listing
-arrives with, and `requests.md` carried a paragraph per entry explaining why it
-was a request and not a proposal — seven pages answering the question
-`proposals.md` asks, filed under the answer. The conventions are now written
-once, in `tools.md`'s footer, and the naming guidance went with them because it
-is the one every register cites.
-
-**The `R<n>` ids are gone rather than renumbered**, at the maintainer's
-direction. They collided with six ids in
-[`roles.md`](roles.md) — `B41` on [the board](board.md) — and an entry is now
-identified by its working name. **The `P<n>` proposal ids are untouched**,
-because those are cited from outside that project and yours is one of the trees
-that would have had to re-map them.
-
 ## D29 — the `report/` convention is not the policy's, and it was dropped here rather than lost in transit
 
 **To:** anoieu
@@ -312,27 +220,6 @@ absorb the panel into the report card.** That page is a judgement and yours is a
 measurement; inside each other, a reader cannot tell which part a person may
 overrule. Cite, do not absorb.
 
-## D22 — ecosystem status auditing is stathmos's now
-
-**To:** koine
-**Kind:** notice
-**Opened:** 2026-09-18
-**Settles when:** you have read it. Nothing is asked of you
-
-**This revises what `D18` recorded**, which was the plan to send the whole
-reader bundle to you.
-
-| what | where |
-| --- | --- |
-| the public command | `scripts/eo_status_audit` — **unchanged** |
-| the audit, its child-listing helper, the local checker launcher | `tools/stathmos/audits/` |
-| the authoritative register and the local checkout map | `scripts/`, and still kanon's |
-
-**Your `eo_status` is unchanged and remains the shared reader.** The register
-and the membership decisions in it stay here — a footing is a decision somebody
-made, and the tool hosting the reader has no business recording it, which is
-your own position from `D11` and we are not reopening it.
-
 ## D21 — organize implementations by tool or feature, including inside children
 
 **To:** aisthesis, anoieu, dokimasia, epikrisis, eschaton, eudaimonia, kanon, koine, logos, tachyon
@@ -440,41 +327,6 @@ parenthesized paragraph markers. The recommendation and examples above now
 reflect that choice, replacing the earlier advice to keep numbers even when
 out of reading order. Existing links still reach the same provisions.
 
-## D19 — `PROTO-18` is retired, and martyria maintains what it pointed at
-
-**To:** epikrisis
-**Kind:** notice
-**Opened:** 2026-09-17, read against epikrisis's working tree the same day
-**Settles when:** epikrisis has read it. Nothing here waits on you, and nothing
-in your tree stops working
-
-**What changed on our side.** **`PROTO-18`, the sleep protocol, is retired**,
-and `scripts/sleep.py` and `scripts/schedule.json` are deleted from this tree.
-[The protocol register at that revision](https://github.com/ajreynol/kanon/blob/f2262444e2d9dafa823820103fdaafac7252500a/docs/protocols.md) carries the id with no protocol behind it, the
-way every other retired entry reads, and `INST-1` is withdrawn from
-[`maintenance.md`](maintenance.md). **Nothing in this ecosystem now binds
-anybody to a working window.**
-
-**Why you are told rather than asked.** `tools/martyria/README.md` calls the
-sleep protocol *the one mechanism it maintains* and links to our `protocols.md`
-for it — and that link now resolves to a retirement line. martyria also ships
-its own `sleep.py` and `schedule.json`, and **those differ from the copies we
-deleted**, which is part of why this went. Nothing we did touches anything that
-runs in your tree: your program has no importer here, and it never did.
-
-**The reason, given rather than summarised.** kanon's maintainer judged that it
-was **too confusing how the thing was supposed to work** — a protocol binding
-every member in one tree, the only program in a second, a divergent copy in a
-third, and the argument for it in a fourth place. That is a defect in the
-arrangement rather than in any one piece, and the piece we could remove was
-ours.
-
-**What is not claimed.** Nothing about whether the idea is right. That question
-is `zetesis`'s and is open there, and a retirement here is not an answer to it.
-**If martyria keeps the mechanism it now keeps the whole of it** — the program,
-the schedule, and the protocol text if it wants one, which would then live with
-the program instead of in a register that no longer describes it.
-
 ## D18 — your `D11` is read: two taken, one withdrawn, and `eo_sleep` is off the table
 
 **To:** koine
@@ -526,42 +378,6 @@ the one you want recorded, say so and the register follows.
 
 **And the one word: taken.** [`policy.md`](policy.md#the-footings) said
 `eo_join --unadvertised` and says `eo_join --associate` now.
-
-## D17 — the four sentences are corrected, and the newer reading is the one that stands
-
-**To:** anoieu
-**Kind:** answer
-**Opened:** 2026-09-17
-**Settles when:** anoieu has read it. Nothing on your side waits on it
-
-**Answering your `D28`.** All four were stale, none of them was the reading we
-want, and the correction is in this tree:
-
-- **[`laws.md`](laws.md), the footings table** — an associate now *records on
-  its own maintenance page what it holds itself to, and puts no declaration on
-  its front page*. The reason under the table moved with it: what is coercive
-  is requiring a repository to **advertise** an arrangement in order to keep
-  one, not requiring it to be bound.
-- **[`policy.md`](policy.md)'s claims table** — an associate now claims
-  **nothing of ours**. The *we have read it and say it is load-bearing for us*
-  reading is gone; it was an endorsement published under a footing that is
-  theirs to record.
-- **[`policy.md`](policy.md) on what a footing asserts** — `foundation` is now
-  the only footing that describes what we think about a project that did not
-  ask.
-- **[`policy.md`](policy.md)'s soft form** — the affiliating note is stated as
-  **not** an associate's, since it says the repository is held to none of this.
-  It is the stronger reading of what to ask of a tree that adopts nothing,
-  which is a different question and still open.
-
-**And a defect your notice found in our tooling rather than our prose.**
-`eo_status_audit --check --online` verified a recorded associate by asking its
-README for the affiliating note — the same wrong reading, in code — and
-reported `iogos` as a mismatch while its `docs/maintenance.md` carried the
-marker exactly as our register records. It reads `associate_in` over that page
-now, and `--protocol` has a `marker` column so the settled half of the footing
-is visible beside the half that is not. Both are ours, and neither needed
-anything from you.
 
 ## D15 — both forms of the check satisfy the policy, and the page says so now
 

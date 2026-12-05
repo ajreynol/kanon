@@ -23,8 +23,7 @@ role register and board cannot handle, and the maintainer reopens the proposal.
 
 Kanon has no established internal offices. Child projects can remain directly
 under `tools/`. The proposed range of three to five offices is deferred too;
-any count would need a reason grounded in the work. A proposal would distinguish
-organization that lasts for one term from services that continue across terms.
+any count would need a reason grounded in the work.
 
 | possible office | question it would address | evidence that it would help |
 | --- | --- | --- |
@@ -126,14 +125,11 @@ account, and confer no authority over the projects being compared.
 
 Starting questions to recheck against current sources:
 
-- What do `telos`, `cvc6` and the proposed `pathos` each aim to deliver, and
-  which aims actually compete?
+- What do `telos`, `cvc6`, `pathos` and `kairos` each aim to deliver, and
+  which aims actually compete? Ynoia's account now compares pathos and kairos,
+  and places telos and cvc6 beside its proposed eikon.
 - Do `noesis` and `ethos-eoc` offer complementary routes, overlapping
   implementations, or an intended replacement? What do their maintainers say?
-- Could a presidency that starts without prior work have enough evidence of
-  competence, and what shared services would need to stay elsewhere?
-- Does a predecessor's suggested agenda help a successor understand the work,
-  or make its conclusions too hard to question?
 
 ## How to maintain this page
 

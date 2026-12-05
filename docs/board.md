@@ -261,8 +261,9 @@ carries it. Parking changes no footing.
   [supervision ladder](maintenance.md#the-supervision-ladder).
 - **Discussion files.** Across the checkouts, 80 live topics remain and the last
   parsed reply is from 09-20. The gate requires a person to name each topic acted
-  on. That includes `D31`, on logos's cache key: the key is unchanged and logos
-  keeps no discussion file to receive it.
+  on. On 2026-12-05 kanon removed five of its own: `D17`, `D19`, `D22` and `D30`
+  were notices, and `D31`'s condition is met, since logos now prunes its build
+  cache to one entry per ref (`scripts/ci-cache-prune.sh`). Twelve remain.
 - **Rules no one has exercised.** Limbo and the kanon-ball mark were removed on
   2026-12-04. The volunteered-owner route remains a candidate; removing it is a
   person's choice.

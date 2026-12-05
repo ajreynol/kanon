@@ -4,8 +4,9 @@ A **child project** under [`docs/policy.md`](../../docs/policy.md). Started by a
 human, and advertised in ecosystem listings. Its audits read repositories and
 report observations without changing them.
 
-This project is tied to the presidency: when the office changes hands, stathmos
-moves with its work and roles to the repository that holds the presidency.
+This project is tied to the presidency, which kanon holds as a standing office.
+If a person moves the office, stathmos moves with it, under
+[LAW 3.2](../../docs/laws.md#law-32--transferring-presidential-roles-and-child-projects).
 
 ## The name
 
