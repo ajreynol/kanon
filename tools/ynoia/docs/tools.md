@@ -226,13 +226,14 @@ checker at a specific time.
 
 ## deuteros — a verified SMT solver designed from scratch
 
-**What:** a verified SMT solver that follows no existing solver's design, with
-`sat` and `unsat` proved correct against logos's semantics as telos's are, and
-design goals of its own that a port cannot have.
+**What:** a verified SMT solver that follows no existing solver's design and is
+proved **complete as well as sound** on decidable fragments: `sat` and `unsat`
+correct against logos's semantics as telos's are, and a third theorem that it
+terminates and never answers `unknown` there.
 **State:** `named` — proposed in conversation with the maintainer, who asked for
-it to be listed on 2026-12-06; candidate names `deuteros` and `hawkeye`, neither
-adopted. Its design goals are not chosen, its placement has not been audited,
-and no vision has been written.
+it to be listed on 2026-12-06 and chose completeness as its design goal the same
+day; candidate names `deuteros` and `hawkeye`, neither adopted. Its placement
+has not been audited, and no vision has been written.
 **Settles:** **open question 9**, properly for the first time: telos already
 emits CPC, but it is a port, so its proofs inherit cvc5's habits and show
 nothing about how much of CPC is one solver's. Also **open question 10**, since
@@ -242,8 +243,8 @@ producer*.
 the invariants nobody states, performance — with no reference implementation to
 port, so differential testing against cvc5 compares verdicts and never the
 reasoning behind them.
-**Before it:** choose the design goals that make it not cvc5, and decide with
-eschaton's maintainer whether this is hawkeye built with a guarantee or a
+**Before it:** choose the first fragment and state the completeness theorem
+for it, and decide with eschaton's maintainer whether this is hawkeye built with a guarantee or a
 project of its own.
 **Today:** telos, verified and following cvc5's code; hawkeye, the proposal in
 eschaton for a solver built from nothing by agents, with nothing built and no
@@ -254,8 +255,9 @@ one.
 because it moves three of the account's questions and bebaiosis moves none; the
 two halves of the ordering rule pull apart, since the full solver is the
 largest undertaking on the page after eikon, but a first slice is not. First
-delivery: QF_UF, with its verified theorems, its CPC proofs accepted by kairos,
-and a list of every step it wanted to take that CPC could not express.
+delivery: QF_UF, with all three theorems — `sat` correct, `unsat` correct,
+never `unknown` — its CPC proofs accepted by kairos, and a list of every step it
+wanted to take that CPC could not express.
 
 **The artifact and its consumer.** An SMT solver whose answers carry the same
 kind of guarantee telos's do, designed without a solver to copy. Telos showed
@@ -266,30 +268,55 @@ cvc5's — a test corpus kairos, pathos and ethos have never had — and the
 calculus's maintainers, who learn which rules a second design reaches for and
 which it never uses. Its next ones are whoever a better guarantee would serve.
 
-**What a new design could be for.** Undecided, and the choice decides the
-project; three candidates, not exclusive:
+**The design goal: complete as well as sound.** Chosen by the maintainer on
+2026-12-06. telos proves `sat` and `unsat` correct and does not claim
+completeness: a bug in its search yields `unknown`, never a wrong answer. On a
+decidable fragment deuteros carries the third theorem — it terminates, and its
+answer is always `sat` or `unsat`. No production SMT solver has a
+machine-checked theorem of that kind.
 
-- **Complete as well as sound.** telos proves `sat` and `unsat` correct and does
-  not claim completeness, so a bug in its search yields `unknown`. A solver
-  designed around a decidable fragment could carry the third theorem: it never
-  answers `unknown` there, and terminates. That is a guarantee no production
-  SMT solver offers.
-- **The certificate as the design's centre.** Proofs produced as the search's
-  own data structure rather than recorded alongside it, so that producing one
-  costs nothing extra — elaphros's measurement, answered by construction — and
-  shaped for fast checking by kairos and pathos rather than for cvc5's
-  internals.
-- **Built to be proved about.** Data structures chosen so that the search
-  itself, not only its certificates, is within reach of a proof, which telos's
-  design, inherited from C++, does not offer.
+**Completeness cannot be added to telos's architecture; it has to be designed
+in.** telos stays sound by checking its own certificate and answering `unknown`
+when the check fails. A completeness theorem for that design would have to
+prove the check never fails — which is a proof that the search is correct, not
+merely that its output is checked. So the goal decides the rest of the design:
+
+- **The search is proved about, not only checked.** Data structures are chosen
+  so that the CDCL loop, the theory solvers and their combination are within
+  reach of a termination and completeness proof, which telos's design,
+  inherited from C++, does not offer. The nearest precedent is for SAT alone:
+  IsaFoL's verified CDCL in Isabelle/HOL, which proves termination.
+- **Certificates stop carrying trust and keep carrying information.** Once the
+  solver's own theorems establish its answers, a CPC proof is no longer what
+  makes `unsat` believable; it is still what makes deuteros a second producer
+  (**open question 9**), a corpus for the checkers, and a cross-check against
+  its own theorems. Emitting it stays a requirement and becomes an output
+  rather than the guarantee.
+- **The fragment is the claim.** Completeness forces an honest boundary. QF_UF
+  (congruence closure), QF_LRA (simplex with a terminating pivot rule), QF_BV
+  (finite, by bit-blasting) and arrays are decidable and are the ladder.
+  QF_LIA is decidable but its termination argument — bounds on solution size,
+  or cuts — is the hard rung. Theory combination is complete only under
+  conditions (Nelson–Oppen's) that the proof must state. Strings with length
+  constraints, where decidability is open, and quantifiers are where the third
+  theorem cannot be stated, and the solver answers there only as telos does.
+
+**A consumer completeness alone opens.** A total Lean function that is sound
+and complete over a fragment *is* a decision procedure: it gives a `Decidable`
+instance for satisfiability under logos's semantics, so a Lean user could
+discharge goals in the fragment by evaluation, with no certificate in between.
+That is the reflection route hermeneia's two strategies do not take; whether
+kernel evaluation is fast enough to use is a measurement, not an assumption.
 
 **Where the difficulty sits.** Without cvc5 to follow, every inference is the
-agent's own decision, and nothing checks whether a decision was a good one —
-only whether its certificate is valid. Soundness is cheap to keep, because the
-certificate checks it; competence is not, and a correct solver that answers
-`unknown` to everything is easy to build. Performance will be measured against
-cvc5 and telos on the same benchmarks from the first slice, or the project will
-not know whether its design was any good.
+agent's own decision. Completeness removes the easy way out — a sound solver
+that answers `unknown` whenever it is unsure — so the proof burden is on the
+search, which is exactly the part telos was able to leave untrusted.
+Termination proofs for a CDCL(T) loop with learning, restarts and theory
+propagation are the core of the work, and every performance optimization must
+keep them. Performance will be measured against cvc5 and telos on the same
+benchmarks from the first slice: a complete solver too slow to finish is
+complete only on paper.
 
 **What it does not claim.** Independence from CPC: its proofs are in the same
 calculus, checked against the same semantics, so a defect in either is

@@ -114,7 +114,8 @@ register](docs/tools.md#eikon--a-faithful-port-of-cvc5-to-rust), last, with its
 scope and name argued there. On 2026-12-06 two more were listed at the
 maintainer's request: **anaptyxis**, an elaborator and simplifier for CPC
 proofs, second; and **deuteros**, a verified SMT solver designed from scratch,
-fourth.
+fourth, aiming at a proof that it is complete as well as sound on decidable
+fragments.
 
 **Now also the place it is argued which projects are worth a paper**, which is
 the second thing this project has been asked to produce for somebody else. It is
