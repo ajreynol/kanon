@@ -98,7 +98,7 @@ work, [LAW 2](docs/laws.md#law-2--membership-obligations-and-the-right-to-leave)
 holds you to the limits on doing so. And **a declaration on a shared tree is not
 one maintainer's alone to make**, which is the first thing `eo_join` asks.
 
-## A joke about the name
+## The name
 
 A κανών is a measuring rod, and this repository is one: it keeps
 [the policy and laws](docs/laws.md) that members hold their trees against.
