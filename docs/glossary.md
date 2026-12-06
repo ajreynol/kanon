@@ -505,8 +505,9 @@ against [logos](#logos)’s semantics state that every `sat` and `unsat` it give
 is correct and that rewriting and preprocessing preserve meaning; the search is
 untrusted, so a bug in it can only make telos answer `unknown`. Theories include
 uninterpreted functions, linear arithmetic, datatypes and arrays, and in part
-nonlinear arithmetic, strings, sets and quantifiers; bit-vectors have no solver
-yet. Agreement with cvc5’s choices is tested by differential fuzzing, not proved.
+bit-vectors, nonlinear arithmetic, strings, sets and quantifiers; the
+bit-vector solver bit-blasts most word operations and treats the rest as
+opaque inputs. Agreement with cvc5’s choices is tested by differential fuzzing, not proved.
 It began as a research child project of [eschaton](#eschaton). From Greek
 τέλος, “end” or “goal” — a verified SMT solver being the goal of the
 verification and Eunoia efforts it builds on.
