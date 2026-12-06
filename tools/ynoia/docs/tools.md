@@ -78,6 +78,76 @@ may be enough; a separate repository remains an open question.
 | **`aphairesis`** | Greek ἀφαίρεσις, “taking away” or “removal” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/entry/urn%3Acite2%3Ascaife-viewer%3Adictionaries.v1%3Alsj-n18100/)): removes proof material while preserving the chosen behavior. Preferred Greek candidate. | Could suggest ordinary proof compression; the target is a reproducer, which may be an invalid proof. |
 | **`ddcpc`** | “Delta-debugging CPC” names the operation and format directly, following ddSMT's descriptive pattern. | May imply affiliation with ddSMT, which is not proposed; less distinctive as a project name. |
 
+## anaptyxis — an elaborator and simplifier for CPC proofs
+
+**What:** a CPC-to-CPC proof transformer that expands coarse steps into finer
+ones and removes, shares and compresses what checking does not need, emitting a
+proof the existing checkers still accept.
+**State:** `named` — proposed in conversation with the maintainer, who asked for
+it to be listed on 2026-12-06; candidate names `anaptyxis` and `cpc-elab`,
+neither adopted. Placement has not been audited, and no vision has been written.
+**Settles:** **reason 3** and **O5**: it would be the first consumer of a CPC
+proof that does something with it other than check it. It bears on **open
+question 4**, since expanding a step moves work from a side-condition program
+into the derivation and so measures where that line sits, and on arrangement
+**E**, whose untrusted elaborator this is in miniature.
+**Costs:** expansion is per rule, and CPC declares 645 rules at cvc5 `d259ad8`,
+counting its expert ones; the coarsest — `evaluate`, `arith_poly_norm`,
+`bv_bitblast_step`, `aci_norm` — are coarse because their side conditions do the
+computation that an expansion would have to write out as steps.
+**Before it:** `nothing` beyond choosing the first transformation: compression,
+which needs no knowledge of any rule, or the expansion of one coarse rule.
+**Today:** cvc5 chooses granularity when it emits a proof
+(`--proof-granularity`, default `macro`), so a finer proof today means
+re-running the solver; carcara elaborates Alethe proofs, which is the nearest
+outside analogue. Nothing rewrites a CPC proof after the fact.
+**Why here:** behind aphairesis, whose predicate-driven deletion over step
+dependencies is the narrower case of the machinery this generalizes; ahead of
+elenchos, because every output is judged by a verified checker, so no finding
+waits on a person's adjudication. First delivery: compress real cvc5 proofs —
+unused steps dropped, shared terms and repeated subproofs merged — and record
+size and check time under kairos and pathos before and after.
+
+**The artifact and its consumer.** A command that takes a CPC proof and returns
+another CPC proof of the same conclusion from the same assumptions, smaller or
+finer as asked. **It is untrusted by construction**: soundness never rests on
+it, because what it emits is checked by ethos, logos, kairos or pathos like any
+other proof, and an elaboration they reject is a bug in the elaborator and
+nothing worse. Its consumers:
+
+- **kairos and pathos**, which get smaller inputs, and **elaphros**, which
+  measures what producing a proof costs cvc5 and gets a lever on the other half:
+  what checking it costs.
+- **logos**, if expansion lets a proof avoid a rule whose side condition is the
+  expensive or least-examined part of the calculus.
+- **aphairesis**, which becomes a special case — a transformation that keeps a
+  chosen failure rather than validity — and could share its parsing, printing
+  and dependency analysis rather than build them twice.
+- **The calculus's maintainers**, who would learn which coarse rules are
+  expanded cheaply and which are not, and so which of them are a convenience and
+  which are carrying computation that nothing else expresses.
+
+**Where the difficulty sits.** Compression is generic and mostly bookkeeping;
+expansion is a proof generator per rule, and the rules most worth expanding are
+exactly the ones whose expansions are largest. The expansion of `arith_poly_norm`
+is a derivation of polynomial normalization; of `bv_bitblast_step`, a
+derivation of a circuit. Whether those expansions are small enough to check is
+the measurement arrangement **E** was never given. **The most valuable
+expansion is of a `trust` step**, which CPC declares with `:sorry`: replacing one
+with a real derivation, for instance one produced by telos's proof-producing
+rewriter, removes an unchecked step from a proof that already exists. That is
+the hardest case and not the first delivery.
+
+**What it does not claim.** A smaller proof is not a better-checked one, and a
+finer proof is not more trustworthy than the coarse one if both pass a verified
+checker; what changes is cost, and what can be learned from the proof. It does
+not find proofs, repair invalid ones, or decide which granularity is right.
+
+| candidate | fit | likely misreading or cost |
+| --- | --- | --- |
+| **`anaptyxis`** | Greek ἀνάπτυξις, “unfolding” or “development”: unfolds a coarse step into the derivation it stands for. Preferred Greek candidate. | Names the expansion and not the compression, which is the first delivery; if the two turn out to be separate tools, it fits only one. In linguistics it is the insertion of a vowel between consonants, an unrelated technical sense. |
+| **`cpc-elab`** | Names the format and the operation in the words proof-checking already uses — carcara is described as an *elaborator*. | Less distinctive, and “elaborate” suggests only adding detail where half the work is removing it. |
+
 ## elenchos — differential fuzzing as a derived artifact
 
 **What:** a research-quality fuzzer for the ecosystem's checkers — coverage
@@ -101,10 +171,11 @@ makes *research-quality* a measurable claim rather than an adjective. On
 2026-12-04 it ran against ethos, logos, pathos, `pathos-eo` and kairos together,
 about 31,000 cases: nothing against the three newer checkers, and one ethos
 segfault, fixed in ethos #307 the next day.
-**Why here:** behind the narrower CPC reducer, ahead of the new verified
-checker proposals. It has a floor already built, it needs no question settled
-first, and it tests the value of generation through defects found in its
-outputs.
+**Why here:** behind the CPC reducer and elaborator, whose outputs a verified
+checker judges where every finding here needs a person; ahead of the proposals
+that need new formalization. It has a floor already built, it needs no question
+settled first, and it tests the value of generation through defects found in
+its outputs.
 
 *ἔλεγχος is cross-examination: testing a claim by producing the case where it fails, which is what a differential fuzzer does to two checkers that claim to agree.* The observation it rests on: **this arrangement manufactures its own second implementation.** Every generated checker is an independent one for differential testing, so the more the ecosystem invests in generation, the cheaper testing gets.
 
@@ -153,6 +224,83 @@ the expensive half — instrumentation, a corpus, a scheduler — pays only if t
 cheap half has stopped paying, which is an empirical question about a specific
 checker at a specific time.
 
+## deuteros — a verified SMT solver designed from scratch
+
+**What:** a verified SMT solver that follows no existing solver's design, with
+`sat` and `unsat` proved correct against logos's semantics as telos's are, and
+design goals of its own that a port cannot have.
+**State:** `named` — proposed in conversation with the maintainer, who asked for
+it to be listed on 2026-12-06; candidate names `deuteros` and `hawkeye`, neither
+adopted. Its design goals are not chosen, its placement has not been audited,
+and no vision has been written.
+**Settles:** **open question 9**, properly for the first time: telos already
+emits CPC, but it is a port, so its proofs inherit cvc5's habits and show
+nothing about how much of CPC is one solver's. Also **open question 10**, since
+a rule it needs and CPC lacks is a ceiling found by trying, and **O5**'s *one
+producer*.
+**Costs:** the parts hawkeye's page says may not automate — theory combination,
+the invariants nobody states, performance — with no reference implementation to
+port, so differential testing against cvc5 compares verdicts and never the
+reasoning behind them.
+**Before it:** choose the design goals that make it not cvc5, and decide with
+eschaton's maintainer whether this is hawkeye built with a guarantee or a
+project of its own.
+**Today:** telos, verified and following cvc5's code; hawkeye, the proposal in
+eschaton for a solver built from nothing by agents, with nothing built and no
+guarantee designed in; and cvc5 itself. eschaton's question — what a solver
+would look like if the proof came first — is the one this answers by building
+one.
+**Why here:** after elenchos, which can start today, and ahead of bebaiosis,
+because it moves three of the account's questions and bebaiosis moves none; the
+two halves of the ordering rule pull apart, since the full solver is the
+largest undertaking on the page after eikon, but a first slice is not. First
+delivery: QF_UF, with its verified theorems, its CPC proofs accepted by kairos,
+and a list of every step it wanted to take that CPC could not express.
+
+**The artifact and its consumer.** An SMT solver whose answers carry the same
+kind of guarantee telos's do, designed without a solver to copy. Telos showed
+that agents can port a solver into a verified one when the original supplies
+every decision; this asks what they build when it supplies none. Its first
+consumers are the checkers, which receive CPC proofs from a design that is not
+cvc5's — a test corpus kairos, pathos and ethos have never had — and the
+calculus's maintainers, who learn which rules a second design reaches for and
+which it never uses. Its next ones are whoever a better guarantee would serve.
+
+**What a new design could be for.** Undecided, and the choice decides the
+project; three candidates, not exclusive:
+
+- **Complete as well as sound.** telos proves `sat` and `unsat` correct and does
+  not claim completeness, so a bug in its search yields `unknown`. A solver
+  designed around a decidable fragment could carry the third theorem: it never
+  answers `unknown` there, and terminates. That is a guarantee no production
+  SMT solver offers.
+- **The certificate as the design's centre.** Proofs produced as the search's
+  own data structure rather than recorded alongside it, so that producing one
+  costs nothing extra — elaphros's measurement, answered by construction — and
+  shaped for fast checking by kairos and pathos rather than for cvc5's
+  internals.
+- **Built to be proved about.** Data structures chosen so that the search
+  itself, not only its certificates, is within reach of a proof, which telos's
+  design, inherited from C++, does not offer.
+
+**Where the difficulty sits.** Without cvc5 to follow, every inference is the
+agent's own decision, and nothing checks whether a decision was a good one —
+only whether its certificate is valid. Soundness is cheap to keep, because the
+certificate checks it; competence is not, and a correct solver that answers
+`unknown` to everything is easy to build. Performance will be measured against
+cvc5 and telos on the same benchmarks from the first slice, or the project will
+not know whether its design was any good.
+
+**What it does not claim.** Independence from CPC: its proofs are in the same
+calculus, checked against the same semantics, so a defect in either is
+invisible to it. And it is not a competitor to cvc5 until it has a measurement
+that says so.
+
+| candidate | fit | likely misreading or cost |
+| --- | --- | --- |
+| **`deuteros`** | Greek δεύτερος, “second”: the second design to produce CPC, and the second verified solver after telos. Preferred Greek candidate. | Reads as *secondary* or second-rate, or as cvc5's follower, which is the one thing it is defined against; *Deuteronomy* is the common English association. |
+| **`hawkeye`** | The existing name, if eschaton's maintainer takes this as hawkeye's realization: the same bet, with the guarantee designed in. | Has no fit to the work beyond its history, and adopting it moves the project into eschaton's tree under that maintainer's decision, not this page's. |
+
 ## bebaiosis — verified checking of SAT witnesses
 
 **What:** an executable checker and a Lean correctness theorem establishing
@@ -172,7 +320,8 @@ dedicated verified SAT-witness checker was found in the local ecosystem review
 of 2026-09-21. External model validation provides comparison points, not this
 artifact.
 **Why here:** behind the debugging tools because it needs new formalization,
-but a small fragment can open a new use of the semantics without first solving
+and behind deuteros because it moves none of the account's questions; but a
+small fragment can open a new use of the semantics without first solving
 the efficient-proof-checker problem. First delivery:
 accept genuine Boolean/bit-vector witnesses, reject corrupted assignments,
 report unsupported input, and prove what acceptance establishes.
@@ -214,8 +363,9 @@ testing against cvc5 itself.
 **State:** `named` — suggested by the maintainer on 2026-12-05; candidate names
 `eikon` and `cvc5-rs`, neither adopted. Placement has not been audited, and no
 vision has been written.
-**Settles:** none of the account's numbered objections directly. It is the
-first entry about the *producer* of proofs rather than their checking; the
+**Settles:** none of the account's numbered objections directly. With
+deuteros, it is about the *producer* of proofs rather than their checking, and
+unlike deuteros it reproduces cvc5's design rather than leaving it; the
 scope and naming argument below
 relates it to telos, cvc6 and the Rust-or-Lean fork between pathos and kairos.
 **Costs:** about half a million lines of C++ under cvc5's `src/` (a local
@@ -362,7 +512,9 @@ and objections with its entry. A suggestion reserves nothing, so check the
 glossary and the existing trees before treating a candidate as available.
 The candidate tables for
 [bebaiosis](#bebaiosis--verified-checking-of-sat-witnesses),
-[aphairesis](#aphairesis--a-delta-debugger-for-cpc-proofs) and
+[aphairesis](#aphairesis--a-delta-debugger-for-cpc-proofs),
+[anaptyxis](#anaptyxis--an-elaborator-and-simplifier-for-cpc-proofs),
+[deuteros](#deuteros--a-verified-smt-solver-designed-from-scratch) and
 [eikon](#eikon--a-faithful-port-of-cvc5-to-rust) show the form: what
 the name claims, and the objection to it. The glossary records names in use.
 
