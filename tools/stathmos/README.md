@@ -166,7 +166,7 @@ points. Kinds are counted separately:
 | `webpage` | sites, such as GitHub Pages | generator `entrypoints` |
 | `database` | maintained records, such as bug databases | `files` |
 | `artifact` | other maintained data, such as proof signatures | `files` |
-| `tutorial` | instructional guides, such as paideia's bootcamp and mimesis's tutorials | `files` |
+| `tutorial` | instructional guides, such as mimesis's tutorials | `files` |
 
 Every kind also requires documentation. Documentation supports an entry through
 its `docs` metadata; it is never itself a tooling entry. The owner's
@@ -253,10 +253,8 @@ there is no required number of unfavorable findings.
 - **It does not read histories.** *What happened over time, and what the way a
   project changed did well and badly* is an instrument another tree already
   built. This one asks it a question rather than rebuilding it.
-- **It does not grade conduct.** Whether this ecosystem behaves well is
-  [martyria](https://github.com/ajreynol/epikrisis/blob/main/tools/martyria/README.md) and
-  [zetesis](https://github.com/ajreynol/epikrisis/blob/main/tools/zetesis/README.md). Both now live in epikrisis. Utility and ethics are judged in
-  this ecosystem, and they are judged in different places on purpose.
+- **It does not grade conduct.** Whether this ecosystem behaves well is a
+  different question from whether its tools are useful, and is not asked here.
 - **It does not settle anything.** It writes paragraphs; a person may overrule
   any of them, and no tool may put a verdict against a tenet.
 - **Its assessments are written inside this directory.** The audit reads files

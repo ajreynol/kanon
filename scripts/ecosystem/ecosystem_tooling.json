@@ -14,7 +14,6 @@
     "Discovery considers tracked top-level directories in repositories and child owners named here. Other nested tools and implementations in shared directories need explicit entries. Research charters alone are not tooling.",
     "Initial inventory read from local working trees on 2026-09-19: anoieu 06bd787, dokimasia 158c385, epikrisis e748ff6, ethos 21fc6c7d, eudaimonia 79dd601, kanon f22798f, koine 74ea664, logos e8fa2441, paideia 7b305f1, tachyon cccb1b2; iogos has staged files but no first commit. Local changes may be present.",
     "cvc5's entries were read from its clean checkout at a07d513075 on 2026-09-19. Logos's installer was read at e8fa2441; it regenerates from a supplied or cached signature and does not automatically track the latest cvc5.",
-    "Paideia's bootcamp tutorial was rechecked at 8240ce9 on 2026-09-19; its source-baseline page records the cvc5 revision and validation limits of the tutorial itself.",
     "Eunoia's tooling was rechecked at 8cfb3ac on 2026-09-19: the formatter lives in eo_format/ with its docstring and CLI help, and mimesis's four tutorials live in tutorials/. Documentation-only outputs, including sapheneia's account, are outside the inventory.",
     "Ethos's tooling was rechecked at a3f1c3af on 2026-09-19. plugins/ contains the plugin collection for compilation and code generation. contrib/ and tests/smtlib/ are reserved project support directories.",
     "Iogos was rechecked at e716d73 on 2026-09-19. Cpc/ contains the generated checker and obligations, with its handwritten soundness scaffold under Cpc/Soundness/. Install and build wrappers live in scripts/. The soundness theory is still a placeholder, not a completed proof.",
@@ -258,14 +257,6 @@
       "what": "Regenerates and checks Logos against a supplied CPC signature",
       "entrypoints": ["install/install-cpc.sh", "install/install-sig.sh", "install/get-eo-compiler.sh"],
       "docs": ["install/README.md"]
-    },
-    "paideia_bootcamp": {
-      "repo": "paideia",
-      "kind": "tutorial",
-      "path": "bootcamp",
-      "what": "Tutorial for navigating and developing cvc5, with exercises",
-      "files": ["bootcamp/README.md", "bootcamp/build.md", "bootcamp/observing.md", "bootcamp/development.md", "bootcamp/theory-development/README.md"],
-      "docs": ["bootcamp/README.md", "bootcamp/source-baseline.md", "bootcamp/bootcamp-coverage.md"]
     },
     "job_launcher": {
       "repo": "tachyon",

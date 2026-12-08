@@ -377,6 +377,18 @@ rule.
 
 *Evidence:* `git log -p -- tools/ynoia docs/board.md docs/roles.md`.
 
+### The register was cut back to the work under way — December 8
+
+The maintainer removed three members (aisthesis, eschaton and paideia), their
+children (cvc6, hawkeye, anakrisis and empeiria), epikrisis's children martyria
+and zetesis, and anoieu's tekmerion from the register. Most had not changed since
+September. The repositories still exist, but they are no longer part of the
+ecosystem. LAW 8 still points to aisthesis's account of the ecosystem's research
+boundaries. The glossary also dropped terms that were not specific to the
+ecosystem, and the report card now uses plain labels in place of its Greek ones.
+
+*Evidence:* `git log -p -- scripts/ecosystem docs/glossary.md`.
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work

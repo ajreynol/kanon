@@ -259,14 +259,14 @@ would obtain and version them.
 
 **Task:** record which quiet projects are parked, so their documents stop implying
 work is under way.
-**Entities:** `kanon`, `paideia`, `tachyon`, `eudaimonia`, `eschaton`, `iogos`
+**Entities:** `kanon`, `tachyon`, `eudaimonia`, `iogos`
 **Status:** waiting on the maintainer — read 2026-11-04. Since 10-10 only logos and
 ethos had moved; by 12-05 telos, kairos, pathos and anoieu have also. None of them is
 on the list below. The review recommends keeping anoieu's fuzzer and dokimasia,
 which feed `B48` and `B53`, and parking the following with a one-line status each:
-anakrisis and empeiria (no real PR or bug handled), elaphros (no experiments),
-noesis, apodeixis and workflow-launcher (no consumer found), eschaton's
-children (proposals only) and iogos (no soundness proof, and no consumer found).
+elaphros (no experiments), noesis, apodeixis and workflow-launcher (no consumer
+found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
+and their children were removed from the register on 2026-12-08 instead.
 If noesis is parked, keep a short restart point: what its prototype establishes
 (a Lean semantics fragment and 23 guards, not a verified compiler), the compiler
 and Lean versions to recheck, and its first compiler probe, a preservation

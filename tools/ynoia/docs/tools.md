@@ -424,7 +424,7 @@ It is the ecosystem's work and not a request of the cvc5 project, which the
 ecosystem asks for nothing; like cvc6, it would not be an announced successor.
 
 **Where it sits among its neighbours.** Three positions now exist on what to
-do with cvc5's accumulated design. [cvc6](../../../docs/glossary.md#cvc6) keeps
+do with cvc5's accumulated design. [cvc6](https://github.com/ajreynol/eschaton/blob/main/tools/cvc6/README.md) keeps
 all of it, in C++, and bets on automating its upkeep; nothing is built.
 [telos](../../../docs/glossary.md#telos) re-derives selected parts in Lean with
 proofs, and does not try to reproduce the rest. Eikon keeps the design and

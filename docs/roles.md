@@ -320,8 +320,6 @@ separable from it.
 calculus cvc5 emits proofs in.
 **Owns:** `Cpc.eos` and its cached form.
 
-## martyria
-
 ## pathos
 
 Holds no role. Its `pathos-eo` re-implements `R10`; see the note under `R10`. Its
@@ -378,8 +376,6 @@ and the local checker launcher
 Their regressions live in [`tools/stathmos/tests/`](../tools/stathmos/tests/).
 The checking rules and their implementation remain anoieu's under `R31`.
 
-## tekmerion
-
 ## ynoia
 
 This project is tied to the presidency: if a person moves the office, it moves
@@ -389,8 +385,6 @@ Holds no recorded role. Its register of proposed new tools and extensions is
 [`tools.md`](../tools/ynoia/docs/tools.md). `R23`, reviewing which existing
 projects deserve attention, was retired on 2026-12-05; that work is now part of
 `R33`.
-
-## zetesis
 
 ---
 

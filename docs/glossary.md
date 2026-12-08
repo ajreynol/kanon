@@ -7,7 +7,7 @@ Each entry gives its kind and part of speech; project names give their footing
 or parent. Statuses and assessment terms describe conditions, activities, or
 judgements, not tools or projects.
 
-**Maintained by the president of eo**, who keeps the definitions current under
+**Maintained by the president of Eunoia**, who keeps the definitions current under
 [LAW 5](laws.md#law-5--keeping-the-shared-documents-current-and-short).
 
 Ynoia [argues about names](../tools/ynoia/docs/tools.md#arguing-about-names)
@@ -40,30 +40,6 @@ compiler has been on ethos's default branch since #229.
 
 ## A
 
-<a id="aisthesis"></a>
-**aisthesis** (Eunoia member; *proper noun*): Three documents about the
-practice of building this ecosystem rather than about the calculus: how that
-practice relates to the state of the art, what that reading suggests might be
-worth examining, and where writing about the future stops being a plan. From Greek
-αἴσθησις, “perception.”
-[Repository](https://github.com/ajreynol/aisthesis).
-
-<a id="alethe"></a>
-**Alethe** (proof format; *proper noun*): A format for recording the proofs SMT
-solvers produce, defined and maintained outside this ecosystem by its own
-maintainers. Within the ecosystem it is **[apodeixis](#apodeixis)**’s proposed
-target for testing whether [eudaimonia](#eudaimonia) can support a calculus
-designed elsewhere, and that work is paused pending its maintainers’
-collaboration and permission.
-[Apodeixis’s charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/apodeixis/README.md)
-records the ecosystem’s interest in it.
-
-<a id="anakrisis"></a>
-**anakrisis** (Eunoia child project of [paideia](#paideia); *proper noun*):
-The project reviewing [cvc5](#cvc5) pull requests through proof-completeness
-analyses before and after a change.
-[Charter](https://github.com/ajreynol/paideia/blob/main/tools/anakrisis/README.md).
-
 <a id="anoieu"></a>
 **anoieu** (Eunoia member; *proper noun*): The static analyzer, fuzzer, findings
 system, and policy checker. Its name is [Eunoia](#eunoia) read backwards.
@@ -72,15 +48,9 @@ system, and policy checker. Its name is [Eunoia](#eunoia) read backwards.
 <a id="apodeixis"></a>
 **apodeixis** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
 The project testing whether [eudaimonia](#eudaimonia) can support a calculus
-designed elsewhere, with [Alethe](#alethe) as its proposed target. Paused
+designed elsewhere, with Alethe as its proposed target. Paused
 pending collaboration and permission from Alethe’s maintainers.
 [Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/apodeixis/README.md).
-
-<a id="arete"></a>
-**arete** (assessment term; *noun*): Excellence in performing a thing’s
-function; in the report card, what a tool does well and what others should learn
-from it. From Greek ἀρετή, “excellence.” See
-[the report card](../tools/stathmos/docs/report-card.md).
 
 <a id="associate"></a>
 **associate** ([footing](#footing); *noun*): A repository carrying no
@@ -109,7 +79,7 @@ records our interest, not their consent. See
 
 <a id="carcara"></a>
 **carcara** (Eunoia outsider; *proper noun*): An outside proof checker and
-elaborator for [Alethe](#alethe), tracked for comparison.
+elaborator for Alethe, tracked for comparison.
 [Repository](https://github.com/ufmg-smite/carcara).
 
 <a id="child-project"></a>
@@ -129,13 +99,6 @@ semantics, and verification development have different owners. See
 **cvc5** (Eunoia foundation; *proper noun*): The SMT solver that produces the
 proofs and owns [CPC](#cpc). The ecosystem exists to serve it and asks it for
 nothing. [Repository](https://github.com/cvc5/cvc5).
-
-<a id="cvc6"></a>
-**cvc6** (Eunoia child project of [eschaton](#eschaton); *proper noun*): An
-unadvertised proposal to retain [cvc5](#cvc5)’s design and automate its
-refactoring and upkeep. A working title for research notes; nothing is built,
-and it is not an announced successor from the cvc5 project.
-[Charter](https://github.com/ajreynol/eschaton/blob/main/tools/cvc6/README.md).
 
 ## D
 
@@ -179,18 +142,6 @@ against solving the same problems without one, and testing optimizations that
 reduce it. From Greek ἐλαφρός, “light in weight.”
 [Charter](https://github.com/ajreynol/tachyon/blob/main/tools/elaphros/README.md).
 
-<a id="elleipsis"></a>
-**elleipsis** (assessment term; *noun*): A shortcoming, with the evidence that
-establishes it; the report-card field paired with [arete](#arete) and
-[parainesis](#parainesis). From Greek ἔλλειψις, “a falling short.” See
-[the report card](../tools/stathmos/docs/report-card.md).
-
-<a id="empeiria"></a>
-**empeiria** (Eunoia child project of [paideia](#paideia); *proper noun*):
-The project working on [cvc5](#cvc5) bug reports and learning from maintainer
-responses to improve the next fix.
-[Charter](https://github.com/ajreynol/paideia/blob/main/tools/empeiria/README.md).
-
 <a id="entity"></a>
 **entity** (ecosystem term; *noun*): A repository recorded as
 [president](#president) or [member](#member), or a recorded
@@ -198,21 +149,10 @@ responses to improve the next fix.
 outsiders are outside this definition. The productivity requirement applies
 to these entities under [Productive entities](laws.md#law-11--productive-entities).
 
-<a id="eo"></a>
-**eo** (abbreviation; *proper noun*): Short for [Eunoia](#eunoia) or the Eunoia
-ecosystem, according to context. See [the front page](../README.md).
-
 <a id="epikrisis"></a>
 **epikrisis** (Eunoia member; *proper noun*): The auditor of how repositories
 change over time, using evidence another reader can re-derive.
 [Repository](https://github.com/ajreynol/epikrisis).
-
-<a id="eschaton"></a>
-**eschaton** (Eunoia member; *proper noun*): The repository comparing
-approaches to better-founded SMT solvers and the costs of trying them. From Greek ἔσχατον, “the last thing” —
-which its own README reads as the finished proof, the end the design question
-is asked backwards from.
-[Repository](https://github.com/ajreynol/eschaton).
 
 <a id="ethos"></a>
 **ethos** (Eunoia candidate; *proper noun*): The fast C++ proof checker and home
@@ -232,7 +172,7 @@ a signature and supplies a checker and its proof development.
 [Repository](https://github.com/ajreynol/eudaimonia).
 
 <a id="eunoia"></a>
-**Eunoia** (*proper noun*): From Greek εὔνοια, “good thinking.” The name has
+**Eunoia** (*proper noun*; abbreviated **eo**): From Greek εὔνοια, “good thinking.” The name has
 three related uses:
 
 - **The ecosystem:** The collection of projects built around the Eunoia
@@ -272,17 +212,11 @@ constraint imposed by this arrangement. See
 
 ## H
 
-<a id="hawkeye"></a>
-**hawkeye** (Eunoia child project of [eschaton](#eschaton); *proper noun*): An
-unadvertised proposal to build a new SMT solver from nothing, mostly through
-autonomous agents. An intention recorded in a page; nothing is built.
-[Charter](https://github.com/ajreynol/eschaton/blob/main/tools/hawkeye/README.md).
-
 <a id="hermeneia"></a>
 **hermeneia** (Eunoia member; *proper noun*): Lean tactics that prove goals
 with an SMT solver whose answer is checked against [logos](#logos)’s verified
 semantics of [SMT-LIB](#smt-lib), by two routes sharing one bridge into
-[Lean](#lean): running [telos](#telos) inside Lean, or checking [cvc5](#cvc5)’s
+Lean: running [telos](#telos) inside Lean, or checking [cvc5](#cvc5)’s
 CPC proof with [kairos](#kairos). Each proof trusts the Lean compiler through
 one `native_decide`, and coverage is quantifier-free integer and Boolean goals
 with uninterpreted functions; a research prototype. It began as a research
@@ -341,13 +275,9 @@ tongue.” [Repository](https://github.com/ajreynol/koine).
 
 ## L
 
-<a id="lean"></a>
-**Lean** (proof assistant; *proper noun*): The proof assistant used to express
-and check the ecosystem’s formal proofs. See [logos’s roles](roles.md#logos).
-
 <a id="lean-smt"></a>
 **lean-smt** (Eunoia outsider; *proper noun*): An outside tool for discharging
-[Lean](#lean) proof goals through SMT solvers, tracked for comparison.
+Lean proof goals through SMT solvers, tracked for comparison.
 [Repository](https://github.com/ufmg-smite/lean-smt).
 
 <a id="lfsc"></a>
@@ -356,20 +286,14 @@ comparison. The register records its authors’ statement that it is deprecated.
 [Repository](https://github.com/cvc5/LFSC).
 
 <a id="logos"></a>
-**logos** (Eunoia member; *proper noun*): The [Lean](#lean) development
+**logos** (Eunoia member; *proper noun*): The Lean development
 containing the verified [CPC](#cpc) checker and its semantics. The L in the name
 denotes Lean. [Repository](https://github.com/cvc5/logos).
 
 ## M
 
-<a id="martyria"></a>
-**martyria** (Eunoia child project of [epikrisis](#epikrisis); *proper noun; also noun*):
-The project taking stances on particular ethical situations from evidence of
-conduct.
-[Charter](https://github.com/ajreynol/epikrisis/blob/main/tools/martyria/README.md).
-
 <a id="member"></a>
-**member** (footing; *noun*): A repository that has chosen to adopt [eo](#eo)’s
+**member** (footing; *noun*): A repository that has chosen to adopt the ecosystem’s
 shared policy. Membership carries obligations and may be left. See
 [the footings](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
 
@@ -394,7 +318,7 @@ SMT solvers through their APIs, tracked for comparison.
 
 <a id="noesis"></a>
 **noesis** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
-Research toward a verified [Eunoia](#eunoia) compiler written in [Lean](#lean),
+Research toward a verified [Eunoia](#eunoia) compiler written in Lean,
 with explicit statements of what each pass preserves. From Greek νόησις, “the
 act of understanding.”
 [Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/noesis/README.md).
@@ -411,20 +335,6 @@ for tools volunteered by their owners under
 Listing imposes no obligations on the project.
 
 ## P
-
-<a id="paideia"></a>
-**paideia** (Eunoia member; *proper noun*): A written account of how
-[cvc5](#cvc5)’s source is put together, for people who have to change it. It
-houses [anakrisis](#anakrisis) and [empeiria](#empeiria). From Greek παιδεία,
-“education, the rearing of a child.” Its bootcamp is a tutorial for navigating
-and developing cvc5. As checked on 2026-09-19, its README declares membership,
-its CI uses policy contract 1, and its local policy check passes.
-[Repository](https://github.com/ajreynol/paideia).
-
-<a id="parainesis"></a>
-**parainesis** (assessment term; *noun*): Counsel following an assessment: what
-should follow from a tool’s strengths and shortcomings. From Greek παραίνεσις,
-“counsel.” See [the report card](../tools/stathmos/docs/report-card.md).
 
 <a id="pathos"></a>
 **pathos** (Eunoia candidate; *proper noun*): A verified proof checker for
@@ -490,12 +400,6 @@ three began on 2026-12-04 and has no set end. A stretch is not a term of office.
 [cvc5](#cvc5)’s performance through reproducible benchmark experiments.
 [Repository](https://github.com/ajreynol/tachyon).
 
-<a id="tekmerion"></a>
-**tekmerion** (Eunoia child project of [anoieu](#anoieu); *proper noun*): The
-study of the evidence behind claims in documentation. From Greek τεκμήριον,
-“conclusive evidence rather than a mere sign.”
-[Charter](https://github.com/ajreynol/anoieu/blob/main/tools/tekmerion/README.md).
-
 <a id="telos"></a>
 **telos** (Eunoia member; *proper noun*): A verified SMT solver written in
 Lean 4: a port of [cvc5](#cvc5)’s rewriter, preprocessing passes and theory
@@ -508,19 +412,10 @@ uninterpreted functions, linear arithmetic, datatypes and arrays, and in part
 bit-vectors, nonlinear arithmetic, strings, sets and quantifiers; the
 bit-vector solver bit-blasts most word operations and treats the rest as
 opaque inputs. Agreement with cvc5’s choices is tested by differential fuzzing, not proved.
-It began as a research child project of [eschaton](#eschaton). From Greek
+It began as a research child project of eschaton. From Greek
 τέλος, “end” or “goal” — a verified SMT solver being the goal of the
 verification and Eunoia efforts it builds on.
 [Repository](https://github.com/ajreynol/telos).
-
-<a id="tracking"></a>
-**tracking** (activity; *noun*): Recording projects' changes and activity over
-time as evidence for understanding the ecosystem's work. For example,
-[epikrisis](https://github.com/ajreynol/epikrisis) tracks repository histories
-and commit activity (README read 2026-09-18). For projects outside the ecosystem,
-tracking provides context for assessing our own work; what may be inspected,
-recorded or compared is governed by
-[LAW 9](laws.md#law-9--external-research-release-publication-and-permitted-comparisons).
 
 ## V
 
@@ -531,12 +426,6 @@ do not make that decision. See
 [the tenet](vision.md#4-until-a-human-decides-otherwise-the-tool-is-vaporware).
 
 ## W
-
-<a id="wishue"></a>
-**wishue** (project aspiration; *noun*): The goal a
-[child project](#child-project) would pursue if the work went unusually well,
-explicitly without committing to it. It belongs in the charter when there is
-one. See [child projects](policy.md#child-projects).
 
 <a id="workflow-launcher"></a>
 **workflow-launcher** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
@@ -558,11 +447,3 @@ for continuity with this ecosystem’s other derived names (e.g. [ynoia](#ynoia)
 **ynoia** (Eunoia child project of [kanon](#kanon); *proper noun*): The inquiry
 into whether the ecosystem’s arrangement earns its machinery and what it lacks.
 Its name contracts “why [Eunoia](#eunoia).” [Charter](../tools/ynoia/README.md).
-
-## Z
-
-<a id="zetesis"></a>
-**zetesis** (Eunoia child project of [epikrisis](#epikrisis); *proper noun*):
-The inquiry into ethical standards drawn from outside the ecosystem and whether
-its record could demonstrate that they were met. From Greek ζήτησις, “inquiry.”
-[Charter](https://github.com/ajreynol/epikrisis/blob/main/tools/zetesis/README.md).

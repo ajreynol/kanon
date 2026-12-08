@@ -237,8 +237,9 @@ alone. These laws should stay shorter than the policy.
 ## (LAW 8) — Research boundaries: what Eunoia does not research
 
 Eunoia sets limits on what it researches and how far it takes that work.
-[aisthesis](https://github.com/ajreynol/aisthesis) currently maintains the
-account of what the ecosystem does not intend to pursue, and why.
+Its account of what the ecosystem does not intend to pursue, and why, is kept
+in [aisthesis](https://github.com/ajreynol/aisthesis), a repository no longer
+in the register.
 
 <a id="law-9--released-is-not-published-and-tracking-respects-the-difference"></a>
 
@@ -440,4 +441,4 @@ is produced and supervised without listing the people credited for it.
 [child-project]: glossary.md#child-project
 [outsider]: glossary.md#outsider
 [dioktes]: glossary.md#dioktes
-[tracking]: glossary.md#tracking
+[tracking]: #what-tracking-is

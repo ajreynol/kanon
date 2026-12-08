@@ -253,14 +253,6 @@
     "             according to them. The property distinguishes what came after",
     "             from what came first, which is most of why it is worth having."
   ],
-  "aisthesis": {
-    "status": "member",
-    "joined": "kanon 16921b2",
-    "repo": "aisthesis",
-    "url": "https://github.com/ajreynol/aisthesis",
-    "short": "How this ecosystem relates to other state-of-the-art AI systems",
-    "what": "three documents about the practice of building this ecosystem rather than about the calculus: how that practice relates to the state of the art, what that reading suggests might be worth examining, and where writing about the future stops being a plan"
-  },
   "anoieu": {
     "status": "member",
     "repo": "anoieu",
@@ -340,16 +332,6 @@
     "short": "Finds gaps in cvc5's proof production",
     "what": "reads cvc5's proof-production C++ and asks what no proof step covers"
   },
-  "paideia": {
-    "status": "member",
-    "joined": "kanon 4165736",
-    "repo": "paideia",
-    "url": "https://github.com/ajreynol/paideia",
-    "vetted": "2026-09-19",
-    "why": "README declares membership and configures anoieu's policy contract 1 at 864666f; rechecked at 8240ce9, the local policy check passes",
-    "short": "A developer's guide to cvc5's source",
-    "what": "a developer's guide to cvc5's codebase, with bootcamp tutorials and the child projects anakrisis and empeiria"
-  },
   "tachyon": {
     "status": "member",
     "joined": "kanon 4c4a78a",
@@ -357,14 +339,6 @@
     "url": "https://github.com/ajreynol/tachyon",
     "short": "Searches for ways to improve cvc5 performance",
     "what": "searches for ways to improve cvc5 performance, using reproducible benchmark experiments to test proposed changes"
-  },
-  "eschaton": {
-    "status": "member",
-    "joined": "kanon c95ab21",
-    "repo": "eschaton",
-    "url": "https://github.com/ajreynol/eschaton",
-    "short": "Compares approaches to better-founded SMT solvers",
-    "what": "compares approaches to better-founded SMT solvers and their costs"
   },
   "telos": {
     "status": "member",
@@ -441,33 +415,12 @@
     "short": "Examines the structure and weight of Logos's proofs",
     "what": "what the proof in logos is made of, and where its weight sits"
   },
-  "martyria": {
-    "status": "child",
-    "parent": "epikrisis",
-    "path": "tools/martyria",
-    "short": "Ethical concerns, responses, and evidence of conduct",
-    "what": "specific ethical concerns, with a stance attached: what we do about one situation, and what can be shown about how we behaved in it"
-  },
-  "zetesis": {
-    "status": "child",
-    "parent": "epikrisis",
-    "path": "tools/zetesis",
-    "short": "Examines ethical standards and evidence of meeting them",
-    "what": "the general inquiry: what standard this ecosystem is held to, taken from outside, and whether our record could show we met it"
-  },
   "stathmos": {
     "status": "child",
     "parent": "kanon",
     "path": "tools/stathmos",
     "short": "Audits ecosystem status and keeps the report card",
     "what": "audits the ecosystem register against repository declarations and local policy checks; separately writes and keeps the report card against the vision, at recorded versions -- those grades are human judgements, never automated, and a person may overrule any of them"
-  },
-  "tekmerion": {
-    "status": "child",
-    "parent": "anoieu",
-    "path": "tools/tekmerion",
-    "short": "Checks documentation claims against evidence",
-    "what": "the evidence that what these documents say is still true, claim by claim -- why anybody should believe the prose this ecosystem mostly consists of"
   },
   "workflow-launcher": {
     "status": "child",
@@ -482,20 +435,6 @@
     "path": "tools/ydoki",
     "short": "Ranks which safe-mode theories deserve proof support",
     "what": "of the theories cvc5's safe mode switches off, which are worth making proof-supported and in what order -- a ranked argument a maintainer can disagree with, never a measurement"
-  },
-  "anakrisis": {
-    "status": "child",
-    "parent": "paideia",
-    "path": "tools/anakrisis",
-    "short": "Reviews cvc5 PRs for changes in proof completeness",
-    "what": "examines cvc5 pull requests by comparing dokimasia's proof-completeness analyses before and after a change, and records what its review adds"
-  },
-  "empeiria": {
-    "status": "child",
-    "parent": "paideia",
-    "path": "tools/empeiria",
-    "short": "Works cvc5 bug reports and learns from maintainer feedback",
-    "what": "works cvc5's public bug reports and records what the maintainers' responses teach about the next fix"
   },
   "apodeixis": {
     "status": "child",
@@ -517,20 +456,6 @@
     "path": "tools/mimesis",
     "short": "Teaches Eunoia signature writing from worked examples",
     "what": "how a Eunoia signature is written and how one gets into Logos, in two strands: case studies of episodes that already happened, and tutorials that build a signature from a calculus's rule descriptions"
-  },
-  "cvc6": {
-    "status": "child",
-    "parent": "eschaton",
-    "path": "tools/cvc6",
-    "short": "Proposes automated refactoring of cvc5; nothing built",
-    "what": "a research position proposing agent-driven maintenance and refactoring of cvc5, retaining its design; a working title, with no implementation"
-  },
-  "hawkeye": {
-    "status": "child",
-    "parent": "eschaton",
-    "path": "tools/hawkeye",
-    "short": "Intention to build a new solver with agents; one page",
-    "what": "a one-page intention to build a new SMT solver from nothing, written mostly by autonomous agents; nothing is built"
   },
   "elaphros": {
     "status": "child",
