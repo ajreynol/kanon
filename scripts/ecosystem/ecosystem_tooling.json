@@ -33,6 +33,7 @@
     "Telos's TelosFull/ is built by CI at 08f9a65, against Logos's published proof build; the 2026-11-19 statement that CI does not build it no longer holds.",
     "Hermeneia was read at origin/main 30245e1 on 2026-12-05, after its promotion from eudaimonia. Instances/ holds the shared bridge (HermeneiaCpc/) and the two tactics, the kairos one in its own Lake project under Instances/Kairos/; neither instance project is built by any CI. Hermeneia/ is the dependency-free contract library the default build covers. bench/ and probes/ are dated measurements, not tools.",
     "Pathos was read from a clone at origin/main a152553 on 2026-12-05. crates/ holds the hand-written front end and pathos-eo (about 17.6k lines of Rust); generated/ holds the checker compiled by ethos's rust-meta stage and its Aeneas translation, never edited by hand. proofs/ and proofs-cpc/ hold the Lean proofs, mostly generated; generated/cpc-checker/proofs/ duplicates proofs-cpc/CpcProofs/. The proofs build nightly, not on push.",
+    "Eikon was read from a clone at origin/main 5f7acdb on 2026-12-08. src/ is the library, laid out as cvc5's src/ (base/, expr/, theory/, util/); build.rs runs cvc5's code generators, ported to write Rust and kept beside the templates in src/expr/. test/unit/ holds cvc5's unit tests, ported. examples/ holds the Rust halves of the differential comparisons whose C++ halves and launchers are in scripts/ (compare-arith, compare-nodes, compare-generated); scripts/fetch-cvc5 builds the reference cvc5 at the commit in scripts/deps.lock into deps/. Nothing solves yet, and there is no executable.",
     "The audit compares paths and coverage with current local trees or GitHub default branches. Descriptions and tool boundaries remain human readings; presence does not establish correctness or installation."
   ],
   "tools": {
@@ -394,6 +395,16 @@
       "what": "Lean proofs, over the Charon and Aeneas translation, that the compiled checker's correct answers are sound against Logos",
       "files": ["proofs/lakefile.toml", "proofs/PathosProofs/Top.lean", "proofs-cpc/lakefile.toml"],
       "docs": ["proofs/README.md", "proofs-cpc/README.md", "docs/proofs.md"]
+    },
+    "eikon_solver": {
+      "repo": "eikon",
+      "kind": "solver",
+      "path": "src",
+      "also": ["test", "examples"],
+      "what": "Faithful Rust port of cvc5's safe build; only the start of the term layer so far",
+      "entrypoints": ["src/lib.rs", "build.rs", "scripts/fetch-cvc5", "scripts/compare-generated", "scripts/compare-nodes", "scripts/compare-arith"],
+      "docs": ["README.md", "docs/porting.md"],
+      "layout_note": "build.rs, which runs cvc5's ported code generators, sits at the repository root as Cargo requires; the comparisons' Rust halves are in examples/ and their C++ halves and launchers in scripts/"
     }
   },
   "exclude": {}

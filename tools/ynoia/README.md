@@ -109,9 +109,10 @@ left eschaton for a repository of its own on 2026-11-14, and its verified
 rewriting is a second large artifact built against logos's Lean semantics. And
 the presidency became a standing office on 2026-12-04, which changes nothing
 here but the sentence above. The maintainer also suggested a new project,
-**eikon** — a faithful port of cvc5 to Rust — now in [the tool
-register](docs/tools.md#eikon--a-faithful-port-of-cvc5-to-rust), last, with its
-scope and name argued there. On 2026-12-06 two more were listed at the
+**eikon** — a faithful port of cvc5 to Rust — listed last in [the tool
+register](docs/tools.md), with its scope and name argued there. It was started
+under that name and joined as a member on 2026-12-08, so it has left the
+register; the argument is in Git history. On 2026-12-06 two more were listed at the
 maintainer's request: **anaptyxis**, an elaborator and simplifier for CPC
 proofs, second; and **deuteros**, a verified SMT solver designed from scratch,
 fourth, aiming at a proof that it is complete as well as sound on decidable

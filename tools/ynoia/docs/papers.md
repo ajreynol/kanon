@@ -30,7 +30,9 @@ somebody left rather than one the calendar opened, and it is a gap rather than
 a set of silent verdicts. The two deliberate omissions are
 [below](#the-ones-this-page-does-not-judge). Since then **telos** and **kairos** have joined as
 members and **pathos** has been recorded as a candidate; none has an entry,
-which is the same kind of gap and not a verdict (noted 2026-12-05).
+which is the same kind of gap and not a verdict (noted 2026-12-05). **Eikon**
+joined on 2026-12-08 and has no entry either; it solves nothing yet, so there
+is no result to judge.
 
 **The artifact is a *paper*.** The word matters because a neighbouring one is
 already in use: this ecosystem's *reports* are the findings ledgers, which are

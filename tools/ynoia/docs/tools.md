@@ -17,8 +17,11 @@ whole of what it costs to disagree is moving a block.
 
 **A tool leaves this page when it exists**, and its argument stays in the
 account. Graduates so far: **euthyna**, **koine**, **kanon**, **epikrisis**,
-**noesis**, **hermeneia**, **mimesis**, **iogos** (2026-09-18) and **pathos**
-(2026-11-24). Two governance proposals, `euboulia` and `nomophylax`, were
+**noesis**, **hermeneia**, **mimesis**, **iogos** (2026-09-18), **pathos**
+(2026-11-24) and <a id="eikon--a-faithful-port-of-cvc5-to-rust"></a>**eikon**
+(2026-12-08), a faithful port of cvc5 to Rust, which took the name argued
+for it here and joined as a member; its entry and naming argument are in Git
+history. Two governance proposals, `euboulia` and `nomophylax`, were
 dropped on 2026-09-21 for want of a deliverable that existing roles do not
 already provide.
 
@@ -254,7 +257,7 @@ one.
 **Why here:** after elenchos, which can start today, and ahead of bebaiosis,
 because it moves three of the account's questions and bebaiosis moves none; the
 two halves of the ordering rule pull apart, since the full solver is the
-largest undertaking on the page after eikon, but a first slice is not. First
+largest undertaking on the page, but a first slice is not. First
 delivery: QF_UF, with all three theorems — `sat` correct, `unsat` correct,
 never `unknown` — its CPC proofs accepted by kairos, and a list of every step it
 wanted to take that CPC could not express.
@@ -382,86 +385,6 @@ the scope before adding more formalization.
 | **`bebaiosis`** | Greek βεβαίωσις, “confirmation” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/headword/%CE%B2%CE%B5%CE%B2%CE%B1%CE%AF%CF%89%CF%83%CE%B9%CF%82/)): confirms a SAT answer by checking its witness. Preferred Greek candidate. | Could suggest unrestricted assurance; the fragment and theorem boundary must accompany the claim. |
 | **`sat-witness`** | Directly names the evidence being checked; easiest to recognize at a command line. | Could be mistaken for a witness generator; describe it as a checker. |
 
-## eikon — a faithful port of cvc5 to Rust
-
-**What:** a Rust SMT solver that reproduces a pinned revision of cvc5 — its
-answers, models and CPC proofs — slice by slice, kept equal by differential
-testing against cvc5 itself.
-**State:** `named` — suggested by the maintainer on 2026-12-05; candidate names
-`eikon` and `cvc5-rs`, neither adopted. Placement has not been audited, and no
-vision has been written.
-**Settles:** none of the account's numbered objections directly. With
-deuteros, it is about the *producer* of proofs rather than their checking, and
-unlike deuteros it reproduces cvc5's design rather than leaving it; the
-scope and naming argument below
-relates it to telos, cvc6 and the Rust-or-Lean fork between pathos and kairos.
-**Costs:** about half a million lines of C++ under cvc5's `src/` (a local
-checkout at `d259ad8`, counted 2026-12-05), a shared and heavily aliased
-design that Rust's ownership model resists, and an upstream that keeps moving.
-**Before it:** decide what *faithful* means and how it is checked — the same
-verdicts, the same models, or byte-identical proofs, under which options — and
-pin the cvc5 revision and the policy for following it.
-**Today:** cvc5 itself; telos's Lean ports of cvc5's rewriter and
-preprocessing passes; cvc6's unbuilt proposal to keep cvc5's C++ and automate
-its upkeep; and `pathos-eo`, which applies the same method — a faithful Rust
-port kept equal by differential testing — to ethos. Rust solvers outside the
-ecosystem were not surveyed.
-**Why here:** last, because its whole cost is the largest on the page by a wide
-margin and it moves the account's arguments least. The two halves of the
-ordering rule pull apart here: the complete port is not something anybody could
-start, but a first slice is. First delivery: the term layer, a parser and one
-theory's rewriter, agreeing with cvc5 on the same inputs and measured against
-telos's Lean port of the same rewriter — the same component in C++, Rust and
-Lean.
-
-**The artifact and its consumer.** A Rust SMT solver that reproduces a pinned
-revision of cvc5: the same verdicts, the same models and the same CPC proofs on
-the same inputs and options, built a slice at a time and kept equal to cvc5 by
-differential testing. Its consumers would be whoever wants cvc5's behaviour in a
-memory-safe implementation, and — through the Charon and Aeneas route pathos
-already uses — whoever wants solver code translated into Lean to reason about.
-It is the ecosystem's work and not a request of the cvc5 project, which the
-ecosystem asks for nothing; like cvc6, it would not be an announced successor.
-
-**Where it sits among its neighbours.** Three positions now exist on what to
-do with cvc5's accumulated design. [cvc6](https://github.com/ajreynol/eschaton/blob/main/tools/cvc6/README.md) keeps
-all of it, in C++, and bets on automating its upkeep; nothing is built.
-[telos](../../../docs/glossary.md#telos) re-derives selected parts in Lean with
-proofs, and does not try to reproduce the rest. Eikon keeps the design and
-changes the material: everything, faithfully, in Rust, proved about nothing at
-first. It is the solver-scale version of `pathos-eo`, which did the same to
-ethos, and it reopens at solver scale the fork pathos and kairos are testing at
-checker scale — whether Rust translated to Lean or Lean written directly is
-the cheaper road to verified code.
-
-**What it does not settle.** None of the account's numbered objections: they
-are about how proofs are checked, and Eikon is a producer. A faithful port
-emits the proofs cvc5 emits, so it is not an independent second producer of
-CPC and tests no checker that cvc5 does not already test. Memory safety is not
-soundness; a port is exactly as right as the original, plus its own mistakes.
-
-**Where the difficulty sits.** Scale — about half a million lines of C++ under
-`src/` in a local checkout at `d259ad8`, counted on 2026-12-05 — and a design
-built on shared, reference-counted terms, backtracking context-dependent state
-and mutual references between theory solvers, none of which Rust's ownership
-model accepts without restructuring that strains *faithful*. Upstream keeps
-moving, so the port has cvc6's rate problem in a different form: **it dies if
-porting does not outrun upstream change.** And *faithful* has to be defined
-before anything can be checked against it — matching verdicts is far cheaper
-than matching proofs byte for byte, and the choice decides the project.
-
-First delivery: the term layer, a parser and one theory's rewriter, agreeing
-with cvc5 on the same inputs and timed against it, plus a comparison with
-telos's Lean port of the same rewriter, so that one component exists in all
-three languages. If that slice cannot be made faithful at acceptable effort,
-the full port cannot either, and that is the answer. Whether the work needs a
-repository of its own is open, and its vision is not yet written.
-
-| candidate | fit | likely misreading or cost |
-| --- | --- | --- |
-| **`eikon`** | Greek εἰκών, “likeness” or “image”: the same solver rendered in another material, as a portrait is the same face in paint. Preferred Greek candidate, as the maintainer suggested it. | Platonic usage makes an εἰκών an inferior copy, which is the risk rather than the aim; it also neighbours **mimesis**, “imitation,” already in use in eunoia for teaching signatures, and reads as *icon* in English. |
-| **`cvc5-rs`** | Names the original and the language in the common Rust naming convention; unmistakable at a command line. | Reads as the cvc5 project's own Rust binding or port, which it is not — the misreading cvc6's charter already has to disclaim. |
-
 ---
 
 ## How this page is maintained
@@ -540,9 +463,8 @@ glossary and the existing trees before treating a candidate as available.
 The candidate tables for
 [bebaiosis](#bebaiosis--verified-checking-of-sat-witnesses),
 [aphairesis](#aphairesis--a-delta-debugger-for-cpc-proofs),
-[anaptyxis](#anaptyxis--an-elaborator-and-simplifier-for-cpc-proofs),
-[deuteros](#deuteros--a-verified-smt-solver-designed-from-scratch) and
-[eikon](#eikon--a-faithful-port-of-cvc5-to-rust) show the form: what
+[anaptyxis](#anaptyxis--an-elaborator-and-simplifier-for-cpc-proofs) and
+[deuteros](#deuteros--a-verified-smt-solver-designed-from-scratch) show the form: what
 the name claims, and the objection to it. The glossary records names in use.
 
 When a person adopts a name and the work exists, its definition belongs in the

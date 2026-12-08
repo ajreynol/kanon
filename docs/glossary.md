@@ -135,6 +135,17 @@ proof-production code for work with no proof step behind it. From Greek
 
 ## E
 
+<a id="eikon"></a>
+**eikon** (Eunoia member; *proper noun*): A port of [cvc5](#cvc5)’s safe build
+to Rust at one pinned revision, keeping cvc5’s architecture, file layout and
+names, held to cvc5 by differential testing: the same verdicts and models on the
+same input and options. It answers `unsat` only when [pathos](#pathos)’s
+verified checker accepts its CPC proof. It solves nothing yet; what exists is
+the start of the term layer. From Greek εἰκών, “likeness” or “image”: the same
+solver in another material, as a portrait is the same face in paint. Its name
+and scope were argued in [ynoia](#ynoia)’s register of tools.
+[Repository](https://github.com/ajreynol/eikon).
+
 <a id="elaphros"></a>
 **elaphros** (Eunoia child project of [tachyon](#tachyon); *proper noun*): The
 project measuring what producing a proof costs [cvc5](#cvc5) in time and memory
