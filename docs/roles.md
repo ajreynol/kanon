@@ -298,8 +298,10 @@ starts a child project and refuses a run that does not name one; and
 ### R17 — the verified checker for CPC
 
 **Held by:** `logos`
-**Role:** an executable proof checker for CPC written in Lean, whose soundness
-is proven against a correctness specification. It is the artifact the
+**Role:** an executable proof checker for CPC written in Lean, with a soundness
+theorem against a correctness specification. The theorem's boundaries are
+logos's to state — its parser is unverified, and `include`/`reference` are
+outside it (see logos's README and board B45/B46). It is the artifact the
 ecosystem's trust argument actually rests on.
 **Owns:** the generated development, and the soundness statement it
 establishes.
@@ -307,10 +309,11 @@ establishes.
 ### R18 — the model of SMT-LIB semantics in Lean
 
 **Held by:** `logos`
-**Role:** a standalone Lean formalization of what SMT-LIB terms mean,
-independent of the checker and usable on its own. It is what a soundness
-statement is stated *against*, which makes it load-bearing for `R17` and
-separable from it.
+**Role:** a Lean formalization of what SMT-LIB terms mean, usable on its own.
+It is what a soundness statement is stated *against*, which makes it
+load-bearing for `R17`. It is not yet independent of the checker:
+`Cpc/SmtModel.lean` is still generated from the signature (board B46), and it
+does not cover every SMT-LIB theory.
 **Owns:** `Cpc/SmtModel.lean` and its write-up.
 
 ### R19 — the semantics of CPC

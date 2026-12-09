@@ -108,24 +108,21 @@ nothing. [Repository](https://github.com/cvc5/cvc5).
 under investigation. [Repository](https://github.com/ddsmt/ddSMT).
 
 <a id="dioktes"></a>
-**dioktes** (status; *noun*): The state of a repository actively pursuing
-defects in another tool, used in the phrase “in dioktes.” The target may be a
+**dioktes** (status; *noun*): A repository testing another tool for
+defects — by static analysis, fuzzing or differential testing — and reporting
+what it finds, used in the phrase “in dioktes.” The tool tested may be a
 project outside the ecosystem under
 [LAW 10.1](laws.md#law-101--declaring-an-external-defect-investigation), on the
 evidence [LAW 9](laws.md#law-9--external-research-release-publication-and-permitted-comparisons)
 requires, or a [member](#member) under
-[LAW 10.4](laws.md#law-104--internal-public-investigations-of-members), where
-membership is the standing.
+[LAW 10.4](laws.md#law-104--testing-between-members).
 Declared by a person with a closing condition and recorded in the
 [register](../scripts/ecosystem/ecosystem.json), where
-`scripts/eo_dioktes_audit` reads it back. A governance or progress
-[investigation](laws.md#law-10--investigations-declaring-conducting-and-ending-one)
-is not dioktes unless it actively searches for software defects.
-Public reporting and contact stop on request under
-[LAW 10.2](laws.md#law-102--stopping-public-reporting-and-contact-on-request);
-private investigation may continue under
-[LAW 10.3](laws.md#law-103--continuing-an-investigation-privately).
-It describes the pursuing repository’s activity. From Greek διώκτης, “pursuer.”
+`scripts/eo_dioktes_audit` reads it back. Findings go to the tested project's
+maintainers first, and all of it stops on their request under
+[LAW 10.2](laws.md#law-102--stopping-on-request).
+It describes the testing repository’s activity, and says nothing about the
+quality of the tool tested. From Greek διώκτης, “one who follows after.”
 
 <a id="dokimasia"></a>
 **dokimasia** (Eunoia member; *proper noun*): The analyzer of [cvc5](#cvc5)’s

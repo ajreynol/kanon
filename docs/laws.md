@@ -47,10 +47,6 @@ These laws leave the following questions unsettled:
    decision; no election or procedure is established here.
 2. Who says no. Nothing here overrules a president, and [LAW 7](#law-7--maintaining-and-amending-the-laws) gives the
    president the page it would be overruled from.
-3. Whether anything outweighs a request to stop.
-   [LAW 10.2](#law-102--stopping-public-reporting-and-contact-on-request) has
-   no exception for a defect somebody else's users are exposed to. Until that is
-   settled, the rule as written is the rule.
 
 <a id="law-1--the-ecosystem-is-a-set-of-footings-and-member-is-only-one-of-them"></a>
 
@@ -213,13 +209,7 @@ a change adding a rule states what it replaces or why it is worth the reading.
 <a id="law-62--describing-the-work"></a>
 <a id="law-6--the-president-keeps-a-joke-about-its-own-name-on-its-readme"></a>
 
-## (LAW 6) — Presidency: a README joke about the repository's name
-
-The president keeps a prominent joke about its repository's name on its main
-[`README.md`](../README.md). The joke must also describe what
-the tool does. Keep humour on that front page, out of machine-readable output,
-instructions, shared rules and comments about other projects. If a project's
-maintainer says the joke is confusing, remove or replace it without argument.
+<a id="law-6--presidency-a-readme-joke-about-the-repositorys-name"></a>
 
 <a id="law-7--the-president-maintains-this-page"></a>
 <a id="law-71--recording-amendments"></a>
@@ -234,12 +224,7 @@ and to [`docs/vision.md`](vision.md) is recorded with its reason in
 [`docs/history.md`](history.md); editorial changes may rest on Git history
 alone. These laws should stay shorter than the policy.
 
-## (LAW 8) — Research boundaries: what Eunoia does not research
-
-Eunoia sets limits on what it researches and how far it takes that work.
-Its account of what the ecosystem does not intend to pursue, and why, is kept
-in [aisthesis](https://github.com/ajreynol/aisthesis), a repository no longer
-in the register.
+<a id="law-8--research-boundaries-what-eunoia-does-not-research"></a>
 
 <a id="law-9--released-is-not-published-and-tracking-respects-the-difference"></a>
 
@@ -303,17 +288,21 @@ the exception; it does not claim the work is released or published.
 
 ## (LAW 10) — Investigations: declaring, conducting and ending one
 
-This law governs investigating another project's work. A repository is
-[in dioktes][dioktes] when it actively searches for defects in another tool;
-the term describes the pursuing repository's activity and gives its subject no
-new footing or obligations. A progress or governance review is an investigation
-under this law without being a defect pursuit.
+This law governs testing another project's work for defects — static analysis,
+fuzzing, differential testing and the like — and reporting what is found. The
+glossary's term for a repository doing this is [dioktes][dioktes]; it describes
+the testing repository's activity and gives the project being tested no new
+footing or obligations.
+
+**Findings go to the project's maintainers first, through the channel they
+use**, and are published only in the form they would accept: an issue, a pull
+request, or a fix they have landed.
 
 Who may be investigated depends on the target.
 [LAW 10.1](#law-101--declaring-an-external-defect-investigation) covers a
 project outside the ecosystem, on the evidence
 [LAW 9](#law-9--external-research-release-publication-and-permitted-comparisons)
-requires; [LAW 10.4](#law-104--internal-public-investigations-of-members)
+requires; [LAW 10.4](#law-104--testing-between-members)
 covers a member, where membership is the standing. Everything else here applies
 to both.
 
@@ -353,28 +342,26 @@ Recording an investigation changes no footing and asks the target for nothing.
 <a id="law-102--ending-an-investigation-on-request-or-resolution"></a>
 <a id="law-103--ending-an-investigation-on-request-or-resolution"></a>
 
-### (LAW 10.2) — Stopping public reporting and contact on request
+<a id="law-102--stopping-public-reporting-and-contact-on-request"></a>
 
-If the target's maintainers ask us to stop, end public reporting and further
-contact with them about the investigation, without appeal or argument.
+### (LAW 10.2) — Stopping on request
+
+If the target's maintainers ask us to stop, the investigation ends: its testing,
+its public reporting and further contact with them about it, without appeal or
+argument. Record the end in the register.
 
 <a id="law-103--a-defect-investigation-may-continue-privately"></a>
 
-### (LAW 10.3) — Continuing an investigation privately
+<a id="law-103--continuing-an-investigation-privately"></a>
 
-We reserve the right to continue investigating privately after such a request,
-provided the work remains eligible under
-[LAW 9](#law-9--external-research-release-publication-and-permitted-comparisons).
+<a id="law-104--internal-public-investigations-of-members"></a>
 
-### (LAW 10.4) — Internal public investigations of members
+### (LAW 10.4) — Testing between members
 
-Any Eunoia [member][member] is subject to internal public investigation of its
-work and recorded commitments by other Eunoia members. In other words, the
-ecosystem is justified in considering any Eunoia member a target of bug reports
-by its other members.
-
-Such investigation must be reconsidered if the member changes its footing in the
-Eunoia ecosystem, based on the aforementioned policies.
+Members may test one another's work and report the findings to each other in the
+open; membership is the basis. If a member leaves, that basis ends, and any
+further testing of it needs the basis
+[LAW 10.1](#law-101--declaring-an-external-defect-investigation) requires.
 
 ## (LAW 11) — Productive entities
 

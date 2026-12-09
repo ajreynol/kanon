@@ -7,8 +7,10 @@ policy a member repository is checked against, the vision that policy is argued
 from, the laws of the office, and the register of who is in and on what
 footing.
 
-It holds the ecosystem's **presidency** — a standing office in this
-ecosystem's own work, which confers nothing over anybody's repository.
+In plain terms: kanon is the coordinating repository for a set of
+research tools around cvc5's proof format, most of them maintained by one
+person. Its pages call that coordinating role the **presidency** — the name the
+register and its tools use — and it confers nothing over anybody's repository.
 
 ## The register
 

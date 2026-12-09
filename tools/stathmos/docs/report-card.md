@@ -11,11 +11,12 @@ argued. A person may overrule any paragraph without giving a reason. The card
 neither changes membership nor reports a code defect through another project's
 findings process. A foundation or candidate owes no compliance to this page.
 
-This edition replaces the September 19 assessment. It covers sixteen
-repositories — telos, kairos and hermeneia as new members and pathos as a new
-candidate among them — and keeps the separately assessed ethos-eoc and stathmos.
-Aisthesis, eschaton and paideia were graded too, but left the register on
-2026-12-08, so their entries are removed. The totals below still include them.
+This edition replaces the September 19 assessment. It grades only work this
+ecosystem's maintainer is responsible for — telos, kairos and hermeneia as new
+members among them, plus the separately assessed ethos-eoc and stathmos.
+Projects maintained by other people are not graded here. Aisthesis, eschaton
+and paideia were graded too, but left the register on 2026-12-08, so their
+entries are removed. The totals below still include them.
 Other children's contributions are credited within their hosts. It was written
 by an agent; the maintainer asked for a full edition, setting aside for this
 once the five-line bound of [maintenance.md](../../../docs/maintenance.md). The
@@ -42,8 +43,7 @@ available evidence cannot support a judgment on that axis.
 
 **Activity is a rough signal of where to spend review attention, and a weaker
 one than in September.** Since the last cutoff, members and the president made
-568 commits: telos 237, logos 70, tachyon 58, kairos 44, kanon 43. Pathos, a
-candidate, made 451 and cvc5 245. Agents committing in small steps inflate some
+568 commits: telos 237, logos 70, tachyon 58, kairos 44, kanon 43. Agents committing in small steps inflate some
 counts, so the numbers rank habits as much as work. Kanon's share fell from
 32.8% to 7.6%; the immediate review priorities are now the new verified tools
 and their consumers.
@@ -59,10 +59,7 @@ All rows were graded on December 5 at the [recorded versions](evidence.md#activi
 
 | project | delivered | legible | checkable | frugal | main reason |
 | --- | --- | --- | --- | --- | --- |
-| cvc5 | excellent | good | excellent | unrated | signature and solver underpin everything; CI now gates on Logos staying in step |
-| ethos | excellent | good | good | fair | reference checker pinned by cvc5 and pathos; experimental plugins now twice the trusted core |
 | ethos-eoc | excellent | good | good | unrated | three verified checkers pin it; CI compiles and tests an emitted Rust checker |
-| pathos | good | good | excellent | fair | no-sorry theorem from compiled Rust to Logos; ~97% generated, a duplicated proof tree |
 | logos | excellent | good | excellent | fair | full proof built in CI and pinned by four projects; 755k lines of proof |
 | telos | excellent | good | excellent | good | verified solver, unconditional theorems built in CI, used by hermeneia; no bit-vectors |
 | kairos | good | good | good | fair | refinement theorem checked in CI; the speed it exists for is unmeasured |
@@ -85,38 +82,6 @@ maintained projects receive observations; agent maintained projects receive
 instructions, following their own maintenance statements. Mixed projects retain
 their stated boundaries.
 
-## cvc5
-
-**Strengths.** The CPC signature changed by more than nine thousand lines this
-period, and cvc5 now carries the consequences itself: it pins both downstream
-checkers in its tree and its `cpc-logos` workflow requires the pinned Logos to
-be regenerated from this signature and green. That is the foundation making its
-consumers' compatibility a checked property, not a hope.
-
-**Shortcomings.** The workflow's header says what it misses — CpcMini, a changed rule
-statement, any Lean build — and consumers copy the signature rather than pin a
-cvc5 commit. The million implementation lines include 317k of SMT-LIB
-regressions; there is still no comparison that could make frugality a judgment.
-
-**Next steps.** Measuring proof-production and signature churn separately from the
-whole repository, with its effect on each consumer, would make the cost of this
-period's signature work visible.
-
-## ethos
-
-**Strengths.** The human-maintained checker is the reference others pin: cvc5's CI
-and pathos's differential harness both select an ethos commit. Release 0.2.6
-fixed about twenty concrete problems, and the README still separates checking
-against supplied rules from proving those rules sound.
-
-**Shortcomings.** The trusted `src/` is 14,836 lines; the experimental `plugins/` has
-grown to 28,430, mostly the new Rust backend. A whole-repository count now hides
-that the unguaranteed part is twice the guaranteed one. Candidate status is not
-a defect.
-
-**Next steps.** Reporting checker and compiler sizes and CI separately would let
-the next frugality grade be about the checker rather than the repository.
-
 ## ethos-eoc
 
 **Strengths.** Use is now demonstrated rather than described: logos, pathos and kairos
@@ -131,24 +96,6 @@ found. Shared plugins still prevent attributing size. Nothing was compiled here.
 **Next steps.** A short record of which consumer pins are on `main`, and a timed
 selected-rule run with its input and consumer revision, would address both the
 drift and the long-standing feedback claim.
-
-## pathos
-
-*Candidate; graded for the first time.*
-
-**Strengths.** A no-sorry theorem connects a checker compiled from CPC to Rust,
-through Charon and Aeneas, to Logos's semantics, with a listed trusted base and
-an audited axiom list. It is the clearest demonstration so far that ethos-eoc's
-Rust backend and Logos's published proofs compose.
-
-**Shortcomings.** About 97% of its Lean and 90% of its Rust is generated, including a
-188k-line second copy of its proof tree. The 17.6k-line hand-written front end
-is outside the theorem, the proof builds nightly rather than on push, and no
-other project pins pathos. The registry still calls it an ethos reimplementation.
-
-**Next steps.** If pathos wants to be counted in kanon's audits, it should drop or
-derive the duplicated proof tree and accept tooling entries for its hand-written
-crates and generated trees; it owes neither.
 
 ## logos
 
