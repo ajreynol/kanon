@@ -53,18 +53,18 @@ power to bypass another repository's requirements.
 
 ## X5 — verify how the input is read, not the compiler
 
-**Status:** exploring
+**Status:** ready for decision
 **Idea:** Define in Lean how the text of a problem or a proof becomes a term:
-the syntax, the scoping and Eunoia's desugaring. Prove a checker's reader
-against that definition. Do not attempt a verified `ethos-eoc`.
+the syntax, the scoping and Eunoia's desugaring. Keep it in an independent
+project that serves tools in several languages. Do not attempt a verified
+`ethos-eoc`.
 **Why:** The reader is the part of a verified checker that has printed wrong
 `correct` verdicts. The compiler's output is already checked downstream, except
 for the semantics, where a compiler proof would not help.
-**Open questions:** Who holds the definition, how often a real proof's
-assumptions match its problem file, and whether the reader is rewritten or
-checked run by run.
-**Revisit when:** The maintainer decides `B55`, or somebody is ready to try the
-first step below.
+**Open questions:** How often a real proof's assumptions match its problem file,
+and whether kairos would import the result.
+**Revisit when:** A person carries [the draft charter](noesis-charter.md) to
+eudaimonia, or decides not to.
 
 Read on 2026-12-10 at ethos `e13c7a42`, logos `7d6ace3c`, kairos `de33ec4`,
 pathos `fc348d0`, hermeneia `8efacc6`, eudaimonia `98872c1` and eunoia `75fd0d0`.
@@ -120,8 +120,9 @@ reader that captures a variable cannot satisfy that. Three layers:
 
 1. **Characters to s-expressions**: symbols, quoting and string escapes. Printing
    and reading back gives the same thing.
-2. **S-expressions to scoped terms**: declarations, binders, `let`, `define`.
-   This is where the theorem above does its work.
+2. **S-expressions to scoped terms**: declarations, binders, `let`, `define-fun`.
+   This is where the theorem above does its work. Eunoia's own `define` is a macro
+   that captures, by its manual, so the theorem is about problem files.
 3. **Desugaring**: associativity attributes, nil terminators, `:binder`,
    overloads. Sapheneia's
    [formalization notes](https://github.com/ajreynol/eunoia/blob/main/tools/sapheneia/docs/semantics.md)
@@ -145,14 +146,15 @@ proved sound. It matters for saying what Eunoia is.
 - Assumptions are matched to assertions syntactically. Where cvc5 prints an
   assumption in another form than the input's, the theorem does not apply. How
   often that happens on real proofs should be measured before the work starts.
-- No project holds this. Sapheneia has the written account, kairos has the
-  theorem it would extend, and telos has a second unverified SMT-LIB reader that
-  could use the same definition. Noesis's charter puts concrete syntax out of
-  scope, so giving it this work would be a change of scope.
 
-**A first step:** layers 1 and 2 for a fragment with `let`, quantifiers and
-integers, total, with the theorem above. Success would show that the capture bugs
-are ruled out rather than tested for.
+### Where it lives
+
+On 2026-12-10 the maintainer chose an independent project over a home in one
+checker, because the definition should serve tools in several languages, and noesis
+to be that project. [The draft charter](noesis-charter.md) says what it would prove,
+in what order, and how each tool would use it. Lean projects would import it, and
+`ethos-eoc` would read signatures that noesis has written out without sugar, which
+reaches its Lean, Rust and SMT-LIB output with no change to the compiler.
 
 ## How to maintain this page
 

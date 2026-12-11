@@ -267,15 +267,19 @@ which feed `B48` and `B53`, and parking the following with a one-line status eac
 elaphros (no experiments), noesis, apodeixis and workflow-launcher (no consumer
 found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
 and their children were removed from the register on 2026-12-08 instead.
-**Noesis, reviewed again on 2026-12-10: park it.** Its last commit is from
-09-20. Its charter calls checking the compiler's output run by run an increment
-next to verifying the compiler, and kairos and pathos have since done that for
-the generated checkers. [X5](brainstorm.md#x5--verify-how-the-input-is-read-not-the-compiler)
-gives the full argument, and proposes verifying the reader instead.
-The restart point to keep: its prototype is a Lean semantics fragment and 23
-guards, not a verified compiler; recheck the compiler and Lean versions; the
-first probe is a preservation theorem for `linear_patterns`. Restart it if many
-calculi need sound checkers, or if the verification conditions come to be relied on.
+**Noesis, reviewed again on 2026-12-10: park its compiler goal, not necessarily
+the project.** Its last commit is from 09-20. Its charter calls checking the
+compiler's output run by run an increment next to verifying the compiler, and
+kairos and pathos have since done that for the generated checkers.
+[X5](brainstorm.md#x5--verify-how-the-input-is-read-not-the-compiler) gives the
+argument, and proposes a Lean definition of the input syntax and desugaring
+instead. The maintainer chose noesis for that on 2026-12-10, so it leaves this list
+once a person carries [its draft charter](noesis-charter.md) to eudaimonia.
+The restart point to keep for the compiler: the prototype is a Lean semantics
+fragment and 23 guards, not a verified compiler; recheck the compiler and Lean
+versions; the first probe is a preservation theorem for `linear_patterns`. Restart
+it if many calculi need sound checkers, or if the verification conditions come to
+be relied on.
 Hermeneia, on the original list, was promoted to member on 2026-12-05 and
 consumes telos and kairos, so it is no longer a candidate for parking.
 dokimasia needs a refresh if kept: it is 67 cvc5 commits behind, and cvc5 #13035

@@ -29,6 +29,7 @@ kept for consideration.
 | document | what it is |
 | --- | --- |
 | [`brainstorm.md`](brainstorm.md) | `X<N>` proposals for offices, comparisons and working practices, with status, revisit conditions and an item template; no assignment or commitment implied |
+| [`noesis-charter.md`](noesis-charter.md) | a draft charter for noesis, for a person to carry to eudaimonia; deleted once it is carried |
 
 ## What is not here
 
