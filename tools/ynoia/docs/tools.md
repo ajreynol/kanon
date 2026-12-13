@@ -385,6 +385,30 @@ the scope before adding more formalization.
 | **`bebaiosis`** | Greek βεβαίωσις, “confirmation” ([LSJ](https://atlas.perseus.tufts.edu/dictionaries/headword/%CE%B2%CE%B5%CE%B2%CE%B1%CE%AF%CF%89%CF%83%CE%B9%CF%82/)): confirms a SAT answer by checking its witness. Preferred Greek candidate. | Could suggest unrestricted assurance; the fragment and theorem boundary must accompany the claim. |
 | **`sat-witness`** | Directly names the evidence being checked; easiest to recognize at a command line. | Could be mistaken for a witness generator; describe it as a checker. |
 
+## kairos-eo — a general Eunoia checker in Lean
+
+**What:** a Lean counterpart to Ethos and `pathos-eo`. It loads a supplied
+Eunoia signature at runtime and checks proof files against that signature.
+**State:** `named` — lower-priority candidate proposed by the maintainer on
+2026-12-13. Its home and implementation are open.
+**Settles:** whether a Lean implementation can serve Eunoia users and
+comparisons across signatures. It would give Anoieu a Lean checker to compare
+with Ethos and `pathos-eo` under the same signature.
+**Costs:** signature loading, elaboration, evaluation of rule programs and
+diagnostics across signatures. The available reader and evaluator work needs
+to be assessed against this broader scope.
+**Before it:** revisit after the [Noesis–Kairos reference milestone](../../../docs/board.md#b59--prove-the-kairos-reference-verdict-for-the-original-smt-lib-file).
+**Today:** Kairos is generated for a pinned CPC signature. Ethos and `pathos-eo`
+provide runtime loading and checking. Noesis has reader definitions for the
+Eunoia constructs needed by its safe-mode CPC scope.
+**Why here:** the existing tools cover arbitrary signatures today. The first
+delivery would load CPC and one small non-CPC signature, check accepted and
+rejected proofs under each, and compare the results with Ethos and `pathos-eo`.
+
+`kairos-eo` follows the naming pattern of `pathos-eo` and signals its broader
+signature support. A verdict establishes that a derivation checks against the
+supplied rules. Soundness of a calculus calls for its own semantics and proof.
+
 ---
 
 ## How this page is maintained

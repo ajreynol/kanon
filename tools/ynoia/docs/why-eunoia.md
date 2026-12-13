@@ -288,8 +288,11 @@ signature parser is not far-fetched — and the SMT-LIB and SyGuS backends still
 emit text either way. Mostly a follow-on to T1: the compiler's main job is
 compiling the semantics, so moving the semantics moves most of the compiler.
 
-T1 and T2 together, with a theorem relating what the compiler emits to what the
-definitions say, is Noesis, now a child project in eudaimonia.
+T1 and T2 together were Noesis's original compiler proposal, with a theorem
+relating what the compiler emits to what the definitions say. Eudaimonia has
+[parked that work](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/docs/README.md#parked-the-compiler).
+[Noesis's current charter](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/README.md)
+covers verified readers for safe-mode SMT-LIB and CPC.
 
 ## T3. Retire `ethos` and ship the generated checker
 
@@ -421,8 +424,7 @@ templates, and obligations passed between tools that nothing compares.
 can read it; the part that needs types gets them. The open engineering question
 is whether the SMT-LIB and SyGuS verification conditions can be extracted from
 the Lean semantics as cleanly as they are currently generated from `.eos`.
-Noesis is the project that would build it, and settle the question by answering
-it in code.
+Noesis's parked compiler proposal would have tested this arrangement in code.
 
 **C, compile from Lean.** Invert the direction of generation: define the
 calculus in Lean and emit the `.eo` signature for ethos. Keeps a fast checker
@@ -565,10 +567,9 @@ is something a type system would have given for nothing.
 3. **Should `.eos` be Lean?** Keep the signature as the SMT-facing artifact,
    write the semantics as Lean definitions, generate what the SMT backend needs
    from those. Would that keep argument 1 and dissolve objection O2? It is
-   arrangement **B**, and Noesis is the project that would answer it by
-   building it. And if it should: what does a *second* proof assistant then
-   read? Noesis and iogos pull opposite ways on that, and the fork is the
-   sharper question.
+   arrangement **B**, the subject of Noesis's parked compiler proposal.
+   What would a second proof assistant read? The Lean-specific semantics in
+   **B** and iogos's Isabelle/HOL target expose that portability question.
 4. **Where is the line between a rule and a side condition?** Every computation
    moved into a program is work not proved, and work whose meaning must be
    modelled somewhere.

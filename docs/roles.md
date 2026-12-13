@@ -140,19 +140,9 @@ this* is not drawn in it.
 constructor, type rule, evaluator case and verification condition per symbol.
 **Owns:** the compiler and its stages.
 
-> **Possible second implementation: `noesis`** — the semantics *defined in*
-> Lean, and the compiler a metaprogram over those definitions. Noesis exists as
-> a child of eudaimonia, with a prototype semantics fragment rather than a
-> verified compiler. [The board](board.md)'s `B55` proposes parking it with a
-> restart point while other work has priority.
-> No transfer of `R12` is scheduled.
->
-> **The authorship point applies, less sharply than for `R11`.** The compiler
-> is human-written by authors who have not adopted [`vision.md`](vision.md).
-> What is different is that `noesis` would be a *second implementation* rather
-> than a reassignment, and a role following the implementation that gets used
-> is an ordinary way for one to move — which still does not make it ours to
-> schedule.
+Noesis's original compiler work is [parked in Eudaimonia](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/docs/README.md#parked-the-compiler).
+Its current charter is verified input readers, with the Kairos reference
+integration tracked in [B59](board.md#b59--prove-the-kairos-reference-verdict-for-the-original-smt-lib-file).
 
 ### R13 — the shipped semantics sets
 
@@ -301,8 +291,7 @@ starts a child project and refuses a run that does not name one; and
 **Role:** an executable proof checker for CPC written in Lean, with a soundness
 theorem against a correctness specification. The theorem's boundaries are
 logos's to state — its parser is unverified, and `include`/`reference` are
-outside it (see logos's README and board B45/B46). It is the artifact the
-ecosystem's trust argument actually rests on.
+outside it. [Logos documents the trusted base and the scope of `correct`.](https://github.com/cvc5/logos/blob/03240ccd/README.md#correctness)
 **Owns:** the generated development, and the soundness statement it
 establishes.
 
@@ -311,9 +300,9 @@ establishes.
 **Held by:** `logos`
 **Role:** a Lean formalization of what SMT-LIB terms mean, usable on its own.
 It is what a soundness statement is stated *against*, which makes it
-load-bearing for `R17`. It is not yet independent of the checker:
-`Cpc/SmtModel.lean` is still generated from the signature (board B46), and it
-does not cover every SMT-LIB theory.
+load-bearing for `R17`. `Cpc/SmtModel.lean` can be used independently of
+the checker. The Eunoia compiler generates it from `install/defs/smt.eos`.
+[Logos documents the supported semantics.](https://github.com/cvc5/logos/blob/03240ccd/docs/smt-lib-conformance.md)
 **Owns:** `Cpc/SmtModel.lean` and its write-up.
 
 ### R19 — the semantics of CPC

@@ -123,11 +123,15 @@ the development is machinery with nothing established by it; the development
 without the compiler is one large Lean project whose interesting property — that
 it was *generated rather than chosen* — is invisible. Two papers would each be
 missing the other's half. An earlier version placed this second because the
-soundness development was incomplete. Read 2026-11-05 at logos `75c7ee67`, 607 of
-the signature's 609 main rules scan as proven (a text scan, not a build), so the
-paper now opens with what the theorem covers and trusts instead: `native_decide`,
-an unverified parser, and assumptions that are not tied to an input file. Those
-are [`B45` and `B46`](../../../docs/board.md#b45--check-the-full-logos-proof-and-report-its-axioms).
+soundness development was incomplete. At Logos `03240ccd`, CI builds the full
+proof and checks that the soundness theorems use only Lean's standard axioms.
+The paper can open with the scope of `correct` and the trust in the parser,
+compiled executable and generated specification. The theorem concerns the
+proof's parsed assumptions. The reference-file theorem is the next
+[Noesis–Kairos milestone](../../../docs/board.md#b59--prove-the-kairos-reference-verdict-for-the-original-smt-lib-file).
+[Logos's correctness statement](https://github.com/cvc5/logos/blob/03240ccd/README.md#correctness)
+and [full-proof CI](https://github.com/cvc5/logos/actions/runs/48702534919/job/149716254863)
+record the current result.
 **euthyna** would supply the measurements, though its latest snapshot is from
 2026-09-02.
 

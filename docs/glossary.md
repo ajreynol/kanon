@@ -137,8 +137,9 @@ proof-production code for work with no proof step behind it. From Greek
 to Rust at one pinned revision, keeping cvc5’s architecture, file layout and
 names, held to cvc5 by differential testing: the same verdicts and models on the
 same input and options. It answers `unsat` only when [pathos](#pathos)’s
-verified checker accepts its CPC proof. It solves nothing yet; what exists is
-the start of the term layer. From Greek εἰκών, “likeness” or “image”: the same
+verified checker accepts its CPC proof. As of 2026-12-13 the port has term
+rewriting, proof-producing equality and preprocessing infrastructure. Its
+first solver verdict is still ahead. From Greek εἰκών, “likeness” or “image”: the same
 solver in another material, as a portrait is the same face in paint. Its name
 and scope were argued in [ynoia](#ynoia)’s register of tools.
 [Repository](https://github.com/ajreynol/eikon).
@@ -326,9 +327,9 @@ SMT solvers through their APIs, tracked for comparison.
 
 <a id="noesis"></a>
 **noesis** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
-Research toward a verified [Eunoia](#eunoia) compiler written in Lean,
-with explicit statements of what each pass preserves. From Greek νόησις, “the
-act of understanding.”
+Verified readers in Lean for the SMT-LIB problem files and CPC proof files of
+[cvc5](#cvc5)'s safe mode. Its first checker target is [Kairos](#kairos)'s
+reference-file path. From Greek νόησις, “the act of understanding.”
 [Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/noesis/README.md).
 
 ## O

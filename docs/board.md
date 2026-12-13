@@ -4,73 +4,92 @@
 item names the next action and who can take it. Stable ids survive reordering;
 the maintenance notes are at the bottom.
 
-**Set by the maintainer on 2026-11-05, from an ecosystem review of 2026-11-04.**
-The chain from cvc5 into logos comes first, then the work that feeds it, then
-decisions about what to park. Figures come from that review at the named
-revisions. Its scratch runs are not committed, so re-take a figure before
-relying on it.
+**Priorities updated by the maintainer on 2026-12-13**, following a review of
+December 8–13. The next shared milestone is a theorem for the original SMT-LIB
+file checked by Kairos. Each item dates its evidence. The [history](history.md)
+records the closure of `B45`, `B46` and `B52`.
 
-**Rechecked on 2026-12-05** against logos `0fddfb6b`, cvc5's pin and CI
-workflow, ethos `97ce8fce`, anoieu `0e8414b5`, pathos `4b480a3`, kairos
-`e98c461` and dokimasia's and tachyon's latest hosted runs. `B49` and `B54`
-were not rechecked.
+## B59 — prove the Kairos reference verdict for the original SMT-LIB file
 
-## B45 — check the full logos proof, and report its axioms
+**Task:** Connect Noesis's problem reader to Kairos's reference check so that
+`correct` establishes unsatisfiability of the original SMT-LIB text.
+**Entities:** `eudaimonia`, `kairos`
+**Status:** in progress — Noesis at Eudaimonia `942210e` has a standalone CPC
+theorem for its first fragment and a typed model of quantifier-free Boolean
+and integer input. Kairos `cfd258c` checks membership against parsed assertions.
+In Noesis's December 12 diagnostic baseline, both files read whole for 76 of
+506 safe-mode pairs, and every assumption matched in 73 of those 76. cvc5
+[#13333](https://github.com/cvc5/cvc5/pull/13333) records 45 Ethos reference
+opt-outs that can inform later coverage.
+**Channel:** **discussion**, by a person.
+**Next:** Instantiate `Problem.Link` for the existing quantifier-free fragment,
+require exactly one `check-sat`, and compose with Kairos's membership and
+translation checks.
+**Prompt — `eudaimonia`:** prove the model link for the initial fragment and
+record whole-file coverage and the first gap on a repeatable safe-mode corpus.
+**Prompt — `kairos`:** exercise the theorem on real cvc5 pairs generated with
+`--proof-print-reference`, including a mismatched pair that must fail. Use
+these cases to establish the reference path before widening the fragment.
+**HUMAN FEEDBACK:** Make this the next ecosystem milestone, 2026-12-13.
 
-**Task:** make a scheduled job establish what logos's soundness claim rests on.
-**Entities:** `logos`
-**Status:** in progress — rechecked 2026-12-05 at logos `0fddfb6b`. Most of
-this has landed. Since #544 (12-03), CI builds every rule proof, the checker
-and `Cpc.ApiCorrect` on every pull request and on main
-(`.github/workflows/cpc-proofs.yml`, about 6.7 hours cold, in parallel batches).
-Main's build is published as a pre-release. #514 (11-18) removed
-`native_decide`. `scripts/check-proof-hygiene.sh` now rejects it and the other
-compiled-code axioms, and no `.lean` file contains `sorry`. **What is left:** CI
-prints no axioms of the fully built theorem. The axiom check in
-`scripts/check-checker-soundness.sh` runs with the rule lemmas stubbed by `sorry`
-and allowlists `sorryAx`, and `run-ci.sh` notes that CI does not run it. pathos's
-`scripts/proofs-axioms` and kairos's README report standard axioms downstream,
-over logos's proofs.
+## B60 — recheck the two nonlinear Telos regressions
+
+**Task:** Recover the recorded verdict and runtime on two QF_UFNRA regressions.
+**Entities:** `telos`
+**Status:** ready — the December 11 test-bed notes record `issue10000` returning
+`unknown` and `issue9999 --sat-solver=minisat` taking over 20 seconds. Both
+finished at the earlier recorded revision. Telos now pins cvc5 `7499df5118`.
 **Channel:** **upstream, by a person**.
-**Next:** add `#print axioms correct___logos_check_proof` to the `final` job of
-`cpc-proofs.yml`, failing on anything beyond Lean's three.
-**Prompt — `logos`:** after the full build, print the soundness theorem's axioms
-in CI and fail on anything outside `propext`, `Classical.choice` and
-`Quot.sound`.
+**Next:** Rerun both cases at Telos main against its cvc5 pin before the next
+performance sweep.
+**Prompt — `telos`:** record both verdicts and times, and bisect any surviving
+regression using the good revisions in `dev-next.md`.
 **HUMAN FEEDBACK:**
 
-## B46 — state exactly what `correct` establishes
+## B61 — offer a kernel-only Kairos tactic in Hermeneia
 
-**Task:** correct logos's documents where they say more or less than the code.
-**Entities:** `logos`
-**Status:** ready — rechecked 2026-12-05 at logos `0fddfb6b`. `reference` is
-still ignored (`Logos/Parser/Core.lean`: *the input problem is not checked
-against*), so `correct` covers the proof's own assumptions and not an input
-file. Kairos now checks a reference, with a proof that an accepted assumption is
-an assertion (`--reference`, at `e98c461`), which shows it can be done over
-logos's definitions. `Cpc/SmtModel.lean` is still generated from the signature,
-as its header says, while the README's opening still calls it an independent
-model semantics. The `native_decide` and 591-rule-file points are resolved:
-both are gone from the tree.
+**Task:** Let small proofs use the Kairos route with only Lean's standard axioms.
+**Entities:** `hermeneia`, `kairos`
+**Status:** ready — Hermeneia `dadca43` records that small proofs already check
+in the kernel through Logos's theorem. Its working native routes use one
+`native_decide` per proof.
 **Channel:** **upstream, by a person**.
-**Next:** decide whether `reference` should be honoured or the limit only stated.
-**Prompt — `logos`:** correct these statements against the code, and state the
-trusted base in one place: Lean's kernel and compiler, the unverified parser and
-the generated specification.
+**Next:** Prototype the opt-in `kairos (kernel := true)` mode on the working
+kernel proof path, with small examples and an axiom report.
+**Prompt — `hermeneia`:** measure the first usable fragment and confirm with
+`#print axioms` that representative tactic proofs use only standard axioms.
+**Prompt — `kairos`:** help identify which checker interfaces the kernel mode
+needs and which can already reduce.
+**HUMAN FEEDBACK:**
+
+## B62 — get Eikon's first Pathos-checked `unsat`
+
+**Task:** Connect a small refutation to Pathos's structured Rust API and to
+Eikon's active input assertions.
+**Entities:** `eikon`, `pathos`
+**Status:** ready — Eikon `e72335d` has an assertion store, preprocessing proof
+generators and proof-producing equality infrastructure. Its porting notes
+record successful CPC text smoke checks against Pathos and describe the
+structured adapter still to be built.
+**Channel:** **upstream, by a person**.
+**Next:** Send a small Boolean or equality refutation through `Store::check_proof`
+and exercise a changed input assertion that must block the verdict.
+**Prompt — `eikon`:** prove out the adapter with a small proof DAG and use the
+same verdict gate for the first solver case.
+**Prompt — `pathos`:** confirm the supported structured interface, build
+conditions and how checker failure and resource errors are returned.
 **HUMAN FEEDBACK:**
 
 ## B47 — run real cvc5 proofs through logos on a schedule
 
-**Task:** protect the end-to-end path, which nothing runs automatically today.
+**Task:** run cvc5's generated CPC proofs through its pinned Logos checker.
 **Entities:** `cvc5`, `logos`
-**Status:** ready — rechecked 2026-12-05. cvc5's logos pin
-(`contrib/get-logos-checker`) is now `926cb3a1` (logos #545, 12-04), past #484
-and #489. `cpc_logos.yml`, revised 12-04 (cvc5 #13254), still only checks that
-logos's CI passed at the pinned content, on every push and daily. No cvc5
-workflow passes `--tester cpc-logos`. Earlier figures, read 2026-11-05: A one-off run on 2026-11-04, with a
-modified safe-mode cvc5 build, returned `correct` on 709 of 758 applicable
-regressions; 711 of the 1,469 `unsat` files were not applicable. Ethos passed
-757, and logos accepted nothing ethos rejected.
+**Status:** ready — rechecked 2026-12-13 at cvc5 `789b4b71`, which pins Logos
+`82b5d701`. The `cpc-logos` workflow checks Logos CI and CPC signature
+synchronization. cvc5 [#13333](https://github.com/cvc5/cvc5/pull/13333) now
+runs Ethos reference checks on eligible safe-mode regressions. A scheduled
+`--tester cpc-logos` run remains open. The 2026-11-04 baseline used a modified
+safe-mode build and Logos returned `correct` on 709 of 758 applicable cases.
 **Channel:** **upstream, by a person**. cvc5 owes this ecosystem nothing; this is
 its maintainers' decision.
 **Next:** repeat the run on an unmodified safe-mode build and record the result.
@@ -107,9 +126,11 @@ strictly, since the parser is trusted code.
 
 **Task:** learn what logos handles on real benchmark families.
 **Entities:** `logos`, `cvc5`
-**Status:** not started — read 2026-11-04. Only regressions have been measured,
-and no SMT-LIB family figures exist. In that run `fp` passed 0 of 26 and `ho` 0 of
-51, with 29 skips for lambdas and 3 likely timeouts. One file is rejected by logos
+**Status:** in progress — Kairos's [December 6 benchmark](https://github.com/ajreynol/kairos/blob/cfd258c/docs/bench/2026-12-06/README.md)
+includes a Logos run on 553 safe-mode proofs from SMT-LIB. A family-level
+coverage run at current pins remains open. In the November regression run,
+`fp` passed 0 of 26 and `ho` 0 of 51, with 29 skips for lambdas and 3 likely
+timeouts. One file was rejected by Logos
 alone, `regress1/quantifiers/dd.binary_trees.adb_1105_16_loop_invariant_init_1.smt2`
 (*stuck while loading assumption 2*, mutual datatypes). Its cause is undiagnosed.
 18 cvc5 regressions are disabled for logos as taking over 600 s. Eight carry a
@@ -127,18 +148,16 @@ apply after #484.
 **Task:** turn one run into an answer to whether a verified checker can stand in
 for ethos.
 **Entities:** `pathos`, `kairos`, `logos`, `ethos`
-**Status:** ready — read 2026-12-05. Both verified checkers now prove their
-`correct` sound for the full CPC: pathos at `4b480a3`, with no `sorry`, and kairos
-at `e98c461`, refining logos with standard axioms. Each has an executable.
-Pathos's `docs/pathos-cpc.md` records one run, from 2026-11-18, on one machine,
-over 400 safe-corpus proofs: `pathos` 10.8 s, ethos 31.6 s, logos 880.9 s with 6
-timeouts. Kairos's `docs/vision.md` plans its row in the same harness, and it
-has not been taken.
+**Status:** ready — rechecked on 2026-12-13 against Pathos `3782c7fc` and
+Kairos `cfd258c`. Pathos's `docs/pathos-cpc.md` records its runs against Logos
+and Ethos. Kairos's December 6 benchmark compares those checkers on a separate
+SMT-LIB sample. Pathos and Kairos still need a shared run with current pins.
 **Channel:** **upstream, by a person**.
 **Next:** run kairos in pathos's `scripts/compare-logos` at the current pins and
 record the table.
-**Prompt — `kairos`:** add your row to pathos's harness, on both corpora, with
-the revisions and machine recorded.
+**Prompt — `kairos`:** add your row to Pathos's harness on both corpora. Record
+revisions, machine, time and memory limits, and which checkers ran with a
+reference input.
 **Prompt — `pathos`:** rerun the table now that the full theorem holds, at the
 same pins.
 **HUMAN FEEDBACK:**
@@ -147,10 +166,11 @@ same pins.
 
 **Task:** publish the construction, with its theorem stated exactly.
 **Entities:** `logos`, `ethos-eoc`
-**Status:** blocked on `B45` and `B46`, which supply the statement the paper must
-open with. [Ynoia's assessment](../tools/ynoia/docs/papers.md#logos-and-ethos-eoc--one-result-two-trees)
-gives the argument; the repositories' own stance on publishing remains unstated.
-Where it lives is theirs to decide.
+**Status:** waiting on the maintainers — Logos `03240ccd` documents the
+statement and its trusted base, and the full-build axiom audit is green.
+[Ynoia's assessment](../tools/ynoia/docs/papers.md#logos-and-ethos-eoc--one-result-two-trees)
+gives the argument. The maintainers still own the decision to write it and
+where it would live.
 **Channel:** **upstream, by a person**.
 **Next:** decide whether to write it, and in which tree.
 **Prompt — `logos`:** outline what the theorem covers, what it trusts and what
@@ -162,29 +182,15 @@ regeneration costs, using `docs/smt-model-definitions.pdf` as the starting point
 
 **Task:** give outsiders a clear right to reuse this work.
 **Entities:** `kanon`, `logos`
-**Status:** waiting on the maintainer — rechecked 2026-12-05. **logos is done:**
-#549 (12-04) added a BSD 3-clause licence (`COPYING`, `AUTHORS`) beside the
-lean-smt notice, and pathos applied it to the parts it generates from logos's
-signature (`ab2939a`). In the 11-05 review, ethos was the only other checkout
-that licensed its own code. Choosing a licence is a person's decision, and for a
-repository with other contributors it is not one person's alone.
+**Status:** waiting on the maintainer — rechecked 2026-12-13. Logos #549 added
+a BSD 3-clause licence and Pathos `ab2939a` applied it to the parts generated
+from Logos's signature. Telos `0be8a56` and Eikon `e72335d` also document
+BSD 3-clause licensing. The tutorials and remaining unlicensed repositories
+still need their maintainers' decisions.
 **Channel:** **internal** decision, then each repository's own.
 **Next:** choose licences for the tutorials and the remaining repositories.
 **Prompt — `kanon`:** policy states no licence requirement; do not add one as part
 of this item.
-**HUMAN FEEDBACK:**
-
-## B52 — turn the two red members green
-
-**Task:** repair tachyon's failing check; dokimasia's is repaired.
-**Entities:** `tachyon`
-**Status:** ready — rechecked 2026-12-05. **dokimasia is green:** `checks`
-passed at `88185b3` (11-14). **tachyon is still red:** `checks` failed at
-`029e149` (11-14), its latest run. The log was not read. On 11-04 its local check
-failed one link, `tools/heuresis/docs/progress.md` to `directions.md#the-reference`.
-**Channel:** **internal** to the repository.
-**Next:** read tachyon's failing run and repair what it reports.
-**Prompt — `tachyon`:** repair the failing check, starting with that link.
 **HUMAN FEEDBACK:**
 
 ## B53 — bring anoieu's bug database up to date
@@ -202,7 +208,11 @@ can report defects that are already fixed.
 `6a4c7d13` and logos `0243b00e` and closed it. Fuzzing pathos, `pathos-eo` and
 kairos beside ethos and logos (about 31,000 cases) found nothing against the
 three. It did find an ethos segfault in `TypeChecker::evaluateNil`, which ethos
-#307 fixed on 12-05, citing anoieu. A full closure run is not recorded.
+#307 fixed on 12-05, citing anoieu.
+**Update 2026-12-13:** Anoieu `49ec9af` closed five parser rows against Logos
+#559 and Telos `bb614cc`. Row `95c7c0c9` still needs a replay after cvc5
+[#13265](https://github.com/cvc5/cvc5/pull/13265) fixed the corresponding
+datatype rule upstream. The full closure run remains open.
 **Next:** rebuild both checkers, set `$LOGOS` and `$ETHOS`, and run closure; close
 the `evaluateNil` row against ethos #307.
 **Prompt — `anoieu`:** run `prompts/close_bug_db` against those builds and stop
@@ -264,26 +274,15 @@ work is under way.
 ethos had moved; by 12-05 telos, kairos, pathos and anoieu have also. None of them is
 on the list below. The review recommends keeping anoieu's fuzzer and dokimasia,
 which feed `B48` and `B53`, and parking the following with a one-line status each:
-elaphros (no experiments), noesis, apodeixis and workflow-launcher (no consumer
+elaphros (no experiments), apodeixis and workflow-launcher (no consumer
 found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
-and their children were removed from the register on 2026-12-08 instead.
-**Noesis, reviewed again on 2026-12-10: park its compiler goal, not necessarily
-the project.** Its last commit is from 09-20. Its charter calls checking the
-compiler's output run by run an increment next to verifying the compiler, and
-kairos and pathos have since done that for the generated checkers.
-[X5](brainstorm.md#x5--verify-how-the-input-is-read-not-the-compiler) gives the
-argument, and proposes a Lean definition of the input syntax and desugaring
-instead. The maintainer chose noesis for that on 2026-12-10, so it leaves this list
-once a person carries [its draft charter](noesis-charter.md) to eudaimonia.
-The restart point to keep for the compiler: the prototype is a Lean semantics
-fragment and 23 guards, not a verified compiler; recheck the compiler and Lean
-versions; the first probe is a preservation theorem for `linear_patterns`. Restart
-it if many calculi need sound checkers, or if the verification conditions come to
-be relied on.
+and their children were removed from the register on 2026-12-08.
+Noesis has adopted its [reader charter](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/README.md)
+and its active work is `B59`. Its compiler work is parked in Eudaimonia.
 Hermeneia, on the original list, was promoted to member on 2026-12-05 and
 consumes telos and kairos, so it is no longer a candidate for parking.
-dokimasia needs a refresh if kept: it is 67 cvc5 commits behind, and cvc5 #13035
-overtook its `set.choose` candidate. `tekton`, a stub on GitHub, is in no register.
+Dokimasia updated its cvc5 pin and Ydoki analysis in `dcdc0310` on 2026-12-08.
+`tekton`, a stub on GitHub, is in no register.
 **Channel:** **internal** decision; each parent records its own status.
 **Next:** accept, change or reject that list.
 **Prompt — `kanon`:** after the decision, record the outcome where each parent
@@ -431,7 +430,7 @@ coverage with that decision.
 ## How to maintain this page
 
 - Order items by priority, highest first. Move whole items without changing
-  their ids. Never reuse an id. **The next unused id is `B59`.**
+  their ids. Never reuse an id. **The next unused id is `B63`.**
 - Keep at most 24 active items. Remove completed or abandoned work; Git and
   the relevant project records preserve the outcome. Review the cap when the
   entity count changes, recording any increase and its reason in

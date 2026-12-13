@@ -389,6 +389,24 @@ ecosystem, and the report card now uses plain labels in place of its Greek ones.
 
 *Evidence:* `git log -p -- scripts/ecosystem docs/glossary.md`.
 
+### The next proof milestone moved to the original input file — December 13
+
+Noesis adopted its reader charter in Eudaimonia and parked its compiler work.
+The immediate goal is to connect Kairos's reference verdict to the original
+SMT-LIB text for a small safe-mode fragment (`B59`). A parser bug shared by
+multiple checkers motivated the change. Agreement between checkers can miss a
+mistake they make together. The board also records the next milestones for
+Telos, Hermeneia and Eikon (`B60`–`B62`).
+
+Closed `B45` and `B46` after Logos documented its trusted base and the scope of
+`correct` and ran its axiom audit on the full proof. Closed `B52` after Tachyon's
+`checks` run passed at `fbd894ac`, following Dokimasia's earlier repair.
+
+*Evidence:* [Noesis's adopted charter](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/README.md),
+[Logos's correctness statement](https://github.com/cvc5/logos/blob/03240ccd/README.md#correctness),
+[Logos's full-proof CI](https://github.com/cvc5/logos/actions/runs/48702534919/job/149716254863),
+and [Tachyon's checks](https://github.com/ajreynol/tachyon/actions/runs/47655745172).
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work
