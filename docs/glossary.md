@@ -326,11 +326,11 @@ SMT solvers through their APIs, tracked for comparison.
 ## N
 
 <a id="noesis"></a>
-**noesis** (Eunoia child project of [eudaimonia](#eudaimonia); *proper noun*):
-Verified readers in Lean for the SMT-LIB problem files and CPC proof files of
-[cvc5](#cvc5)'s safe mode. Its first checker target is [Kairos](#kairos)'s
-reference-file path. From Greek νόησις, “the act of understanding.”
-[Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/noesis/README.md).
+**noesis** (Eunoia member; *proper noun*): Verified readers in Lean for the
+SMT-LIB problem files and CPC proof files of [cvc5](#cvc5)'s safe mode. Its first
+checker target is [Kairos](#kairos)'s reference-file path. It began as a child of
+[Eudaimonia](#eudaimonia). From Greek νόησις, “the act of understanding.”
+[Repository](https://github.com/ajreynol/noesis).
 
 ## O
 

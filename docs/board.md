@@ -13,8 +13,8 @@ records the closure of `B45`, `B46` and `B52`.
 
 **Task:** Connect Noesis's problem reader to Kairos's reference check so that
 `correct` establishes unsatisfiability of the original SMT-LIB text.
-**Entities:** `eudaimonia`, `kairos`
-**Status:** in progress — Noesis at Eudaimonia `942210e` has a standalone CPC
+**Entities:** `noesis`, `kairos`
+**Status:** in progress — Noesis `d8320b9` has a standalone CPC
 theorem for its first fragment and a typed model of quantifier-free Boolean
 and integer input. Kairos `cfd258c` checks membership against parsed assertions.
 In Noesis's December 12 diagnostic baseline, both files read whole for 76 of
@@ -25,7 +25,7 @@ opt-outs that can inform later coverage.
 **Next:** Instantiate `Problem.Link` for the existing quantifier-free fragment,
 require exactly one `check-sat`, and compose with Kairos's membership and
 translation checks.
-**Prompt — `eudaimonia`:** prove the model link for the initial fragment and
+**Prompt — `noesis`:** prove the model link for the initial fragment and
 record whole-file coverage and the first gap on a repeatable safe-mode corpus.
 **Prompt — `kairos`:** exercise the theorem on real cvc5 pairs generated with
 `--proof-print-reference`, including a mismatched pair that must fail. Use
@@ -277,8 +277,7 @@ which feed `B48` and `B53`, and parking the following with a one-line status eac
 elaphros (no experiments), apodeixis and workflow-launcher (no consumer
 found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
 and their children were removed from the register on 2026-12-08.
-Noesis has adopted its [reader charter](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/README.md)
-and its active work is `B59`. Its compiler work is parked in Eudaimonia.
+Noesis became a member on 2026-12-13 and its reader work is tracked in `B59`.
 Hermeneia, on the original list, was promoted to member on 2026-12-05 and
 consumes telos and kairos, so it is no longer a candidate for parking.
 Dokimasia updated its cvc5 pin and Ydoki analysis in `dcdc0310` on 2026-12-08.

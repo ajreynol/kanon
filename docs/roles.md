@@ -140,7 +140,7 @@ this* is not drawn in it.
 constructor, type rule, evaluator case and verification condition per symbol.
 **Owns:** the compiler and its stages.
 
-Noesis's original compiler work is [parked in Eudaimonia](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/docs/README.md#parked-the-compiler).
+Noesis's original compiler work is [parked in its own repository](https://github.com/ajreynol/noesis/blob/main/docs/README.md#parked-the-compiler).
 Its current charter is verified input readers, with the Kairos reference
 integration tracked in [B59](board.md#b59--prove-the-kairos-reference-verdict-for-the-original-smt-lib-file).
 

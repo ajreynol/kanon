@@ -378,6 +378,30 @@
       "files": ["probes/cpc-coverage/queries/01-prop.smt2", "probes/cpc-coverage/queries/10-str.smt2"],
       "docs": ["probes/cpc-coverage/README.md"]
     },
+    "noesis_readers": {
+      "repo": "noesis",
+      "path": "Noesis",
+      "what": "Verified Lean readers for safe-mode SMT-LIB and CPC, with a diagnostic CLI",
+      "entrypoints": ["Noesis.lean", "Main.lean"],
+      "docs": ["README.md", "docs/spec.md"],
+      "layout_note": "the Lean library and CLI roots are at repository root beside the Noesis/ implementation"
+    },
+    "noesis_reader_probes": {
+      "repo": "noesis",
+      "kind": "artifact",
+      "path": "probes",
+      "what": "Reader agreement probes for Ethos and cvc5, and the standalone Kairos proof integration",
+      "files": ["probes/binding/sig.eo", "probes/cvc5/compare.py", "probes/kairos/Standalone.lean"],
+      "docs": ["docs/README.md", "docs/spec.md"]
+    },
+    "noesis_compiler_prototype": {
+      "repo": "noesis",
+      "kind": "artifact",
+      "path": "lean",
+      "what": "Parked compiler research, including a Lean semantics fragment and its guards",
+      "files": ["lean/Eos.lean", "lean/check.sh"],
+      "docs": ["docs/README.md", "docs/eos-in-lean.md"]
+    },
     "pathos_checker": {
       "repo": "pathos",
       "kind": "checker",

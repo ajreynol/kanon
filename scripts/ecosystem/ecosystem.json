@@ -360,6 +360,16 @@
     "short": "Fast CPC proof checker in Lean, proven to refine Logos",
     "what": "a fast CPC proof checker in Lean 4, generated from CPC by its own ethos-eoc stage, with hash-consed terms and cached side conditions, and a machine-checked proof that it accepts only what Logos accepts, so it inherits Logos's soundness and adds nothing to what must be trusted; an experiment comparing Lean with Pathos's Rust for this kind of checker"
   },
+  "noesis": {
+    "status": "member",
+    "joined": "kanon db767ab",
+    "repo": "noesis",
+    "url": "https://github.com/ajreynol/noesis",
+    "vetted": "2026-12-13",
+    "why": "moved from Eudaimonia into its own repository on 2026-12-13. Its README declares membership and the anoieu policy contract 1 workflow passed at d8320b9",
+    "short": "Verified readers for safe-mode SMT-LIB and CPC",
+    "what": "Lean definitions and verified readers for the SMT-LIB problems and CPC proofs of cvc5's safe mode. The current milestone is a theorem for Kairos's reference verdict on the original problem text"
+  },
   "hermeneia": {
     "status": "member",
     "joined": "kanon f7bc092",
@@ -452,13 +462,6 @@
     "path": "tools/apodeixis",
     "short": "Proposed Alethe stress test of Eudaimonia; paused",
     "what": "a proposed Alethe stress test of the Eudaimonia framework; work is paused pending collaboration and permission from the Alethe maintainers"
-  },
-  "noesis": {
-    "status": "child",
-    "parent": "eudaimonia",
-    "path": "tools/noesis",
-    "short": "Verified readers for safe-mode SMT-LIB and CPC",
-    "what": "Lean definitions and verified readers for the SMT-LIB problems and CPC proofs of cvc5's safe mode. The current milestone is a theorem for Kairos's reference verdict on the original problem text"
   },
   "mimesis": {
     "status": "child",

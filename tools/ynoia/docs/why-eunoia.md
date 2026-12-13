@@ -289,9 +289,9 @@ emit text either way. Mostly a follow-on to T1: the compiler's main job is
 compiling the semantics, so moving the semantics moves most of the compiler.
 
 T1 and T2 together were Noesis's original compiler proposal, with a theorem
-relating what the compiler emits to what the definitions say. Eudaimonia has
-[parked that work](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/docs/README.md#parked-the-compiler).
-[Noesis's current charter](https://github.com/ajreynol/eudaimonia/blob/942210e/tools/noesis/README.md)
+relating what the compiler emits to what the definitions say. The new Noesis
+repository preserves [that parked work](https://github.com/ajreynol/noesis/blob/main/docs/README.md#parked-the-compiler).
+[Noesis's current charter](https://github.com/ajreynol/noesis)
 covers verified readers for safe-mode SMT-LIB and CPC.
 
 ## T3. Retire `ethos` and ship the generated checker

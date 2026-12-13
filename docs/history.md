@@ -398,6 +398,11 @@ multiple checkers motivated the change. Agreement between checkers can miss a
 mistake they make together. The board also records the next milestones for
 Telos, Hermeneia and Eikon (`B60`–`B62`).
 
+Noesis moved to its own repository the same day and declared ecosystem
+membership at `d8320b9`, where its [policy workflow passed](https://github.com/ajreynol/noesis/actions/runs/49116975746).
+Noesis carries the reader and its parked compiler prototype. Eudaimonia
+retains the checker generator and the [final in-tree snapshot](https://github.com/ajreynol/eudaimonia/tree/7912f91a8efe50da93bba69ee048ff1323700b0b/tools/noesis).
+
 Closed `B45` and `B46` after Logos documented its trusted base and the scope of
 `correct` and ran its axiom audit on the full proof. Closed `B52` after Tachyon's
 `checks` run passed at `fbd894ac`, following Dokimasia's earlier repair.
