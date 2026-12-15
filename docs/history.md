@@ -412,6 +412,29 @@ Closed `B45` and `B46` after Logos documented its trusted base and the scope of
 [Logos's full-proof CI](https://github.com/cvc5/logos/actions/runs/48702534919/job/149716254863),
 and [Tachyon's checks](https://github.com/ajreynol/tachyon/actions/runs/47655745172).
 
+### Promotion came to mean entering the foundation — December 15
+
+Until now the foundation was one entry chosen by hand, cvc5. "Promotion" was
+used loosely for a child leaving its parent, which the policy already calls
+graduation. The maintainer redefined promotion as the move a member is built
+toward: it stops being a member, becomes part of the foundation, and its
+repository moves into the cvc5 organization in the same event
+([LAW 2.2](laws.md#law-22--promotion-into-the-foundation)). LAW 1 now names it
+as the one directed move between footings.
+
+The reason is that this gives the foundation a test and gives membership a
+purpose: members are where tools are built for cvc5. A promotion is also the
+only footing change that rests on another project's acceptance rather than on
+this office's record. It is independent oversight only where the people
+admitting the repository are not the ones who built it. The rule runs one way,
+because LFSC and IsaRARE are cvc5 repositories recorded as outsiders.
+
+No footing changed. Logos is already in the cvc5 organization while it
+declares membership, and ethos is a cvc5 candidate. Those decisions, and the
+effect on anoieu's investigation of logos, are `B63`.
+
+*Evidence:* `git log -p -- docs/laws.md docs/glossary.md scripts/ecosystem`.
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work

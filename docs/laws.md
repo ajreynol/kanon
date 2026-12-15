@@ -60,7 +60,7 @@ A [footing][footing] records a project's relationship to the ecosystem.
 | [associate][associate] | records on its own maintenance page what it holds itself to, and puts no declaration on its front page | theirs |
 | [president][president] | a member that also holds the office | a person's. Bestowed, and theirs to take back |
 | [candidate][candidate] | we would like it to join and it has not | ours. Wanting somebody to join is not their joining |
-| [foundation][foundation] | the ecosystem exists to serve it and it has joined nothing | ours, and nothing is asked of it |
+| [foundation][foundation] | the ecosystem exists to serve it and it has joined nothing. A member reaches it only by [promotion](#law-22--promotion-into-the-foundation) | ours to record, and nothing is asked of it. A promotion also rests on cvc5 accepting the repository |
 | [child][child-project] | reached through its parent, on its parent's footing | its parent's, and nothing of its own |
 | [outsider][outsider] | an external project we list for comparison, without proposing that it join the ecosystem | ours; listing imposes no obligation on the project |
 
@@ -68,6 +68,11 @@ Membership and association are a repository's own acts. Candidacy, foundation
 and outsider status record our position about somebody else. A child's
 footing follows its parent; the presidency is granted by a person. Recording
 our interest in a project does not record its consent.
+
+The footings are not ranks, with one exception. A member is built toward the
+foundation, and [LAW 2.2](#law-22--promotion-into-the-foundation) makes
+reaching it the one directed move between footings. Foundation is not above
+the others. It is what they serve.
 
 Each recorded footing includes its reason. A repository may withdraw its
 membership or its self-imposed association.
@@ -90,7 +95,7 @@ and [LAW 10](#law-10--investigations-declaring-conducting-and-ending-one). The
 development vision in [`docs/vision.md`](vision.md) is argued and binds nobody.
 
 Only members are bound. A candidate, a foundation and an outsider are bound
-by nothing here — those footings are our opinion, not their act, and no
+by nothing here — those footings are our record, not their declaration, and no
 law binds a repository because we decided to write its name down. A child is
 bound exactly as its parent is, and no further.
 
@@ -105,6 +110,37 @@ pages need correcting; until they are, the policy decides what a member owes.
 
 A member may leave the ecosystem. [`docs/policy.md`](policy.md) describes the way
 out.
+
+### (LAW 2.2) — Promotion into the foundation
+
+**Promotion** is the move a member is built toward. The member stops being a
+member and becomes part of the [foundation][foundation], and its repository
+moves into the [cvc5 organization](https://github.com/cvc5). These are one
+event, not a footing change with a move to follow. The register records the
+member as a foundation once its membership declaration is gone, and its `why`
+says when it moved and what it was before. A repository that still declares
+membership is a member, whatever organization holds it.
+
+A promotion does not rest on our record. It rests on the cvc5 project accepting
+the repository. Neither the president nor the member can promote a member
+alone. Where the person moving the repository can also admit it to the
+organization, the acceptance is that person's, and
+[the same-owner caution](#separate-repositories-and-independent-oversight)
+applies.
+
+**The condition runs one way.** A repository in the cvc5 organization is not
+thereby a foundation: LFSC and IsaRARE are recorded as outsiders. A project
+that was never a member may still be recorded as a foundation, as cvc5 itself
+is; that records our position and is not a promotion. Neither is a child
+project's graduation into its own repository under
+[the policy](policy.md#child-projects): a graduated child that joins is a
+member.
+
+After a promotion, [LAW 2](#law-2--membership-obligations-and-the-right-to-leave)
+binds the tool to nothing here. It keeps any role it holds, as cvc5 does.
+Testing it needs the basis
+[LAW 10.1](#law-101--declaring-an-external-defect-investigation) requires,
+because membership no longer supplies one.
 
 <a id="law-3--there-is-a-president"></a>
 <a id="law-3--presidency-appointment-authority-and-succession"></a>

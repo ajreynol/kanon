@@ -265,6 +265,34 @@ repository would run experiments on tachyon's shared tools.
 would obtain and version them.
 **HUMAN FEEDBACK:**
 
+## B63 — decide the first promotions: logos, and ethos's footing
+
+**Task:** apply [promotion](laws.md#law-22--promotion-into-the-foundation) to
+the two register entries already in the cvc5 organization.
+**Entities:** `kanon`, `logos`, `ethos`, `anoieu`
+**Status:** waiting on the maintainer. Read 2026-12-15 in a local logos checkout
+at `43a2c3ad`; `cvc5/logos` itself was not read. **Logos** is a member at
+`cvc5/logos`. Its README still declares membership and it runs the
+`anoieu / policy` workflow, so under LAW 2.2 it stays a member until that
+declaration comes off. Promoting it ends the `member` basis (LAW 10.4) of
+anoieu's logos investigation, which `B48` depends on. Logos's entry records
+neither `released` nor `published`, so continuing would need those or an
+owner's LAW 9.4 offer. **Ethos** is a candidate at `cvc5/ethos`, proposed as an
+associate. It was never a member, so it cannot be promoted. It can be recorded
+as a foundation, which would drop the associate proposal. The status audit
+rejects `joined` on a non-member, so a promoted entry carries its history in
+`why`.
+**Channel:** **internal** decision, then **upstream, by a person** for logos,
+which keeps no discussion file.
+**Next:** decide whether logos is promoted now and whether ethos is recorded as
+a foundation.
+**Prompt — `logos`:** if promotion is agreed, remove the membership declaration
+and the `anoieu / policy` workflow in one commit. Say whether logos's owners
+offer it for testing under LAW 9.4, or which publication covers it.
+**Prompt — `anoieu`:** before logos's declaration comes off, say whether the
+logos targets continue, and on what LAW 10.1 evidence, or close.
+**HUMAN FEEDBACK:**
+
 ## B55 — decide which quiet projects to park
 
 **Task:** record which quiet projects are parked, so their documents stop implying
@@ -278,7 +306,7 @@ elaphros (no experiments), apodeixis and workflow-launcher (no consumer
 found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
 and their children were removed from the register on 2026-12-08.
 Noesis became a member on 2026-12-13 and its reader work is tracked in `B59`.
-Hermeneia, on the original list, was promoted to member on 2026-12-05 and
+Hermeneia, on the original list, graduated and became a member on 2026-12-05 and
 consumes telos and kairos, so it is no longer a candidate for parking.
 Dokimasia updated its cvc5 pin and Ydoki analysis in `dcdc0310` on 2026-12-08.
 `tekton`, a stub on GitHub, is in no register.
@@ -429,7 +457,7 @@ coverage with that decision.
 ## How to maintain this page
 
 - Order items by priority, highest first. Move whole items without changing
-  their ids. Never reuse an id. **The next unused id is `B63`.**
+  their ids. Never reuse an id. **The next unused id is `B64`.**
 - Keep at most 24 active items. Remove completed or abandoned work; Git and
   the relevant project records preserve the outcome. Review the cap when the
   entity count changes, recording any increase and its reason in

@@ -210,13 +210,15 @@ weight sits. From Greek εὔθυνα, “the audit at end of term.”
 the ecosystem: [member](#member), [associate](#associate),
 [president](#president), [candidate](#candidate), [foundation](#foundation),
 child, or [outsider](#outsider). These describe different obligations and
-claims, not ranks. See
+claims, not ranks; the one directed move between them is
+[promotion](#promotion), from member to foundation. See
 [the footings table (LAW 1)](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
 
 <a id="foundation"></a>
 **foundation** (footing; *noun*): The [footing](#footing) for a project the
 ecosystem exists to serve. It joins nothing, owes nothing, and is subject to no
-constraint imposed by this arrangement. See
+constraint imposed by this arrangement. A member becomes one only by
+[promotion](#promotion). See
 [the footings](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
 
 ## H
@@ -337,7 +339,7 @@ checker target is [Kairos](#kairos)'s reference-file path. It began as a child o
 <a id="outsider"></a>
 **outsider** (footing; *noun*): A tool outside the ecosystem that is tracked for
 [comparison](laws.md#law-91--tracking-external-projects) and is not proposed for
-promotion. Eligibility follows
+membership. Eligibility follows
 [LAW 9.2](laws.md#law-92--requirements-for-outsider-status), with an exception
 for tools volunteered by their owners under
 [LAW 9.4](laws.md#law-94--owners-volunteering-external-tools).
@@ -373,6 +375,14 @@ deliverable in the tooling audit, an explicit reference explaining its purpose
 in the laws, policy or vision, or a current assigned special role.
 This is separate from its footing and from an assessment of quality. See
 [Productive entities](laws.md#law-11--productive-entities).
+
+<a id="promotion"></a>
+**promotion** (ecosystem term; *noun*): A [member](#member) leaving the
+ecosystem by becoming part of the [foundation](#foundation), as its repository
+moves into the [cvc5](#cvc5) organization. It rests on cvc5 accepting the
+repository. It differs from a child project's *graduation* into a repository
+of its own. See
+[Promotion into the foundation](laws.md#law-22--promotion-into-the-foundation).
 
 ## S
 
