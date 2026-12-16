@@ -33,10 +33,8 @@ its status requires, every parent named by a child exists, and every repository
 the board addresses has a row here. Similar names can identify distinct tools.
 
 **Is it still true?** With `--online`, each entry that is somebody's own
-repository has one page fetched from the remote and read by the same function
-that decides it on a checkout: a member's README for the membership
-declaration, by `policy_check.declaration_in`, and an associate's
-`docs/maintenance.md` for the footing marker, by `policy_check.associate_in`.
+repository has its README fetched from the remote and read by the same
+function that decides it on a checkout, `policy_check.declaration_in`.
 A tool recorded as a candidate that now declares membership is a stale
 inventory, and so is a member that has stopped declaring. That is the failure
 this was written for: three tools joined and the file did not move for long
@@ -70,16 +68,8 @@ REPOS_FILE = os.environ.get("ANOIEU_REPOS_FILE",
 
 
 #: What each status requires of an entry, beyond `what`.
-#:
-#: `associate` requires `vetted` and `why`, and nothing else requires either.
-#: **The footing rests on their declaration rather than on our judgement**, so
-#: what these two record is our reading of it: `vetted` is the date a person
-#: last read their marker, and `why` is what that marker said. A marker can be
-#: rewritten in their tree without anybody here noticing, which is the whole
-#: reason the date is required and is not a second `what`.
 REQUIRED = {
     "member": ("repo", "url"),
-    "associate": ("repo", "url", "vetted", "why"),
     "candidate": ("repo", "url"),
     "foundation": ("repo", "url"),
     "child": ("parent",),
@@ -116,10 +106,6 @@ REQUIRED = {
 #: The footings that are membership. A president is one of them: the office is
 #: held *by* a member, so every count, every policy check and every question
 #: asked of a member's README applies to it unchanged.
-#: Every footing held to the shared policy by its name alone. `associate` is
-#: deliberately not here: what an associate owes is written on its own
-#: maintenance page rather than in this register, so the footing name cannot
-#: decide it -- `still_true` and `--protocol` read that page's marker instead.
 MEMBERS = ("member", "president")
 
 #: The repositories that have held the shared policy, and so the only ones a
@@ -133,17 +119,11 @@ POLICY_HOLDERS = ("anoieu", "kanon")
 #: to be unambiguous in trees this size and short enough to read in a table.
 SHORT_SHA = re.compile(r"[0-9a-f]{7,40}")
 
-#: A footing an entry says we *intend*, in `proposed`, while its `status` stays
-#: what is true today. It exists because the associate protocol is drafted and
-#: not decided: recording the intention as the fact would be this file asserting
-#: something nobody has agreed to, and recording nothing would lose it.
-PROPOSABLE = ("associate",)
-
 #: The statuses whose entry asserts something about a README somebody else
 #: keeps, and which `--online` therefore reads. `foundation` is deliberately not
 #: here: its entry is a fact about *our* arrangement, asserts nothing about their
 #: tree, and asking them for anything is what that footing exists to refuse.
-OWN_REPO = ("member", "president", "associate", "candidate")
+OWN_REPO = ("member", "president", "candidate")
 
 #: Every field a `_pursuits` record carries, under `docs/laws.md` LAW 10. They
 #: are records rather than a field on the target's row because LAW 10 allows
@@ -161,7 +141,7 @@ PURSUIT_FIELDS = ("pursuer", "target", "basis", "responsible", "scope",
 #: and both sides of a record resolve through the parent.
 PURSUIT_BASES = {
     "member": MEMBERS,
-    "external": ("foundation", "candidate", "associate", "outsider"),
+    "external": ("foundation", "candidate", "outsider"),
 }
 
 #: Kept apart because `active` + `stopped` is the private continuation LAW 10.3
@@ -188,8 +168,6 @@ FOOTINGS = {
                  "on who that is; a note says so if the tree cannot hold it",
     "member": "declared membership. Held to the policy, and checked here",
     "candidate": "has not joined. The policy is addressed to them and binds them to nothing",
-    "associate": "owes us nothing, and is checked anyway so the result is "
-                 "known. A failure here is nobody's fault",
     "foundation": "the ecosystem is downstream of it. Asked for nothing, ever",
     "child": "a project inside another repository, on its parent's footing",
     "outsider": "published work outside the ecosystem, tracked so our own numbers "
@@ -200,9 +178,9 @@ FOOTINGS = {
 POLICY_VALUES = (
     ("ok", "every check that applies to that tree passed"),
     ("N failing", "N of our checks failed on a tree that is held to them"),
-    ("N tracked", "N of our checks failed on an associate or a candidate, which "
-                  "owe us nothing. A measurement, and not a shortfall: nobody is "
-                  "at fault for it and nobody is asked to fix it"),
+    ("N tracked", "N of our checks failed on a candidate, which owes us "
+                  "nothing. A measurement, and not a shortfall: nobody is at "
+                  "fault for it and nobody is asked to fix it"),
     ("not held", "an outsider. No policy check was run"),
     ("no checkout", "not on this machine, so nothing could be run"),
     ("unverified", "the checker could not run; no compliance verdict is available"),
@@ -457,22 +435,12 @@ def well_formed(inv: dict, pursuits=()) -> list[str]:
                 bad.append(f"{name}: its parent `{parent}` is not in this file")
             elif inv[parent].get("status") == "child":
                 bad.append(f"{name}: its parent `{parent}` is itself a child project")
-        proposed = e.get("proposed", "")
-        if proposed:
-            if proposed not in PROPOSABLE:
-                bad.append(f"{name}: `proposed` is {proposed!r}, and the only "
-                           f"footing that may be proposed is {PROPOSABLE[0]!r}")
-            elif proposed == status:
-                bad.append(f"{name}: proposes the footing it already holds; "
-                           "`proposed` records an intention, not the fact")
-            else:
-                # An intention nobody has read the tree for is a wish. The same
-                # two fields the footing itself requires are required to propose
-                # it, which is what stops `proposed` becoming a cheaper way in.
-                for field in ("vetted", "why"):
-                    if not e.get(field):
-                        bad.append(f"{name}: proposing `{proposed}` needs `{field}`, "
-                                   "the same as holding it")
+        # `proposed` named the one footing that could be proposed, `associate`,
+        # which was removed in favour of `candidate`. Rejected rather than
+        # ignored, for the reason `dioktes` is below.
+        if e.get("proposed"):
+            bad.append(f"{name}: `proposed` records an intention nothing reads; "
+                       "the footing it could name was removed")
         # An investigation is a `_pursuits` record now. Rejected rather than
         # ignored, because a row still carrying the old field is a declaration
         # somebody made and nothing is now reading.
@@ -635,9 +603,6 @@ def remote_file(url: str, rel: str, timeout: int = 20) -> tuple[str, str]:
     Read over https rather than by cloning, because this runs on every push and
     the question is one file. Only GitHub urls can be turned into a raw one from
     here; anything else is reported as unreadable rather than guessed at.
-
-    Two files are asked for: a README, which is where a member declares, and
-    `docs/maintenance.md`, which is where an associate records its footing.
     """
     m = re.match(r"https://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$", url)
     if not m:
@@ -685,154 +650,7 @@ def still_true(inv: dict) -> tuple[list[str], list[str]]:
         if status in MEMBERS and not declares:
             bad.append(f"{name} is recorded here as a {status} and its README "
                        f"does not declare membership: {missing[0]}")
-        if e.get("proposed") == "associate" and status != "associate":
-            # Proposed affiliations are reported by --protocol, not a failed
-            # fetch or a requirement of the repository's current footing.
-            continue
-        if status == "associate":
-            # **The footing is recorded on their own maintenance page**, which
-            # is what the associate protocol settled it to be, so that is the
-            # page this asks. It used to ask the README for the *affiliating*
-            # note -- the paragraph a repository writes to say it is **not**
-            # held to this policy -- which is very nearly the opposite claim,
-            # and reported a correctly marked associate as a mismatch.
-            if declares:
-                bad.append(f"{name} declares full membership on its front page "
-                           "and is recorded here as an associate: it has joined, "
-                           "and this file has not been told")
-                continue
-            marker_in = getattr(policy_check, "associate_in", None)
-            if marker_in is None:
-                unseen.append(f"{name}: this checker cannot read an associate's "
-                              "footing marker; a newer anoieu can")
-                continue
-            page, why = remote_file(e.get("url", ""), "docs/maintenance.md")
-            if why:
-                unseen.append(f"{name}: {why}")
-                continue
-            gone = marker_in(page)
-            # Their tree owes us nothing, so this is phrased as our record being
-            # out of step rather than as their shortfall. `vetted` and `why` in
-            # the entry are a person's reading of a marker that can be rewritten
-            # without anybody here noticing, and this is what notices.
-            if gone:
-                bad.append(f"{name} is recorded here as an associate and its "
-                           f"docs/maintenance.md no longer records that footing: "
-                           f"{gone[0]}. Ours to re-read, not theirs to fix")
     return bad, unseen
-
-
-def page_for(name: str, e: dict, rel: str) -> tuple[str, str]:
-    """One page of a tool's tree, from its checkout if that checkout has it and
-    from its remote otherwise. Returns (text, source), where source is what to
-    print.
-
-    The checkout is preferred because this report is run while somebody is
-    deciding something and a network round trip per tool makes it a job rather
-    than a command. Which one answered is printed, because a stale checkout and
-    a published page are different claims and the difference matters here.
-
-    **Per file, and not per tree.** A checkout can be half a checkout -- a clone
-    that failed leaves a working tree with a README and no history and no
-    `docs/` -- and resolving the tree once would then report a repository as
-    missing a page its remote carries.
-    """
-    path = locate(e.get("repo", name))
-    if path and os.path.isfile(os.path.join(path, rel)):
-        with open(os.path.join(path, rel), encoding="utf-8") as f:
-            return f.read(), "checkout"
-    text, why = remote_file(e.get("url", ""), rel)
-    return (text, "remote") if not why else ("", "unreachable")
-
-
-def readme_for(name: str, e: dict) -> tuple[str, str]:
-    """A tool's README, wherever `page_for` finds it."""
-    return page_for(name, e, "README.md")
-
-
-def protocol(inv: dict) -> int:
-    """`--protocol`: who would satisfy the associate protocol, in each of the
-    versions of it that is still on the table.
-
-    **It reports and it never fails.** Every repository in it is held to none of
-    this, most of them have not been asked, and the protocol itself is drafted
-    rather than decided -- see *The associate protocol* in `docs/policy.md`. A
-    non-zero exit here would be this repository grading somebody for failing to
-    comply with a rule that does not exist yet.
-
-    Three columns, because the undecided question is *which* of them we would
-    require, and a person deciding that should be able to see what each would
-    cost today rather than predict it:
-
-      marker        the settled half: `**Footing:** associate` on their own
-                    `docs/maintenance.md`, saying what they hold themselves to.
-                    A recorded associate carries this and a proposed one need
-                    not, since nobody has asked them for anything yet
-      note          a `How this repository is maintained` heading, with
-                    something under it. The drafted protocol, and the whole of it
-      affiliating   that, and a paragraph naming the ecosystem and saying the
-                    repository is not held to its policy. The stronger option
-      declares      a full membership declaration, which no associate needs and
-                    which would mean the footing is the wrong one
-
-    **The marker and the other three answer different questions**, and the
-    table used to carry only the second kind. What an associate records is
-    settled; what to ask of a tree that adopts none of this is not.
-    """
-    try:
-        policy_check = policy_checker()
-    except (OSError, ImportError) as exc:
-        print(f"UNVERIFIED: {exc}")
-        return 2
-
-    marker_in = getattr(policy_check, "associate_in", None)
-    rows = []
-    for name, e in inv.items():
-        status, want = e.get("status", ""), e.get("proposed", "")
-        if "associate" not in (status, want):
-            continue
-        text, source = readme_for(name, e)
-        if source == "unreachable":
-            rows.append((name, status, want, "?", "?", "?", "?", "unreachable"))
-            continue
-        yes = lambda missing: "no" if missing else "yes"  # noqa: E731
-        page, page_source = page_for(name, e, "docs/maintenance.md")
-        if marker_in is None:
-            marker = "?"
-        elif page_source == "unreachable":
-            marker = "?"
-        else:
-            marker = yes(marker_in(page))
-        where = (source if page_source in (source, "unreachable")
-                 else f"{source}/{page_source}")
-        rows.append((name, status, want, marker,
-                     yes(policy_check.note_in(text)),
-                     yes(policy_check.affiliation_in(text)),
-                     yes(policy_check.declaration_in(text)),
-                     where))
-
-    if not rows:
-        print("-- nobody holds or is proposed for `associate`, so there is "
-              "nothing to report")
-        return 0
-
-    w = max(len(r[0]) for r in rows) + 2
-    print(f"{'tool':<{w}}{'footing':<12}{'proposed':<11}{'marker':<9}"
-          f"{'note':<7}{'affiliating':<13}{'declares':<10}read from")
-    for name, status, want, marker, a, b, c, source in rows:
-        print(f"{name:<{w}}{status:<12}{want or '-':<11}{marker:<9}"
-              f"{a:<7}{b:<13}{c:<10}{source}")
-
-    print()
-    print("`marker` is settled and the three columns after it are not: "
-          "docs/policy.md,")
-    print("`The associate protocol`, says which question is still open.")
-    print("Nothing here is a verdict and nothing here fails. Every tool in this "
-          "table is held")
-    print("to none of this repository's policy, and most of them have not been "
-          "asked to be.")
-    return 0
-
 
 
 def audit(online: bool) -> int:
@@ -877,18 +695,14 @@ def audit(online: bool) -> int:
     asked = sum(1 for e in inv.values() if e.get("status") in OWN_REPO) - len(unseen)
     print(f"-- remote declarations: {len(stale)} mismatch(es), "
           f"{asked} read, {len(unseen)} unverified")
-    print("   One section of one page is what this reads, and which page depends "
-          "on the\n   footing: the README for a member's declaration, "
-          "`docs/maintenance.md` for an\n   associate's footing marker. Whether "
-          "their tree backs a declaration is decided\n   by their own CI, running "
-          "the same checker, and is not visible from here.")
-    print("   Whether an associate is still worth vetting is nobody's to decide "
-          "from here\n   either: the `vetted` date says when a person last did, "
-          "and it does not expire\n   on its own.")
+    print("   One section of one page is what this reads: the README's "
+          "membership\n   declaration. Whether their tree backs a declaration is "
+          "decided by their own\n   CI, running the same checker, and is not "
+          "visible from here.")
     return 1 if stale else (2 if unseen else 0)
 
 
-USAGE = """usage: eo_status_audit [--verbose] [--all | --all-children] [--check [--online]] [--protocol]
+USAGE = """usage: eo_status_audit [--verbose] [--all | --all-children] [--check [--online]]
 
   (no arguments)  the table: repositories and advertised children
   --verbose       ... and policy failures and the evidence for productivity
@@ -899,14 +713,12 @@ USAGE = """usage: eo_status_audit [--verbose] [--all | --all-children] [--check 
                   and why -- for auditing the preferences rather than reading
                   the table
   --check         is the inventory itself well formed? No network, no checkouts
-  --check --online  ... and does each remote still agree with it -- a member's
-                  README, an associate's maintenance page
-  --protocol      where each tool proposed for `associate` stands against the
-                  drafted protocol. Reports, and never fails
+  --check --online  ... and does each remote still agree with it -- each
+                  member's and candidate's README
   --help          this, and the key below
 
-Repositories are listed with foundations first, then outsiders, then associates,
-then all other repositories, alphabetically by name within each group. Each is
+Repositories are listed with foundations first, then outsiders, then all other
+repositories, alphabetically by name within each group. Each is
 followed immediately by its listed children in alphabetical order.
 
 A child opts out by recording **Footing:** `unadvertised-child` in its own
@@ -931,7 +743,7 @@ exit codes
 #: exactly like a flag that worked -- which is how `--all` behaved before it
 #: existed, and is a worse failure than an error.
 FLAGS = frozenset({"--help", "-h", "-help", "--check", "--online",
-                   "--protocol", "--verbose", "--all", "--all-children"})
+                   "--verbose", "--all", "--all-children"})
 
 
 def main() -> int:
@@ -950,9 +762,6 @@ def main() -> int:
         return 2
     if "--check" in sys.argv:
         return audit("--online" in sys.argv)
-    if "--protocol" in sys.argv:
-        inv = json.load(open(INVENTORY, encoding="utf-8"))
-        return protocol({k: v for k, v in inv.items() if not k.startswith("_")})
     verbose = "--verbose" in sys.argv
     all_children = bool({"--all", "--all-children"} & set(sys.argv))
     #: Both flags widen the table; only one explains itself. `--all-children`
@@ -992,11 +801,7 @@ def main() -> int:
         if not path:
             rows.append((name, status, "no checkout", "-", "", "-"))
             continue
-        # An associate is held to none of this, so nothing here runs the checker
-        # over its tree. A failure count in that row would be this table
-        # grading somebody who never agreed to be graded, which is the whole of
-        # what the footing refuses.
-        # An associate owes us nothing and is checked anyway: knowing whether
+        # A candidate owes us nothing and is checked anyway: knowing whether
         # a tree we depend on conforms is worth having, and it costs them
         # nothing because no answer obliges them. The verdict is spelled
         # differently on purpose -- `tracked` rather than `failing` -- because
@@ -1005,7 +810,7 @@ def main() -> int:
         # the reader to draw a conclusion the footing refuses.
         if status == "outsider":
             verdict, fails = "not held", []
-        elif status in ("associate", "candidate"):
+        elif status == "candidate":
             verdict, fails = check(path)
             if verdict.endswith("failing"):
                 verdict = verdict.replace("failing", "tracked")
@@ -1052,13 +857,13 @@ def main() -> int:
         if verbose and fails:
             notes.append(f"{name}: " + "; ".join(fails))
 
-    # Foundations, outsiders and associates lead; children stay with their parent.
-    footing_order = {"foundation": 0, "outsider": 1, "associate": 2}
+    # Foundations and outsiders lead; children stay with their parent.
+    footing_order = {"foundation": 0, "outsider": 1}
 
     def row_order(row):
         parent = row[4] if row[1] == "child" else row[0]
         status = inv.get(parent, {}).get("status")
-        return (footing_order.get(status, 3), parent,
+        return (footing_order.get(status, 2), parent,
                 row[1] == "child", row[0])
 
     rows.sort(key=row_order)

@@ -471,6 +471,28 @@ promotion. `B63` closed.
 and the entries and `_pursuits` in
 [ecosystem.json](../scripts/ecosystem/ecosystem.json).
 
+### The associate footing was folded into candidate — December 16
+
+The maintainer removed the `associate` footing in favour of `candidate`. LAW 1
+lost a row, the policy lost the associate protocol, and iogos, the only
+associate, became a candidate. Pathos stays a candidate without its proposal
+to become an associate. Nothing else could be proposed, so the register's
+`proposed` field and `eo_status_audit --protocol` were removed too. The offline
+check now rejects `proposed` and the `associate` status.
+
+The two footings had come to be treated alike. Neither owes us anything, and
+since November 5 a failing check on either has been reported as `tracked`. An
+associate differed only in a marker on its own maintenance page. What to ask of
+a repository before it carried one was left undecided on December 1. The policy
+now says of candidates what it said of associates: their results are
+measurements, and nobody is obliged to act on them.
+
+Iogos's own `docs/maintenance.md` still records `associate`, and anoieu's
+checker still reads that marker and describes the footing. Changing either one
+is a decision for a person to take to that repository.
+
+*Evidence:* `git log -p -- docs/laws.md docs/policy.md scripts/ecosystem`.
+
 ## What went wrong
 
 ### Structure and self-criticism displaced work

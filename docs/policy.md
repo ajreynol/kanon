@@ -51,23 +51,6 @@ policy does not fit a legitimate repository, review the policy. A deeper
 obstacle to joining belongs in a discussion addressed to that repository,
 drafted for a person to carry. It is not a finding or an instruction to act.
 
-<a id="the-associate-protocol"></a>
-
-**The associate protocol.** Record an associate's self-imposed terms by hand
-in its `docs/maintenance.md`, for example:
-
-    **Footing:** `associate` — held to the Eunoia ecosystem's shared
-    repository policy; the membership is deliberately not advertised.
-
-Its register entry records `vetted` (the date a person read the tree) and `why`
-(what they vetted it as). A stale date does not automatically end the footing.
-For a repository adopting none of the policy, the proposed ask is a README
-maintenance note alone, with no membership declaration, workflow or local
-checker. Whether to ask for the bare heading or the affiliation paragraph below was
-left open until **2026-12-01** and not decided, so the bare heading applies;
-what stale vetting obliges remains open. `eo_status_audit --protocol` reports the
-recorded positions.
-
 <a id="the-soft-form-the-note-without-the-membership"></a>
 
 **A maintenance note without membership.** `eo_join --soft` adds only the note.
@@ -91,8 +74,8 @@ it, that assessment is that project's own work and not ours: their opinions are
 not necessarily our own, and nothing here is to be read as endorsing them.
 ```
 
-Neither form records association. A repository joining later replaces the
-independence paragraph with its membership declaration.
+A repository joining later replaces the independence paragraph with its
+membership declaration.
 
 <a id="ownership-and-what-is-claimed"></a>
 <a id="human-maintainers"></a>
@@ -775,9 +758,9 @@ severity, not results or a revision of this page. Implementation fixes can
 change a verdict; the logged checker revision identifies what ran. Members
 choose when to adopt a new contract.
 
-Associate results are measurements: label them `N tracked`, publish no failure
-count and exclude them from the member pass count. No observation obliges an
-associate to act; see
+Candidate results are measurements: label them `N tracked`, publish no failure
+count and exclude them from the member pass count. No observation obliges a
+candidate to act; see
 [Ecosystem footings](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
 
 **Local checking does not modify another repository.**

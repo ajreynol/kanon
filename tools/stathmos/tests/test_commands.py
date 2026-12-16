@@ -97,15 +97,14 @@ class Commands(unittest.TestCase):
         `scripts/policy_check.py` became a launcher exporting `main` alone
         while `declaration_in` and its siblings moved into `policy_check/`.
         A loader that reads the command's path returns a module with no
-        readers on it, which crashed `--protocol` rather than reporting.
+        readers on it, which crashed the status audit rather than reporting.
         """
         package = self.source / "policy_check"
         package.mkdir()
         (package / "checker.py").write_text(
             "def declaration_in(text): return []\n"
             "def note_in(text): return []\n"
-            "def affiliation_in(text): return []\n"
-            "def associate_in(text): return []\n")
+            "def affiliation_in(text): return []\n")
         self.checker.write_text("from policy_check.checker import main\n")
         with patch.dict(os.environ, self.env):
             policy_check.policy_checker.cache_clear()
@@ -222,14 +221,18 @@ class Verification(unittest.TestCase):
             self.assertEqual(ecosystem.audit(True), 1)
         remote.assert_not_called()
 
-    def test_proposed_associate_is_not_an_unreachable_remote(self):
-        checker = unittest.mock.Mock()
-        checker.declaration_in.return_value = ["no declaration"]
-        checker.note_in.return_value = ["no maintenance note"]
-        with patch.object(ecosystem, "policy_checker", return_value=checker), \
-             patch.object(ecosystem, "readme_of", return_value=("README", "")):
-            self.assertEqual(ecosystem.still_true({"example": {
-                "status": "candidate", "proposed": "associate", "url": "unused"}}), ([], []))
+    def test_the_removed_associate_footing_is_rejected(self):
+        # `associate` was removed in favour of `candidate`, and `proposed`
+        # could name nothing else. A row still carrying either is a decision
+        # somebody wrote down that nothing reads any more.
+        candidate = {"status": "candidate", "repo": "example",
+                     "url": "https://example.invalid/example", "what": "a tool"}
+        with patch.object(ecosystem, "board_entities", return_value=set()):
+            self.assertEqual(ecosystem.well_formed({"example": candidate}), [])
+            self.assertIn("not one this file defines", " ".join(ecosystem.well_formed(
+                {"example": {**candidate, "status": "associate"}})))
+            self.assertIn("`proposed`", " ".join(ecosystem.well_formed(
+                {"example": {**candidate, "proposed": "associate"}})))
 
     def test_a_topic_naming_several_tools_is_still_addressed_to_us(self):
         # The channel column counted the string `**To:** kanon`, so a notice
@@ -263,56 +266,6 @@ class Verification(unittest.TestCase):
                 "## D2 — another\n\n**To:** kanon, tachyon\n")
             self.assertEqual(ecosystem.topics_for(temp, "kanon"), "yes")
             self.assertEqual(ecosystem.topics_for(temp, "koine"), "2 for us")
-
-    def associate_seen_as(self, pages, **readers):
-        """`--check --online` over one recorded associate, with its remote
-        pages and the checker's readers supplied."""
-        checker = unittest.mock.Mock()
-        checker.declaration_in.return_value = ["no declaration"]
-        # The affiliating note says a repository is **not** held to the policy,
-        # so an associate has no reason to carry one and the real one does not.
-        # Reading the README for it is the mistake these tests keep out.
-        checker.affiliation_in.return_value = ["README.md has no maintenance note"]
-        checker.associate_in.return_value = []
-        for name, value in readers.items():
-            getattr(checker, name).return_value = value
-        with patch.object(ecosystem, "policy_checker", return_value=checker), \
-             patch.object(ecosystem, "remote_file",
-                          side_effect=lambda url, rel, *a: (pages.get(rel, ""), "")):
-            return ecosystem.still_true({"example": {
-                "status": "associate", "url": "unused",
-                "vetted": "2026-09-17", "why": "its marker says so"}})
-
-    def test_an_associate_is_read_from_its_own_maintenance_page(self):
-        stale, unseen = self.associate_seen_as(
-            {"README.md": "a front page that declares nothing",
-             "docs/maintenance.md": "**Footing:** `associate`"})
-        self.assertEqual((stale, unseen), ([], []))
-
-    def test_a_missing_marker_is_our_record_going_stale(self):
-        stale, _ = self.associate_seen_as(
-            {"README.md": "a front page", "docs/maintenance.md": "# Maintaining"},
-            associate_in=["no `**Footing:**` line"])
-        self.assertEqual(len(stale), 1)
-        self.assertIn("docs/maintenance.md", stale[0])
-        self.assertIn("Ours to re-read", stale[0])
-
-    def test_an_associate_that_has_joined_outright_is_a_mismatch(self):
-        stale, _ = self.associate_seen_as(
-            {"README.md": "part of the Eunoia ecosystem"}, declaration_in=[])
-        self.assertEqual(len(stale), 1)
-        self.assertIn("it has joined", stale[0])
-
-    def test_a_checker_too_old_to_read_the_marker_is_unverified(self):
-        checker = unittest.mock.Mock(spec=["declaration_in", "affiliation_in", "note_in"])
-        checker.declaration_in.return_value = ["no declaration"]
-        with patch.object(ecosystem, "policy_checker", return_value=checker), \
-             patch.object(ecosystem, "remote_file", return_value=("", "")):
-            stale, unseen = ecosystem.still_true({"example": {
-                "status": "associate", "url": "unused",
-                "vetted": "2026-09-17", "why": "its marker says so"}})
-        self.assertEqual(stale, [])
-        self.assertIn("cannot read an associate's footing marker", unseen[0])
 
     def status_of(self, statuses, verdict):
         with tempfile.TemporaryDirectory() as temp:
@@ -410,31 +363,17 @@ class Verification(unittest.TestCase):
                         reader.assert_not_called()
                     self.assertIn("treated as private", out.getvalue())
 
-    def test_an_associate_is_checked_but_is_never_at_fault(self):
-        # It owes us nothing, so the number is a measurement. `tracked` rather
-        # than `failing` is the whole of what keeps it one.
-        output, checker = self.status_of(["associate"], ("2 failing", ["a", "b"]))
-        checker.assert_called_once()
-        row = next(l for l in output.splitlines() if l.startswith("associate "))
-        self.assertIn("2 tracked", row)
-        self.assertNotIn("failing", row)
-        self.assertNotIn("Theirs to fix", output)
-        # and it is not counted against anybody
-        self.assertIn("0 of 0 repositories held to the policy", output)
-
     def test_a_candidate_is_checked_but_is_never_at_fault(self):
-        # LAW 2 binds a candidate to nothing, so its number is a measurement too.
+        # LAW 2 binds a candidate to nothing, so its number is a measurement.
+        # `tracked` rather than `failing` is the whole of what keeps it one.
         output, checker = self.status_of(["candidate"], ("1 failing", ["a"]))
         checker.assert_called_once()
         row = next(l for l in output.splitlines() if l.startswith("candidate "))
         self.assertIn("1 tracked", row)
         self.assertNotIn("failing", row)
         self.assertNotIn("Theirs to fix", output)
-
-    def test_a_passing_associate_reads_the_same_as_anybody(self):
-        output, _ = self.status_of(["associate"], ("ok", []))
-        self.assertIn("ok", output)
-        self.assertNotIn("tracked", output)
+        # and it is not counted against anybody
+        self.assertIn("0 of 0 repositories held to the policy", output)
 
 
 class Pursuits(unittest.TestCase):
@@ -482,7 +421,7 @@ class Pursuits(unittest.TestCase):
         self.assertIn("LAW 9's evidence", " ".join(self.errors(self.record, outside=blind)))
 
     def test_every_footing_outside_the_ecosystem_is_reachable(self):
-        # LAW 10.1 reaches a foundation, candidate, associate and outsider
+        # LAW 10.1 reaches a foundation, candidate and outsider
         # alike, and LAW 9's evidence rather than the footing permits each one.
         evidence = {"released": "https://example.invalid/e",
                     "published": "A paper, 2026. https://example.invalid/p"}

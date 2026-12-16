@@ -52,15 +52,6 @@ designed elsewhere, with Alethe as its proposed target. Paused
 pending collaboration and permission from Alethe’s maintainers.
 [Charter](https://github.com/ajreynol/eudaimonia/blob/main/tools/apodeixis/README.md).
 
-<a id="associate"></a>
-**associate** ([footing](#footing); *noun*): A repository carrying no
-front-page membership declaration, which **owes this ecosystem nothing** and
-may record on its own `docs/maintenance.md` what it holds itself to. Its tree
-is checked and the result printed as `N tracked` rather than `N failing`:
-**a measurement, not a shortfall, with nobody at fault and nobody asked to
-fix it.** `unadvertised-child` is the counterpart for a child its parent's
-front page does not name. See [the footings](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
-
 <a id="autarkeia"></a>
 **autarkeia** (status; *noun*): The proposed state in which an ecosystem can
 develop a verified SMT proof checker from one prompt naming the calculus and its
@@ -74,7 +65,9 @@ See
 <a id="candidate"></a>
 **candidate** (footing; *noun*): The [footing](#footing) for a repository the
 ecosystem would like to join, but which has not joined and owes nothing. It
-records our interest, not their consent. See
+records our interest, not their consent. Its tree is checked and the result
+printed as `N tracked` rather than `N failing`: **a measurement, not a
+shortfall, with nobody at fault and nobody asked to fix it.** See
 [the footings](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
 
 <a id="carcara"></a>
@@ -154,8 +147,8 @@ reduce it. From Greek ἐλαφρός, “light in weight.”
 <a id="entity"></a>
 **entity** (ecosystem term; *noun*): A repository recorded as
 [president](#president) or [member](#member), or a recorded
-[child project](#child-project). Candidates, associates, foundations and
-outsiders are outside this definition. The productivity requirement applies
+[child project](#child-project). Candidates, foundations and outsiders are
+outside this definition. The productivity requirement applies
 to these entities under [Productive entities](laws.md#law-11--productive-entities).
 
 <a id="epikrisis"></a>
@@ -208,9 +201,9 @@ weight sits. From Greek εὔθυνα, “the audit at end of term.”
 
 <a id="footing"></a>
 **footing** (ecosystem relationship; *noun*): A tool's recorded relationship to
-the ecosystem: [member](#member), [associate](#associate),
-[president](#president), [candidate](#candidate), [foundation](#foundation),
-child, or [outsider](#outsider). These describe different obligations and
+the ecosystem: [member](#member), [president](#president),
+[candidate](#candidate), [foundation](#foundation), child, or
+[outsider](#outsider). These describe different obligations and
 claims, not ranks; the one directed move between them is
 [promotion](#promotion), from member to foundation. See
 [the footings table (LAW 1)](laws.md#law-1--ecosystem-footings-membership-and-other-relationships).
@@ -245,11 +238,10 @@ investigation of quantified benchmarks where z3 is much faster than
 ## I
 
 <a id="iogos"></a>
-**iogos** (Eunoia associate; *proper noun*): The Isabelle/HOL counterpart of
+**iogos** (Eunoia candidate; *proper noun*): The Isabelle/HOL counterpart of
 [logos](#logos) — an executable checker for [CPC](#cpc) and the soundness
-scaffolding a proof development about it starts from. Holds the
-[associate](#associate) footing by its own marker: held to the shared policy by
-its own choice, owing this ecosystem nothing. **Its own README warns it is a
+scaffolding a proof development about it starts from. It has not joined as a
+[member](#member) and owes this ecosystem nothing. **Its own README warns it is a
 research scaffold and not for use**, with no soundness proof and a generated,
 unverified checker. From [logos](#logos), with the Greek article.
 [Repository](https://github.com/ajreynol/iogos).
@@ -359,8 +351,8 @@ proved against logos: the theorem holds, with no `sorry`, for the full CPC that
 than verified. **`pathos-eo`**, the executable called `pathos` until
 2026-11-16, interprets any Eunoia signature as [ethos](#ethos) does, kept equal
 to it by differential testing; it is a secondary tool outside those proofs, and
-pathos no longer aims to replace ethos with it. Proposed as an [associate](#associate); it has not
-joined as a [member](#member). From Greek πάθος, “experience” or “feeling,” the
+pathos no longer aims to replace ethos with it. It has not joined as a
+[member](#member). From Greek πάθος, “experience” or “feeling,” the
 third mode of persuasion beside ethos and logos.
 [Repository](https://github.com/daniel-larraz/pathos).
 

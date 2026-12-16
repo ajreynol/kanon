@@ -304,7 +304,6 @@ class Command(unittest.TestCase):
         self.inventory = Path(self.temp.name) / "ecosystem.json"
         self.inventory.write_text(json.dumps({"member": ENTRY,
             "president": {**ENTRY, "status": "president"},
-            "associate": {**ENTRY, "status": "associate"},
             "foundation": {**ENTRY, "status": "foundation"},
             "candidate": {**ENTRY, "status": "candidate"},
             "outsider": {**ENTRY, "status": "outsider"},

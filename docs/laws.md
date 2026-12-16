@@ -57,15 +57,14 @@ A [footing][footing] records a project's relationship to the ecosystem.
 | footing | what it means | whose act it is |
 | --- | --- | --- |
 | [member][member] | adopts the shared policy and verifies compliance through a method that policy accepts | theirs. They declared it |
-| [associate][associate] | records on its own maintenance page what it holds itself to, and puts no declaration on its front page | theirs |
 | [president][president] | a member that also holds the office | a person's. Bestowed, and theirs to take back |
 | [candidate][candidate] | we would like it to join and it has not | ours. Wanting somebody to join is not their joining |
 | [foundation][foundation] | the ecosystem exists to serve it and it has joined nothing. A member reaches it only by [promotion](#law-22--promotion-into-the-foundation) | ours to record, and nothing is asked of it. A promotion also rests on cvc5 accepting the repository |
 | [child][child-project] | reached through its parent, on its parent's footing | its parent's, and nothing of its own |
 | [outsider][outsider] | an external project we list for comparison, without proposing that it join the ecosystem | ours; listing imposes no obligation on the project |
 
-Membership and association are a repository's own acts. Candidacy, foundation
-and outsider status record our position about somebody else. A child's
+Membership is a repository's own act. Candidacy, foundation and outsider
+status record our position about somebody else. A child's
 footing follows its parent; the presidency is granted by a person. Recording
 our interest in a project does not record its consent.
 
@@ -75,7 +74,7 @@ reaching it the one directed move between footings. Foundation is not above
 the others. It is what they serve.
 
 Each recorded footing includes its reason. A repository may withdraw its
-membership or its self-imposed association.
+membership.
 
 Listings we make about other projects impose no obligations and do not speak
 for their maintainers. Attribute any statements taken from a project's authors.
@@ -363,8 +362,8 @@ the day it was written. What the command reports, a person acts on.
 
 ### (LAW 10.1) — Declaring an external defect investigation
 
-An [outsider][outsider], a [foundation][foundation], a [candidate][candidate]
-or an [associate][associate] may be targeted whenever
+An [outsider][outsider], a [foundation][foundation] or a [candidate][candidate]
+may be targeted whenever
 [LAW 9](#law-9--external-research-release-publication-and-permitted-comparisons)
 permits [tracking][tracking] it, subject to the same conditions. **The evidence
 is what permits it, not the footing**: a project we have recorded a position
@@ -403,7 +402,7 @@ further testing of it needs the basis
 
 An **[ecosystem entity][entity]** is a repository recorded as
 **president** or **member**, or a recorded **child project**. Candidates,
-associates, foundations and outsiders are outside this definition, even when
+foundations and outsiders are outside this definition, even when
 `eo_status_audit` lists them.
 
 Every entity should be **productive**, with at least one recorded basis for
@@ -457,7 +456,6 @@ is produced and supervised without listing the people credited for it.
 [entity]: glossary.md#entity
 [footing]: glossary.md#footing
 [member]: glossary.md#member
-[associate]: glossary.md#associate
 [president]: glossary.md#president
 [candidate]: glossary.md#candidate
 [foundation]: glossary.md#foundation

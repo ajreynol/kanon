@@ -96,7 +96,7 @@ def well_formed(inventory, ecosystem):
             bad.append(f"{name}: `kind` must be one of {', '.join(KINDS)}")
         repo = entry.get("repo")
         if not isinstance(repo, str) or repo not in ecosystem or ecosystem[repo].get("status") not in REPOSITORIES:
-            bad.append(f"{name}: `repo` must name an ecosystem member, president, associate, candidate or foundation repository")
+            bad.append(f"{name}: `repo` must name an ecosystem member, president, candidate or foundation repository")
         try:
             owner_repo, prefix = owner_location(entry.get("owner", repo), ecosystem)
             if owner_repo != repo:

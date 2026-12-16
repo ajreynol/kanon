@@ -179,7 +179,7 @@ class Productivity(unittest.TestCase):
 
     def test_other_footings_have_no_productivity_requirement(self):
         self.ecosystem = {name: {"status": name} for name in
-                          ("candidate", "associate", "foundation", "outsider")}
+                          ("candidate", "foundation", "outsider")}
         with patch.object(tooling_audit, "inspect") as inspect:
             self.assertEqual(self.assess(), {})
         inspect.assert_not_called()

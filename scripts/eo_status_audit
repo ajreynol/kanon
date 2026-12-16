@@ -5,9 +5,8 @@
 # `eo_status` reads the register in the tree that holds it and prints what it
 # says. This goes further and checks the register against the world: it reads
 # **other people's remotes** and asks whether each one still declares what we
-# recorded (`--check --online`), and it reports where each proposed associate
-# stands (`--protocol`). Reading is a fact about our file; auditing is a claim
-# about somebody else's tree, and only the second can be wrong about them.
+# recorded (`--check --online`). Reading is a fact about our file; auditing is a
+# claim about somebody else's tree, and only the second can be wrong about them.
 #
 # **Run `eo_status` for the table. Run this when the question is whether the
 # table is still true.**

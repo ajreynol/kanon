@@ -17,8 +17,9 @@ and carries no copy of the rules.
 status audit imports to read somebody's README. anoieu moved the
 implementation into `policy_check/` and left `scripts/policy_check.py` a
 launcher exporting `main` alone, so a loader that reads only the command's
-path silently returns a module with no readers on it -- which is how
-`--protocol` started raising `AttributeError` instead of printing a table.
+path silently returns a module with no readers on it -- which is how the
+status audit's protocol report started raising `AttributeError` instead of
+printing a table.
 So `policy_checker()` looks for the readers by name and says which paths it
 tried when it cannot find them.
 
