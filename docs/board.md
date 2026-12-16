@@ -7,7 +7,8 @@ the maintenance notes are at the bottom.
 **Priorities updated by the maintainer on 2026-12-13**, following a review of
 December 8–13. The next shared milestone is a theorem for the original SMT-LIB
 file checked by Kairos. Each item dates its evidence. The [history](history.md)
-records the closure of `B45`, `B46` and `B52`.
+records the closure of `B45`, `B46` and `B52`, and of `B63` on 2026-12-16, when
+logos and kairos were promoted into the foundation and stretch four began.
 
 ## B59 — prove the Kairos reference verdict for the original SMT-LIB file
 
@@ -265,34 +266,6 @@ repository would run experiments on tachyon's shared tools.
 would obtain and version them.
 **HUMAN FEEDBACK:**
 
-## B63 — decide the first promotions: logos, and ethos's footing
-
-**Task:** apply [promotion](laws.md#law-22--promotion-into-the-foundation) to
-the two register entries already in the cvc5 organization.
-**Entities:** `kanon`, `logos`, `ethos`, `anoieu`
-**Status:** waiting on the maintainer. Read 2026-12-15 in a local logos checkout
-at `43a2c3ad`; `cvc5/logos` itself was not read. **Logos** is a member at
-`cvc5/logos`. Its README still declares membership and it runs the
-`anoieu / policy` workflow, so under LAW 2.2 it stays a member until that
-declaration comes off. Promoting it ends the `member` basis (LAW 10.4) of
-anoieu's logos investigation, which `B48` depends on. Logos's entry records
-neither `released` nor `published`, so continuing would need those or an
-owner's LAW 9.4 offer. **Ethos** is a candidate at `cvc5/ethos`, proposed as an
-associate. It was never a member, so it cannot be promoted. It can be recorded
-as a foundation, which would drop the associate proposal. The status audit
-rejects `joined` on a non-member, so a promoted entry carries its history in
-`why`.
-**Channel:** **internal** decision, then **upstream, by a person** for logos,
-which keeps no discussion file.
-**Next:** decide whether logos is promoted now and whether ethos is recorded as
-a foundation.
-**Prompt — `logos`:** if promotion is agreed, remove the membership declaration
-and the `anoieu / policy` workflow in one commit. Say whether logos's owners
-offer it for testing under LAW 9.4, or which publication covers it.
-**Prompt — `anoieu`:** before logos's declaration comes off, say whether the
-logos targets continue, and on what LAW 10.1 evidence, or close.
-**HUMAN FEEDBACK:**
-
 ## B55 — decide which quiet projects to park
 
 **Task:** record which quiet projects are parked, so their documents stop implying
@@ -424,7 +397,11 @@ records when work began, while `declared` records when the declaration was
 written; do not reconstruct a start date without that evidence. Review whether
 heuresis and elaphros need declarations on the same basis as metagraphe.
 **Prompt — `anoieu`:** supply evidence for the scope, start and closing
-conditions of your three recorded investigations.
+conditions of your three recorded investigations. Your logos investigation now
+rests on logos's LAW 9.4 offer of 2026-12-16 rather than on membership. Your
+differential fuzzing also runs kairos, which has no record. Kairos is now a
+foundation and carries the same offer, so say whether that is an investigation
+of kairos to declare.
 **Prompt — `dokimasia`:** supply that evidence for the cvc5 investigation.
 **Prompt — `tachyon`:** supply that evidence for metagraphe and clarify whether
 heuresis or elaphros also qualify for declaration.

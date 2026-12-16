@@ -35,6 +35,8 @@ Kanon took the presidency on **2026-09-15**, at commit `7eb9973`, when the
 register assigned it the office and governance work moved out of anoieu.
 Since 2026-12-04 the office is standing, with no term. Stretch two, which began
 with the appointment, ended on 2026-12-04, and stretch three began the same day.
+Stretch three ended on 2026-12-16 with the first promotions into the
+foundation, and stretch four began the same day.
 
 The purpose of that move was to reduce the concentration of governance and
 implementation in the analyzer's repository. Kanon received the shared
@@ -434,6 +436,40 @@ declares membership, and ethos is a cvc5 candidate. Those decisions, and the
 effect on anoieu's investigation of logos, are `B63`.
 
 *Evidence:* `git log -p -- docs/laws.md docs/glossary.md scripts/ecosystem`.
+
+### The first promotions ended stretch three — December 16
+
+Logos and kairos were the first members promoted into the foundation under
+LAW 2.2. On December 15, kairos removed its membership declaration and its
+`anoieu / policy` workflow at `4aaee00`, and its repository then moved from
+`ajreynol/kairos` to `cvc5/kairos`. Logos was already in the cvc5 organization
+and removed both on December 16 in `3113af97` (cvc5/logos #570). The same day,
+ethos was recorded as a foundation. It was never a member, so this records our
+position and is not a promotion, and its proposal as an associate was dropped.
+The register now has four foundations: cvc5 and these three checkers.
+
+The kairos move was made by its own maintainer, who is also this ecosystem's.
+Under LAW 2.2 the acceptance was therefore that person's, and
+the same-owner caution applies. This promotion is not independent review by cvc5.
+Logos had been in the organization since before promotion was defined.
+
+Promotion ended the `member` basis (LAW 10.4) of anoieu's investigation of
+logos. Logos has no publication on record, so the maintainer volunteered logos
+and kairos for testing under
+[LAW 9.4](laws.md#law-94--owners-volunteering-external-tools). The
+investigation continues on the external basis. Anoieu's differential fuzzing
+also runs kairos without an investigation record. The offer permits that
+testing, and `B44` asks whether it should be declared.
+
+The maintainer made these promotions the boundary between stretch three and
+stretch four. Stretch three began on December 4 with the presidency simplified
+to a standing office. It ended when the foundation first gained members by
+promotion. `B63` closed.
+
+*Evidence:* [kairos `4aaee00`](https://github.com/cvc5/kairos/commit/4aaee00e70573be984ea743db111143fe328b562),
+[logos `3113af97`](https://github.com/cvc5/logos/commit/3113af975d4dd0bef38cb925ea81b8a5d8b15433),
+and the entries and `_pursuits` in
+[ecosystem.json](../scripts/ecosystem/ecosystem.json).
 
 ## What went wrong
 

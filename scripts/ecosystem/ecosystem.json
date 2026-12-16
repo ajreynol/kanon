@@ -277,16 +277,15 @@
     "what": "the solver, and the owner of CPC. The ecosystem exists to serve it, and asks it for nothing"
   },
   "ethos": {
-    "status": "candidate",
-    "proposed": "associate",
+    "status": "foundation",
     "repo": "ethos",
     "url": "https://github.com/cvc5/ethos",
     "released": "https://github.com/cvc5/ethos",
     "published": "The ethos proof checker, IJCAR 2026. Recorded from the maintainer on 2026-09-20; the full reference is not filled in yet",
     "short": "C++ proof checker and Eunoia manual",
-    "vetted": "2026-09-20",
+    "vetted": "2026-12-16",
     "what": "the proof checker, the home of the Eunoia manual, and the tree the ethos-eoc child project is in",
-    "why": "every other reading of the language is measured against its behaviour, and this repository's oracle is a recording of it"
+    "why": "every other reading of the language is measured against its behaviour, and this repository's oracle is a recording of it. Recorded as a foundation on 2026-12-16, with logos and kairos promoted. It was never a member, so this was not a promotion: it had been a candidate proposed as an associate, and that proposal is dropped"
   },
   "ethos-eoc": {
     "status": "child",
@@ -306,11 +305,19 @@
     "why": "an attempt at a CPC checker that is both fast and verified; its soundness theorem, with no sorry, covers all 1,134 programs of the compiled checker for the full CPC, and pathos-eo is kept equal to ethos by differential testing on ethos's six CI platforms; description last revised by an agent reading a152553 on 2026-12-05"
   },
   "logos": {
-    "status": "member",
-    "joined": "anoieu 7cdaab3",
+    "status": "foundation",
     "repo": "logos",
     "url": "https://github.com/cvc5/logos",
-    "what": "Lean-based proof checker, and the owner of Cpc.eos"
+    "released": "https://github.com/cvc5/logos",
+    "published": "unknown",
+    "volunteered": {
+      "date": "2026-12-16",
+      "owner": "a logos maintainer, who is also the ecosystem's",
+      "evidence": "offered for testing under LAW 9.4 when promoting logos, so that anoieu's investigation continues on the external basis; recorded in docs/history.md, December 16"
+    },
+    "vetted": "2026-12-16",
+    "what": "Lean-based proof checker, and the owner of Cpc.eos",
+    "why": "promoted on 2026-12-16 (LAW 2.2). A member since anoieu 7cdaab3, already at cvc5/logos; its membership declaration and anoieu policy workflow came off in 3113af97 (cvc5/logos #570)"
   },
   "eudaimonia": {
     "status": "member",
@@ -357,12 +364,18 @@
     "what": "a verified SMT solver in Lean 4: a port of cvc5's rewriter, preprocessing passes and theory engine with its SAT solver, which runs SMT-LIB scripts as cvc5 does and answers sat with a model or unsat with a full CPC proof; machine-checked theorems, against Logos's semantics, that every sat and unsat it gives is correct and that rewriting and preprocessing preserve meaning, so a bug in the untrusted search can only yield unknown, never a wrong answer; theories include UF, linear arithmetic, datatypes and arrays, and in part bit-vectors, nonlinear arithmetic, strings, sets and quantifiers; the bit-vector solver bit-blasts most word operations into one shared circuit, refutes with Lean's SAT certificate and treats the remaining operations as opaque inputs; agreement with cvc5's choices is tested by differential fuzzing"
   },
   "kairos": {
-    "status": "member",
-    "joined": "kanon 1202ee6",
+    "status": "foundation",
     "repo": "kairos",
-    "url": "https://github.com/ajreynol/kairos",
-    "vetted": "2026-11-22",
-    "why": "README declares membership and configures anoieu's policy contract 1 at c1b93a2, where the local policy check passes and both CI workflows pass",
+    "url": "https://github.com/cvc5/kairos",
+    "released": "https://github.com/cvc5/kairos",
+    "published": "unknown",
+    "volunteered": {
+      "date": "2026-12-16",
+      "owner": "kairos's maintainer, who is also the ecosystem's",
+      "evidence": "offered for testing under LAW 9.4 when promoting kairos, so that anoieu's differential fuzzing can keep running it; recorded in docs/history.md, December 16"
+    },
+    "vetted": "2026-12-16",
+    "why": "promoted on 2026-12-16 (LAW 2.2). A member since kanon 1202ee6; its membership declaration and anoieu policy workflow came off in 4aaee00 on 2026-12-15, and the repository moved from ajreynol/kairos to cvc5/kairos",
     "short": "Fast CPC proof checker in Lean, proven to refine Logos",
     "what": "a fast CPC proof checker in Lean 4, generated from CPC by its own ethos-eoc stage, with hash-consed terms and cached side conditions, and a machine-checked proof that it accepts only what Logos accepts, so it inherits Logos's soundness and adds nothing to what must be trusted; an experiment comparing Lean with Pathos's Rust for this kind of checker"
   },
@@ -525,7 +538,7 @@
     {
       "pursuer": "anoieu",
       "target": "logos",
-      "basis": "member",
+      "basis": "external",
       "responsible": "anoieu's maintainer",
       "scope": "logos's installed definitions, by static analysis and differential fuzzing",
       "started": "2026-08-29",

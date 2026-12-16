@@ -110,8 +110,9 @@ spend somebody else's fortnight would need an authority nobody here has.
 
 ## logos and ethos-eoc — one result, two trees
 
-**Stance:** `unstated`, in both. logos is a member and ethos-eoc is a child of a
-candidate; nothing here is a claim on either tree.
+**Stance:** `unstated`, in both. logos is a foundation since its promotion on
+2026-12-16, and ethos-eoc is a child of ethos, also a foundation; nothing here is
+a claim on either tree.
 **Verdict:** **write it**, once — and which of the two trees carries it is
 theirs to decide, not this page's.
 **The paper:** a proof calculus and its semantics compiled into a proof

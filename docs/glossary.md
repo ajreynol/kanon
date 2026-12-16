@@ -164,9 +164,10 @@ change over time, using evidence another reader can re-derive.
 [Repository](https://github.com/ajreynol/epikrisis).
 
 <a id="ethos"></a>
-**ethos** (Eunoia candidate; *proper noun*): The fast C++ proof checker and home
-of the authoritative [Eunoia](#eunoia) manual. Proposed as an
-[associate](#associate); it has not joined as a [member](#member).
+**ethos** (Eunoia foundation; *proper noun*): The fast C++ proof checker and home
+of the authoritative [Eunoia](#eunoia) manual. Recorded as a
+[foundation](#foundation) on 2026-12-16; it was never a [member](#member), so
+this was not a [promotion](#promotion).
 [Repository](https://github.com/cvc5/ethos).
 
 <a id="ethos-eoc"></a>
@@ -261,7 +262,7 @@ Isabelle lemmas from RARE rewrite rules, tracked for comparison.
 ## K
 
 <a id="kairos"></a>
-**kairos** (Eunoia member; *proper noun*): A fast CPC proof checker written in
+**kairos** (Eunoia foundation; *proper noun*): A fast CPC proof checker written in
 Lean 4 and generated from CPC, with a machine-checked proof that it accepts only
 what [logos](#logos) accepts — so it inherits logos’s soundness theorem and adds
 nothing to what must be trusted. It covers all of CPC’s rules, and its
@@ -269,8 +270,8 @@ executable reads proofs with logos’s parser and can check them against an
 SMT-LIB input with `--reference`. An experiment in the same bet as [pathos](#pathos), made in
 Lean rather than Rust. From Greek καιρός, “the right moment,” the rhetorical
 mode beside ethos, pathos and logos; its README reads it as the one about time,
-for the checker built for speed.
-[Repository](https://github.com/ajreynol/kairos).
+for the checker built for speed. [Promoted](#promotion) on 2026-12-16.
+[Repository](https://github.com/cvc5/kairos).
 
 <a id="kanon"></a>
 **kanon** (Eunoia president; *proper noun*): The keeper of the ecosystem’s
@@ -297,9 +298,10 @@ comparison. The register records its authors’ statement that it is deprecated.
 [Repository](https://github.com/cvc5/LFSC).
 
 <a id="logos"></a>
-**logos** (Eunoia member; *proper noun*): The Lean development
+**logos** (Eunoia foundation; *proper noun*): The Lean development
 containing the verified [CPC](#cpc) checker and its semantics. The L in the name
-denotes Lean. [Repository](https://github.com/cvc5/logos).
+denotes Lean. [Promoted](#promotion) on 2026-12-16.
+[Repository](https://github.com/cvc5/logos).
 
 ## M
 
@@ -410,7 +412,9 @@ Greek σταθμός, “a standard weight.” [Charter](../tools/stathmos/READM
 **stretch** (period; *noun*): A period of ecosystem work that activity is
 measured over, begun and ended by a person's decision. Stretch two ran from
 2026-09-15, when kanon took the [presidency](#president), to 2026-12-04. Stretch
-three began on 2026-12-04 and has no set end. A stretch is not a term of office.
+three ran from 2026-12-04 to 2026-12-16, when logos and kairos were the first
+members [promoted](#promotion) into the foundation. Stretch four began on
+2026-12-16 and has no set end. A stretch is not a term of office.
 
 ## T
 
