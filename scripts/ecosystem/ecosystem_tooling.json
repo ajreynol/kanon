@@ -303,6 +303,14 @@
       "entrypoints": ["Cpc/ROOT", "Cpc/Cpc_Checker.thy", "Cpc/Cpc_Spec.thy", "scripts/install.sh", "scripts/build.sh"],
       "docs": ["README.md"]
     },
+    "iogos_eoc": {
+      "repo": "iogos",
+      "path": "generator",
+      "also": ["plugins"],
+      "what": "iogos-eoc, the Eunoia compiler with iogos's isabelle-meta backend, generating its Isabelle/HOL checker from CPC",
+      "entrypoints": ["generator/main.cpp", "plugins/isabelle_meta/isabelle_meta_reduce.cpp"],
+      "docs": ["README.md", "docs/generation.md"]
+    },
     "stats_profiler": {
       "repo": "tachyon",
       "path": "stats_profiler",
@@ -314,11 +322,11 @@
       "repo": "telos",
       "kind": "solver",
       "path": "Telos",
-      "also": ["TelosTests"],
+      "also": ["TelosTests", "ReaderCheck", "profiling"],
       "what": "Verified SMT solver in Lean, porting cvc5's rewriter, preprocessor and theory engine; models for sat, CPC proofs for unsat",
-      "entrypoints": ["Telos.lean", "Main.lean", "FuzzMain.lean"],
+      "entrypoints": ["Telos.lean", "Main.lean", "FuzzMain.lean", "ReaderCheckMain.lean"],
       "docs": ["README.md", "docs/design.md", "docs/preprocessor-plan.md", "TRUSTED.md"],
-      "layout_note": "the executables' roots, Main.lean and FuzzMain.lean, sit at the repository root beside the Telos/ library"
+      "layout_note": "the executables' roots, Main.lean, FuzzMain.lean and ReaderCheckMain.lean, sit at the repository root beside the Telos/ library; ReaderCheck/ holds the check that telos's term reader agrees with Logos's parser, and profiling/ the probes a profiling build substitutes for Telos/Core/Profile.lean"
     },
     "telos_verification": {
       "repo": "telos",
@@ -349,17 +357,16 @@
       "repo": "kairos",
       "kind": "artifact",
       "path": "verification",
-      "also": ["soundness"],
-      "what": "Lake projects proving Kairos refines Logos, and composing with its soundness",
-      "files": ["verification/lakefile.toml", "verification/KairosVerification/Statement.lean", "soundness/lakefile.toml", "soundness/KairosSoundness.lean"],
-      "docs": ["README.md", "soundness/README.md"]
+      "what": "Lake project proving Kairos refines Logos, and composing that with Logos's soundness",
+      "files": ["verification/lakefile.toml", "verification/KairosVerification/Statement.lean", "verification/KairosVerification/Soundness.lean"],
+      "docs": ["README.md"]
     },
     "hermeneia_tactics": {
       "repo": "hermeneia",
       "path": "Instances",
       "also": ["Hermeneia"],
       "what": "Lean tactics telos and kairos, proving goals from a verified producer's refutation through one bridge to Logos's semantics",
-      "entrypoints": ["Instances/HermeneiaTelos/Prover.lean", "Instances/Kairos/HermeneiaKairos/Prover.lean", "Hermeneia.lean"],
+      "entrypoints": ["Instances/HermeneiaTelos/Prover.lean", "Instances/HermeneiaKairos/Prover.lean", "Hermeneia.lean"],
       "docs": ["README.md", "Instances/README.md"]
     },
     "hermeneia_comparison": {
