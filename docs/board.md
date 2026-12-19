@@ -4,56 +4,80 @@
 item names the next action and who can take it. Stable ids survive reordering;
 the maintenance notes are at the bottom.
 
-**Priorities updated by the maintainer on 2026-12-13**, following a review of
-December 8–13. The next shared milestone is a theorem for the original SMT-LIB
-file checked by Kairos. Each item dates its evidence. The [history](history.md)
-records the closure of `B45`, `B46` and `B52`, and of `B63` on 2026-12-16, when
-logos and kairos were promoted into the foundation and stretch four began.
+**Evidence reviewed 2026-12-19.** The maintainer's December 13 priority
+stands. The next shared milestone is a theorem about the original SMT-LIB
+file checked by Kairos.
+
+**Closed in this review**
+
+- `B62` — [Eikon's checked solver path](https://github.com/ajreynol/eikon/blob/fed13c4/docs/porting.md#the-rule-for-unsat)
+  uses Pathos in process. Its [test](https://github.com/ajreynol/eikon/blob/fed13c4/test/pathos/main.rs#L89-L113)
+  accepts a refutation and rejects it after an input assertion changes.
+- `B43` — [Anoieu's home-only check](https://github.com/ajreynol/anoieu/blob/b803644/policy_check/tests/cases.py#L150-L166)
+  now accepts local credit links and requires no ownership statement.
+- `B3` — Ethos [`ea487f3d`](https://github.com/cvc5/ethos/blob/ea487f3d/src/cmd_parser.cpp#L876-L881)
+  reported `missing.cpc:3.10: Cannot include file no-such-file.eo` for
+  `(include "no-such-file.eo")` on line 3. Both proof and signature inputs
+  produced a source location.
 
 ## B59 — prove the Kairos reference verdict for the original SMT-LIB file
 
 **Task:** Connect Noesis's problem reader to Kairos's reference check so that
 `correct` establishes unsatisfiability of the original SMT-LIB text.
 **Entities:** `noesis`, `kairos`
-**Status:** in progress — Noesis `d8320b9` has a standalone CPC
-theorem for its first fragment and a typed model of quantifier-free Boolean
-and integer input. Kairos `cfd258c` checks membership against parsed assertions.
-In Noesis's December 12 diagnostic baseline, both files read whole for 76 of
-506 safe-mode pairs, and every assumption matched in 73 of those 76. cvc5
-[#13333](https://github.com/cvc5/cvc5/pull/13333) records 45 Ethos reference
-opt-outs that can inform later coverage.
-**Channel:** **discussion**, by a person.
-**Next:** Instantiate `Problem.Link` for the existing quantifier-free fragment,
-require exactly one `check-sat`, and compose with Kairos's membership and
-translation checks.
-**Prompt — `noesis`:** prove the model link for the initial fragment and
-record whole-file coverage and the first gap on a repeatable safe-mode corpus.
-**Prompt — `kairos`:** exercise the theorem on real cvc5 pairs generated with
-`--proof-print-reference`, including a mismatched pair that must fail. Use
-these cases to establish the reference path before widening the fragment.
+**Status:** in progress — 2026-12-19. [Kairos `4c5fc3d`](https://github.com/cvc5/kairos/blob/4c5fc3d/verification/KairosVerification/Soundness.lean#L165-L180)
+proves the parsed assertions unsatisfiable. [Noesis `ec96b96`](https://github.com/ajreynol/noesis/blob/ec96b96/docs/spec.md#what-comes-next)
+has a standalone CPC theorem and a general theorem for the problem reader.
+Its [`readProblemIn`](https://github.com/ajreynol/noesis/blob/ec96b96/Noesis/Proof/Problem.lean#L263-L283)
+stops at the first query. The two projects still need to relate their
+declarations and assertion values in the same model.
+
+In a local check with safe cvc5 `2a078f0` and `--proof-print-reference`,
+Kairos accepted the pairs for `p` and `(not p)`, and for `(<= x 0)` and
+`(>= x 1)` over integers. Each proof failed against a reference with the
+second assertion changed to `true` or a second `check-sat` appended.
+
+Noesis's December 12 diagnostic run read 76 of 506 pairs whole and matched
+all assumptions on 73 of those 76. For later coverage,
+[Dokimasia's December 17 replay](https://github.com/ajreynol/dokimasia/blob/6e58bf4/regression_audit/todo.md#fix-reference-checking-in-ethos)
+found 46 Ethos reference opt-outs, including 23 files with unary `and` or
+`or` and 17 with mixed integer and real arithmetic.
+**Channel:** **upstream, by a person**.
+**Next:** Instantiate `Problem.Link` for quantifier-free Booleans and integers
+and require exactly one `check-sat` across the entire file.
+**Prompt — `noesis`:** prove each assertion has a Boolean value under every
+sorted interpretation, and apply [`unsatisfiable_of_refuted_assumptions`](https://github.com/ajreynol/noesis/blob/ec96b96/Noesis/Proof/ProblemAgrees.lean#L1384-L1395)
+using Kairos's membership, translation and refutation checks.
+**Prompt — `kairos`:** exercise the composed theorem on both pairs and keep
+the rejection tests. With Noesis, explain the three diagnostic mismatches
+before widening the fragment.
 **HUMAN FEEDBACK:** Make this the next ecosystem milestone, 2026-12-13.
 
 ## B60 — recheck the two nonlinear Telos regressions
 
 **Task:** Recover the recorded verdict and runtime on two QF_UFNRA regressions.
 **Entities:** `telos`
-**Status:** ready — the December 11 test-bed notes record `issue10000` returning
-`unknown` and `issue9999 --sat-solver=minisat` taking over 20 seconds. Both
-finished at the earlier recorded revision. Telos now pins cvc5 `7499df5118`.
+**Status:** in progress — 2026-12-19. On the inputs from [Telos's cvc5 pin](https://github.com/ajreynol/telos/blob/9b62eb4/cvc5.toml)
+`eb3d845132`, a local Telos binary (SHA-256 prefix `83dad649b8c3`) returned
+`unknown` in 0.1 s on `issue10000` and timed out at 30 s on
+`issue9999 --sat-solver=minisat` in two runs. Both previously returned
+`sat`. The checkout changed during the review, so the binary's exact source
+revision is unconfirmed.
 **Channel:** **upstream, by a person**.
-**Next:** Rerun both cases at Telos main against its cvc5 pin before the next
-performance sweep.
-**Prompt — `telos`:** record both verdicts and times, and bisect any surviving
-regression using the good revisions in `dev-next.md`.
+**Next:** Compare both cases on clean builds before the next performance sweep.
+**Prompt — `telos`:** record verdicts and times. For any surviving regression,
+resume the [bisect](https://github.com/ajreynol/telos/blob/9b62eb4/dev-next.md#L77-L91)
+between `98763f9` (good) and `d8de6bb` (bad), checking both cases at each step.
 **HUMAN FEEDBACK:**
 
 ## B61 — offer a kernel-only Kairos tactic in Hermeneia
 
 **Task:** Let small proofs use the Kairos route with only Lean's standard axioms.
 **Entities:** `hermeneia`, `kairos`
-**Status:** ready — Hermeneia `dadca43` records that small proofs already check
-in the kernel through Logos's theorem. Its working native routes use one
-`native_decide` per proof.
+**Status:** ready — 2026-12-19. [Hermeneia `7203e3c`](https://github.com/ajreynol/hermeneia/blob/7203e3c/docs/todo.md)
+lists this prototype first. Kairos and Telos now share Logos `0da292a9`.
+Small proofs already check in the kernel through Logos's theorem. The tactics
+still use one `native_decide` per goal.
 **Channel:** **upstream, by a person**.
 **Next:** Prototype the opt-in `kairos (kernel := true)` mode on the working
 kernel proof path, with small examples and an axiom report.
@@ -63,61 +87,40 @@ kernel proof path, with small examples and an axiom report.
 needs and which can already reduce.
 **HUMAN FEEDBACK:**
 
-## B62 — get Eikon's first Pathos-checked `unsat`
+## B47 — run real cvc5 proofs through Kairos on a schedule
 
-**Task:** Connect a small refutation to Pathos's structured Rust API and to
-Eikon's active input assertions.
-**Entities:** `eikon`, `pathos`
-**Status:** ready — Eikon `e72335d` has an assertion store, preprocessing proof
-generators and proof-producing equality infrastructure. Its porting notes
-record successful CPC text smoke checks against Pathos and describe the
-structured adapter still to be built.
-**Channel:** **upstream, by a person**.
-**Next:** Send a small Boolean or equality refutation through `Store::check_proof`
-and exercise a changed input assertion that must block the verdict.
-**Prompt — `eikon`:** prove out the adapter with a small proof DAG and use the
-same verdict gate for the first solver case.
-**Prompt — `pathos`:** confirm the supported structured interface, build
-conditions and how checker failure and resource errors are returned.
-**HUMAN FEEDBACK:**
-
-## B47 — run real cvc5 proofs through logos on a schedule
-
-**Task:** run cvc5's generated CPC proofs through its pinned Logos checker.
-**Entities:** `cvc5`, `logos`
-**Status:** ready — rechecked 2026-12-13 at cvc5 `789b4b71`, which pins Logos
-`82b5d701`. The `cpc-logos` workflow checks Logos CI and CPC signature
-synchronization. cvc5 [#13333](https://github.com/cvc5/cvc5/pull/13333) now
-runs Ethos reference checks on eligible safe-mode regressions. A scheduled
-`--tester cpc-logos` run remains open. The 2026-11-04 baseline used a modified
-safe-mode build and Logos returned `correct` on 709 of 758 applicable cases.
-**Channel:** **upstream, by a person**. cvc5 owes this ecosystem nothing; this is
-its maintainers' decision.
-**Next:** repeat the run on an unmodified safe-mode build and record the result.
-**Prompt — `cvc5`:** consider a nightly safe-mode job running
-`--tester cpc-logos` at the current pin.
-**Prompt — `logos`:** say which revision is ready to be pinned.
+**Task:** Check cvc5's generated CPC proofs regularly with its pinned checker.
+**Entities:** `cvc5`, `kairos`, `logos`
+**Status:** ready — 2026-12-19. [cvc5 `0be84aa5ad`](https://github.com/cvc5/cvc5/blob/0be84aa5ad/NEWS.md#L39-L43)
+replaced the Logos regression tester with `cpc-kairos`. It pins Kairos
+`64dec90` and Logos `84912200`. The scheduled `cpc-logos` workflow checks
+Logos CI and signature synchronization. The safe CI jobs run Ethos.
+The [Kairos tester](https://github.com/cvc5/cvc5/blob/0be84aa5ad/test/regress/cli/run_regression.py#L519-L596)
+checks standalone proofs and has no scheduled job in this tree.
+**Channel:** **upstream, by a person**. Scheduling is cvc5's decision.
+**Next:** Run [`regress-cpc-kairos`](https://github.com/cvc5/cvc5/blob/0be84aa5ad/docs/proofs/output_cpc.rst#L106-L121)
+on an unmodified safe build and record passes, skips, failures and wall time.
+**Prompt — `cvc5`:** use that run to decide whether a nightly job fits.
+**Prompt — `kairos`:** triage failures and timeouts at the pinned revision.
+**Prompt — `logos`:** keep the CPC signature and Kairos's Logos pin in sync
+when proposing a pin change.
 **HUMAN FEEDBACK:**
 
 ## B48 — triage the parser disagreements from the 09-25 fuzz campaign
 
 **Task:** decide which logos and ethos disagreements are defects.
 **Entities:** `anoieu`, `logos`, `ethos`
-**Status:** ready — read 2026-11-04. The gitignored campaign
-`fuzz-findings/20260925-mixed` in anoieu's checkout (12,000 cases, 37 buckets) was
-never triaged. Replayed with a logos built 10-16 and an ethos built 09-25, 30
-buckets still disagree: 21 where logos refuses, 8 where logos accepts what ethos
-refuses, 1 ethos fatal. Five of the 8 were read: parser laxity on assumption sets
-that really are contradictory, such as `(step -1 ...)`, not soundness failures.
-Three remain unread. Bucket `ty-bbdf0a` matches a row withdrawn as a shrinker
-artefact and needs another look. Since then both parsers have changed: logos
-#514, #552 and #553, and ethos #308 and #309. On 12-04 anoieu closed one
-lambda disagreement (`FUZ0005`, fixed by logos `e0cdc333`), but this campaign
-has not been replayed.
+**Status:** blocked on the original corpus — 2026-12-19. The local Anoieu
+checkout lacks the ignored `fuzz-findings/20260925-mixed` directory
+(12,000 cases, 37 buckets). The November 4 replay found 30 disagreements.
+Three of the eight buckets where only Logos accepted still needed review.
+`ty-bbdf0a` also occurs in the local September 28 runs, but a matching
+bucket name alone cannot identify the original reproducer.
 **Channel:** **findings**, through anoieu and carried by a person.
-**Next:** rebuild both checkers, replay, and read the remaining 3 buckets.
-**Prompt — `anoieu`:** promote what survives into the bug database with its
-reproducer and recorded revisions.
+**Next:** Locate the September 25 reproducers or establish which ones survive
+in other runs before attempting a replay.
+**Prompt — `anoieu`:** compare recovered cases with the ledger in `B53`.
+Record surviving disagreements with the reproducer and checker revisions.
 **Prompt — `logos`:** decide whether step ids and declarations should be parsed
 strictly, since the parser is trusted code.
 **Prompt — `ethos`:** assess any bucket that survives as an ethos defect.
@@ -127,48 +130,47 @@ strictly, since the parser is trusted code.
 
 **Task:** learn what logos handles on real benchmark families.
 **Entities:** `logos`, `cvc5`
-**Status:** in progress — Kairos's [December 6 benchmark](https://github.com/ajreynol/kairos/blob/cfd258c/docs/bench/2026-12-06/README.md)
-includes a Logos run on 553 safe-mode proofs from SMT-LIB. A family-level
-coverage run at current pins remains open. In the November regression run,
-`fp` passed 0 of 26 and `ho` 0 of 51, with 29 skips for lambdas and 3 likely
-timeouts. One file was rejected by Logos
-alone, `regress1/quantifiers/dd.binary_trees.adb_1105_16_loop_invariant_init_1.smt2`
-(*stuck while loading assumption 2*, mutual datatypes). Its cause is undiagnosed.
-18 cvc5 regressions are disabled for logos as taking over 600 s. Eight carry a
-*parametric datatypes unsupported* comment that may predate #484.
+**Status:** in progress — Kairos's [December 11 benchmark](https://github.com/cvc5/kairos/blob/4c5fc3d/docs/bench/2026-12-11/README.md#results)
+supersedes December 6. Of 553 safe-mode proofs, Logos checked 489 and
+timed out on 64. Kairos checked all 553. Logos timed out on all four sampled
+proofs in each of `QF_LIRA/LCTES` and `QF_UFIDL/pete2`.
+On 2026-12-19 both local checkers
+(Logos `0da292a9`, Kairos checkout `4c5fc3d`) returned `correct` on a fresh
+standalone proof of [`dd.binary_trees`](https://github.com/cvc5/cvc5/blob/0be84aa5ad/test/regress/cli/regress1/quantifiers/dd.binary_trees.adb_1105_16_loop_invariant_init_1.smt2)
+from safe cvc5 `2a078f0`. The remaining `cpc-reference` opt-out concerns
+Ethos's handling of unary `or`.
 **Channel:** **upstream, by a person**.
-**Next:** diagnose the `dd.binary_trees` rejection.
-**Prompt — `logos`:** diagnose that rejection, then sweep safe-mode logics for
-timing and rejection rates with a recorded baseline.
-**Prompt — `cvc5`:** re-check whether the disabled regressions' comments still
-apply after #484.
+**Next:** Rerun LCTES and pete2 with current pins and the same 60 s limit.
+**Prompt — `logos`:** report coverage, timeouts and rejections per family.
+**Prompt — `cvc5`:** record which inputs failed to produce a safe proof so
+they stay separate from checker failures.
 **HUMAN FEEDBACK:**
 
 ## B57 — time the verified checkers against ethos on one corpus
 
-**Task:** turn one run into an answer to whether a verified checker can stand in
-for ethos.
+**Task:** Compare coverage and cost for verified CPC checking on the same proofs.
 **Entities:** `pathos`, `kairos`, `logos`, `ethos`
-**Status:** ready — rechecked on 2026-12-13 against Pathos `3782c7fc` and
-Kairos `cfd258c`. Pathos's `docs/pathos-cpc.md` records its runs against Logos
-and Ethos. Kairos's December 6 benchmark compares those checkers on a separate
-SMT-LIB sample. Pathos and Kairos still need a shared run with current pins.
+**Status:** ready — 2026-12-19. [Pathos `ad2d63c`](https://github.com/daniel-larraz/pathos/blob/ad2d63c/docs/pathos-cpc.md#measurements)
+reports 400 safe proofs and 41 large ones without Kairos. Kairos's
+December 11 run in `B49` omits Pathos. The two tables use different
+corpora and limits.
 **Channel:** **upstream, by a person**.
-**Next:** run kairos in pathos's `scripts/compare-logos` at the current pins and
-record the table.
-**Prompt — `kairos`:** add your row to Pathos's harness on both corpora. Record
-revisions, machine, time and memory limits, and which checkers ran with a
-reference input.
-**Prompt — `pathos`:** rerun the table now that the full theorem holds, at the
-same pins.
+**Next:** Add Kairos to Pathos's [`scripts/compare-logos`](https://github.com/daniel-larraz/pathos/blob/ad2d63c/scripts/compare-logos)
+and run both corpora with matching signatures and limits.
+**Prompt — `kairos`:** supply a pinned executable and record its Logos pin.
+**Prompt — `pathos`:** report verdicts, time and peak memory on one machine
+with revisions and limits. Separate standalone runs from reference checks.
+**Prompt — `logos`:** compare verdicts on the proofs that finish in time.
+**Prompt — `ethos`:** supply the baseline with the same CPC signature.
 **HUMAN FEEDBACK:**
 
 ## B50 — write the logos and ethos-eoc paper
 
 **Task:** publish the construction, with its theorem stated exactly.
 **Entities:** `logos`, `ethos-eoc`
-**Status:** waiting on the maintainers — Logos `03240ccd` documents the
-statement and its trusted base, and the full-build axiom audit is green.
+**Status:** waiting on the maintainers — 2026-12-19. Logos `0da292a9` documents
+[how the theorem reaches the executable](https://github.com/cvc5/logos/blob/0da292a9/docs/correctness.md)
+and [what the parser still assumes](https://github.com/cvc5/logos/blob/0da292a9/docs/parser.md).
 [Ynoia's assessment](../tools/ynoia/docs/papers.md#logos-and-ethos-eoc--one-result-two-trees)
 gives the argument. The maintainers still own the decision to write it and
 where it would live.
@@ -182,59 +184,51 @@ regeneration costs, using `docs/smt-model-definitions.pdf` as the starting point
 ## B51 — decide the licences
 
 **Task:** give outsiders a clear right to reuse this work.
-**Entities:** `kanon`, `logos`
-**Status:** waiting on the maintainer — rechecked 2026-12-13. Logos #549 added
-a BSD 3-clause licence and Pathos `ab2939a` applied it to the parts generated
-from Logos's signature. Telos `0be8a56` and Eikon `e72335d` also document
-BSD 3-clause licensing. The tutorials and remaining unlicensed repositories
-still need their maintainers' decisions.
+**Entities:** `kanon`, `eunoia`
+**Status:** waiting on the maintainer — 2026-12-19. Logos #549 and
+[Kairos `dcfa7b2`](https://github.com/cvc5/kairos/blob/dcfa7b2/COPYING)
+added BSD 3-clause licences. Kanon `4181a0e` and Eunoia `06d64f3`, home
+of the tutorials, still lack root licence files.
 **Channel:** **internal** decision, then each repository's own.
 **Next:** choose licences for the tutorials and the remaining repositories.
-**Prompt — `kanon`:** policy states no licence requirement; do not add one as part
-of this item.
+**Prompt — `kanon`:** decide this repository's terms. Keep the shared policy
+free of a licence requirement.
+**Prompt — `eunoia`:** decide the terms for reuse of the tutorials and examples.
 **HUMAN FEEDBACK:**
 
 ## B53 — bring anoieu's bug database up to date
 
 **Task:** rerun closure against current checkers.
 **Entities:** `anoieu`
-**Status:** ready — read 2026-11-04 at anoieu `cde5672`. Row `d88112e3` (logos
-accepted a wrong `contra` conclusion) no longer reproduces after logos #481. Nine
-`accepted and fixed` rows are marked awaiting landing though their fixes are on
-ethos main. `48d0d199` has changed behaviour, and `4bdbda42`'s note that `forall`
-also fails is stale. The fuzzer's default logos binary predates logos #471, so it
-can report defects that are already fixed.
+**Status:** in progress — 2026-12-19. [Anoieu `b803644`](https://github.com/ajreynol/anoieu/blob/b803644/bug_db/bugs.md)
+lists one open analyzer finding and five open fuzzer findings.
+`d88112e3`, `4bdbda42` and the `evaluateNil` row are closed as landed.
+Only `584eda1d` and `59e8abdd` still await landing in the ledger.
+[Ethos `8844c19d`](https://github.com/cvc5/ethos/commit/8844c19d3d56182f9c2adfbe7bab6c300a33afab)
+added both declarations on September 21.
 **Channel:** **findings**, carried by a person where another owner is involved.
-**Update 2026-12-05:** at `0e8414b5` anoieu replayed `FUZ0005` against ethos
-`6a4c7d13` and logos `0243b00e` and closed it. Fuzzing pathos, `pathos-eo` and
-kairos beside ethos and logos (about 31,000 cases) found nothing against the
-three. It did find an ethos segfault in `TypeChecker::evaluateNil`, which ethos
-#307 fixed on 12-05, citing anoieu.
-**Update 2026-12-13:** Anoieu `49ec9af` closed five parser rows against Logos
-#559 and Telos `bb614cc`. Row `95c7c0c9` still needs a replay after cvc5
-[#13265](https://github.com/cvc5/cvc5/pull/13265) fixed the corresponding
-datatype rule upstream. The full closure run remains open.
-**Next:** rebuild both checkers, set `$LOGOS` and `$ETHOS`, and run closure; close
-the `evaluateNil` row against ethos #307.
-**Prompt — `anoieu`:** run `prompts/close_bug_db` against those builds and stop
-defaulting to a stale binary.
+**Next:** Mark those two rows as landed against Ethos #244.
+**Prompt — `anoieu`:** run `prompts/close_bug_db` against recorded revisions.
+Recheck `95c7c0c9` after [cvc5 #13265](https://github.com/cvc5/cvc5/pull/13265)
+and `f24b7c37` against the shared Logos and Kairos parser.
 **HUMAN FEEDBACK:**
 
 ## B54 — finish the two cvc5 candidates one step from done
 
 **Task:** carry a measured rewrite and an unfiled crash to a decision.
 **Entities:** `metagraphe`, `heuresis`, `tachyon`, `cvc5`
-**Status:** ready — read 2026-11-04. Metagraphe's `M-25`
-(`str.replace_re_all x (re.* re.allchar) "" -> ""`) records one input going from a
-60 s timeout to 4 ms at cvc5 `40a4bb7e`. It is not implemented, and a probe on a
-current binary still times out at 15 s. Heuresis's segfault on 2 benchmarks has
-never been filed and was not re-run. Tachyon has landed nothing in cvc5 so far.
+**Status:** ready — 2026-12-19. At Tachyon `0da5b17`,
+[Metagraphe's `M-25`](https://github.com/ajreynol/tachyon/blob/0da5b17/tools/metagraphe/rewrite_db/rewrites.md#m-25)
+still needs a family run. Manually replacing `(str.replace_re_all x (re.* re.allchar) "")`
+with `""` took one case from a 60 s timeout to 4 ms at cvc5
+`40a4bb7e`. [Heuresis's Verus report](https://github.com/ajreynol/tachyon/blob/0da5b17/tools/heuresis/verus/docs/upstream-questions.md)
+still lists a crash on two benchmarks as unfiled. Its evidence dates to
+September.
 **Channel:** **upstream, by a person**.
 **Next:** reproduce the segfault on current cvc5 main.
 **Prompt — `metagraphe`:** implement `M-25` beside `str-replace-re-all-none` and
 measure the `lan-rep-all` family.
-**Prompt — `heuresis`:** re-run the segfault on current main, then prepare the
-report already drafted in `docs/upstream-questions.md`.
+**Prompt — `heuresis`:** update the Verus report with the result on each input.
 **Prompt — `tachyon`:** no action beyond hosting these two.
 **Prompt — `cvc5`:** assess whichever of these arrives with a reproducer.
 **HUMAN FEEDBACK:**
@@ -244,24 +238,21 @@ report already drafted in `docs/upstream-questions.md`.
 **Task:** settle the maintainer's interest in moving two of tachyon's children
 out, with a boundary somebody could carry out.
 **Entities:** `tachyon`, `metagraphe`, `heuresis`
-**Status:** waiting on the maintainer — from ynoia's review of 2026-09-21 at
-tachyon `a80fe6e`, moved here on 2026-12-05 and not rechecked. **Metagraphe is
-the clearer case.** Its rewrite database, work queue and filing tools form a
-recognizable project, but the issue survey and two launch prompts sit outside
-the child and would have to move too. **Heuresis** has a benchmark subject,
-measured comparisons and an evidence ledger. Its experiments use tachyon's
-shared job launcher, and tachyon's site builder and tests publish its results,
-so moving the directory alone would leave it incomplete. For both, the default
-split to examine leaves general job-launching and profiling tools with tachyon,
-and the project-specific evidence, queues and reporting with the project.
+**Status:** waiting on the maintainer — 2026-12-19. At Tachyon `0da5b17`,
+Metagraphe's issue survey and two launch prompts still live outside the child.
+[Heuresis](https://github.com/ajreynol/tachyon/blob/0da5b17/tools/heuresis/README.md)
+now has Verus and quantified arithmetic tracks. Both use Tachyon's launcher.
+The published site covers Verus alone. The
+[December 17 search experiment](https://github.com/ajreynol/tachyon/blob/0da5b17/tools/heuresis/quant-arith/docs/ledger/2026-12-17-search.md)
+gained 352 solves and lost four against default cvc5 on 2,419 quantified
+real arithmetic inputs. All 348 net gains came from one family, Monniaux.
 **Channel:** **internal** decision; a person creates any repository.
 **Next:** decide whether to pursue metagraphe's separation first, and if so,
 write down what moves, what stays shared, and who maintains each part.
 **Prompt — `metagraphe`:** draft the separation plan for the database, tools
 and the material outside the child, keeping candidate identities and history.
-**Prompt — `heuresis`:** take one measured question through attribution, such
-as the mechanism behind central equality mode's effect, and say how a separate
-repository would run experiments on tachyon's shared tools.
+**Prompt — `heuresis`:** describe how both tracks would run on Tachyon's
+shared tools and how the Verus report would be published.
 **Prompt — `tachyon`:** say which shared tools you would keep and how others
 would obtain and version them.
 **HUMAN FEEDBACK:**
@@ -271,45 +262,33 @@ would obtain and version them.
 **Task:** record which quiet projects are parked, so their documents stop implying
 work is under way.
 **Entities:** `kanon`, `tachyon`, `eudaimonia`, `iogos`
-**Status:** waiting on the maintainer — read 2026-11-04. Since 10-10 only logos and
-ethos had moved; by 12-05 telos, kairos, pathos and anoieu have also. None of them is
-on the list below. The review recommends keeping anoieu's fuzzer and dokimasia,
-which feed `B48` and `B53`, and parking the following with a one-line status each:
-elaphros (no experiments), apodeixis and workflow-launcher (no consumer
-found) and iogos (no soundness proof, and no consumer found). Paideia, eschaton
-and their children were removed from the register on 2026-12-08.
-Noesis became a member on 2026-12-13 and its reader work is tracked in `B59`.
-Hermeneia, on the original list, graduated and became a member on 2026-12-05 and
-consumes telos and kairos, so it is no longer a candidate for parking.
-Dokimasia updated its cvc5 pin and Ydoki analysis in `dcdc0310` on 2026-12-08.
-`tekton`, a stub on GitHub, is in no register.
-**Channel:** **internal** decision; each parent records its own status.
-**Next:** accept, change or reject that list.
-**Prompt — `kanon`:** after the decision, record the outcome where each parent
-carries it. Parking changes no footing.
+**Status:** waiting on the maintainer — 2026-12-19. Eudaimonia `834d45c`
+[already marks Apodeixis as paused](https://github.com/ajreynol/eudaimonia/blob/834d45c/tools/apodeixis/README.md#the-gate).
+The remaining proposals are Elaphros (planning only at Tachyon `0da5b17`),
+Workflow Launcher (an unadvertised Eudaimonia child) and Iogos (experimental
+checker with a placeholder soundness proof at `0f0a93d`).
+**Channel:** **internal** decision. Each parent records its own status.
+**Next:** Decide which of the three, if any, to park.
+**Prompt — `kanon`:** keep project activity separate from register footing.
+**Prompt — `tachyon`:** clarify whether Elaphros is still in planning.
+**Prompt — `eudaimonia`:** say whether Workflow Launcher has a current use.
+**Prompt — `iogos`:** say whether work on soundness is planned.
 **HUMAN FEEDBACK:**
 
 ## B56 — freeze governance, and settle what the freeze leaves open
 
 **Task:** stop new governance work, and decide the leftovers an agent cannot.
 **Entities:** `kanon`, `stathmos`
-**Status:** waiting on the maintainer — read 2026-11-05. Four decisions remain:
-- **LAW 10.** It says every investigation is recorded and that a governance review
-  is one, yet the report card, epikrisis's audits and euthyna have no records.
-  Either declare them or narrow the law.
-- **The report card.** It was graded 2026-09-19 and cites `docs/misc/`, which no
-  longer exists. It may take a dated caveat or a new round, and it is first on the
-  [supervision ladder](maintenance.md#the-supervision-ladder).
-- **Discussion files.** Across the checkouts, 80 live topics remain and the last
-  parsed reply is from 09-20. The gate requires a person to name each topic acted
-  on. On 2026-12-05 kanon removed five of its own: `D17`, `D19`, `D22` and `D30`
-  were notices, and `D31`'s condition is met, since logos now prunes its build
-  cache to one entry per ref (`scripts/ci-cache-prune.sh`). Seven more
-  notices and settled answers followed the same day; five remain (`D1`, `D2`,
-  `D10`, `D11`, `D29`).
-- **Rules no one has exercised.** Limbo and the kanon-ball mark were removed on
-  2026-12-04. The volunteered-owner route remains a candidate; removing it is a
-  person's choice.
+**Status:** waiting on the maintainer — 2026-12-19. The
+[December 5 report card](../tools/stathmos/docs/report-card.md) replaced
+September's grades. The volunteered-owner route was used for Logos and
+Kairos on December 16. Two questions from the review remain.
+- **LAW 10** covers testing another project's work for defects. Decide
+  which, if any, of the report card, Epikrisis's audits and Euthyna's work
+  meet that definition and need investigation records.
+- **Discussion files** still require a person to name each topic acted on.
+  [Kanon's five remaining topics](discussion.md) are `D1`, `D2`, `D10`,
+  `D11` and `D29`.
 **Channel:** **internal**.
 **Next:** decide whether to record a rule that no new governance is added without
 a real incident.
@@ -318,90 +297,44 @@ licence for another governance pass.
 **Prompt — `stathmos`:** regrade only if asked.
 **HUMAN FEEDBACK:**
 
-## B3 — resolve the remaining unreported ethos diagnostic
-
-**Task:** decide whether `(include "no-such-file.eo")` should report the source
-location of the include command.
-**Entities:** `ethos`, `anoieu`
-**Status:** ready — source reread 2026-11-05 at ethos `6cfb7ba7`.
-`src/input.cpp` still handles an open failure with `EO_FATAL()` and the filename.
-The runtime diagnostic has not been rechecked against a build of this revision.
-This is the
-remaining path from the historical `ethos-9` observation; the other accepted
-diagnostics need no new report.
-**Channel:** **findings**, through anoieu and carried by a person.
-**Next:** reproduce the missing-include diagnostic with a build at a recorded
-revision, then file it or withdraw the observation with a reason.
-**Prompt — `ethos`:** assess whether a missing-include diagnostic should carry
-the include command's source location, using the confirmed reproducer.
-**Prompt — `anoieu`:** prepare the remaining diagnostic through the current
-[bug database](https://github.com/ajreynol/anoieu/blob/e5c0dca77da5beced6fa3c4c267d2335bdbf2d7d/bug_db/README.md)
-and reporting policy. Record the revision and reproducer before recommending
-a report or withdrawal.
-**HUMAN FEEDBACK:** raised 2026-08-31: these are real defects and nothing is
-stopping us filing them.
-
 ## B33 — update the ethos user manual from sapheneia's advice
 
 **Task:** correct the remaining supported issues in ethos's `user_manual.md`.
 **Entities:** `ethos`, `sapheneia`
-**Status:** ready — rechecked 2026-09-30 against
-[ethos `08e4aa40`](https://github.com/cvc5/ethos/blob/08e4aa40c4f8a6e00833f10e8d8985777e424027/user_manual.md)
-and [sapheneia's ledger at eunoia `8115ed7`](https://github.com/ajreynol/eunoia/blob/8115ed761649fdd038b050b525b4e7e9d7d04f4d/tools/sapheneia/docs/feedback.md).
-`EOM-01` and `EOM-02` remain fixed. The six observations `EOM-03`, `04`, `06`,
-`07`, `11` and `15` remain visible: undocumented forms, datatype operations,
-nil-terminator wording and `eo::nil` arity. The seven judgement entries
-(`EOM-05`, `08`, `09`, `10`, `12`, `13`, `14`) still need a language-aware review.
+**Status:** ready — 2026-12-19. [Sapheneia's December recheck](https://github.com/ajreynol/eunoia/blob/06d64f3/tools/sapheneia/docs/feedback.md#the-recheck-2026-12-06)
+keeps `EOM-01` and `02` fixed, marks `04` and `05` partly answered and
+adds `16`–`18` on macro capture, `as` and string literals.
+[Ethos `ea487f3d`](https://github.com/cvc5/ethos/blob/ea487f3d/user_manual.md#L2238-L2268)
+now directs proofs to use `define` and limits `eo::define` to signatures.
+The manual still calls `define` hygienic and describes substitution that
+captures variables.
 **Channel:** **upstream, by a person** — sapheneia is reached through eunoia.
-**Next:** prepare corrections for the six confirmed entries for ethos's review.
-**Prompt — `ethos`:** review the supported manual corrections and record which
-are applied, declined or require a language decision.
-**Prompt — `sapheneia`:** prepare those six corrections against the named
-manual revision. Keep the seven judgement entries explicit as unreviewed
-questions; they need not delay the supported corrections.
+**Next:** Reconcile `EOM-04`, `05` and `16` with the current manual and
+[Noesis's binding examples](https://github.com/ajreynol/noesis/blob/ec96b96/docs/spec.md#binding-where-the-languages-differ).
+**Prompt — `ethos`:** confirm the intended scope and capture rules.
+**Prompt — `sapheneia`:** prepare the supported edits for `EOM-03`, `06`,
+`07`, `11` and `15` separately from wording that needs a language decision.
 **HUMAN FEEDBACK:**
-
-## B43 — align the ownership check with ecosystem accountability
-
-**Task:** bring anoieu's ownership-link check into agreement with the
-[ecosystem-maintainer scope](policy.md#human-maintainers) and
-[author-credit convention](policy.md#authors).
-**Entities:** `kanon`, `anoieu`
-**Status:** ready — rechecked 2026-09-30 at anoieu `e5c0dca`.
-[`check_owner_unadvertised`](https://github.com/ajreynol/anoieu/blob/e5c0dca77da5beced6fa3c4c267d2335bdbf2d7d/policy_check/checker.py)
-still requires the shared link in `docs/maintenance.md` and rejects personal
-`Owner` lines. The policy already distinguishes ecosystem accountability,
-local maintenance and author credit; implementation remains in anoieu.
-**Channel:** **discussion**, carried by a person to anoieu.
-**Next:** prepare the specific checker correction against the clarified policy.
-**Prompt — `kanon`:** identify where the check conflates ecosystem
-accountability with project ownership. Keep the correction within its existing
-home-only scope; broader automated obligations need a separate decision.
-**Prompt — `anoieu`:** revise the home-only check to respect the distinction
-between ecosystem maintainers, local maintainers and author credits.
-**HUMAN FEEDBACK:** 2026-09-20: name human maintainers for the ecosystem;
-keep personal author credits in `AUTHORS`, not on front READMEs.
 
 ## B44 — verify the investigation records and their evidence
 
 **Task:** resolve the evidence gaps in the five declared investigations.
 **Entities:** `kanon`, `anoieu`, `dokimasia`, `tachyon`
-**Status:** ready — reviewed 2026-09-30. LAW 10 and the five
-[`_pursuits` records](../scripts/ecosystem/ecosystem.json) are already adopted.
-Ethos's publication reference remains incomplete, and the recorded `scope`,
-`started` and `closes` still need the responsible maintainers' evidence.
-**Channel:** **internal** review; a person carries any requests for evidence.
-**Next:** locate the full ethos IJCAR 2026 reference for the register.
+**Status:** in progress — 2026-12-19. The missing Ethos reference is
+Andrew Reynolds et al., [*Ethos: A Fast Proof Checker for the Eunoia Logical Framework*](https://doi.org/10.1007/978-3-032-32589-1_19),
+IJCAR 2026, Part I, pp. 305–314. The [register](../scripts/ecosystem/ecosystem.json)
+still has a placeholder. The five investigations still need maintainer
+evidence for `scope`, `started` and `closes`.
+**Channel:** **internal** review. A person carries any requests for evidence.
+**Next:** Replace the publication placeholder with the verified citation.
 **Prompt — `kanon`:** check the records against maintainer evidence. `started`
 records when work began, while `declared` records when the declaration was
 written; do not reconstruct a start date without that evidence. Review whether
 heuresis and elaphros need declarations on the same basis as metagraphe.
 **Prompt — `anoieu`:** supply evidence for the scope, start and closing
-conditions of your three recorded investigations. Your logos investigation now
-rests on logos's LAW 9.4 offer of 2026-12-16 rather than on membership. Your
-differential fuzzing also runs kairos, which has no record. Kairos is now a
-foundation and carries the same offer, so say whether that is an investigation
-of kairos to declare.
+conditions of your three recorded investigations. The December 16 LAW 9.4
+offers cover Logos and Kairos. Clarify whether your testing of Kairos
+needs its own declaration alongside the existing Logos record.
 **Prompt — `dokimasia`:** supply that evidence for the cvc5 investigation.
 **Prompt — `tachyon`:** supply that evidence for metagraphe and clarify whether
 heuresis or elaphros also qualify for declaration.
@@ -411,10 +344,10 @@ heuresis or elaphros also qualify for declaration.
 
 **Task:** align the written advertising rule and the checker's coverage.
 **Entities:** `kanon`, `eudaimonia`, `anoieu`
-**Status:** waiting on the maintainer — rechecked 2026-09-30. The
+**Status:** waiting on the maintainer — rechecked 2026-12-19. The
 [policy](policy.md#child-projects) forbids links inward from anything a user
-reads. At anoieu `e5c0dca`, `check_child_unadvertised` checks the parent's
-README; `shared_surfaces` also observes its documentation index. Neither
+reads. At Anoieu `b803644`, `check_child_unadvertised` checks the parent's
+README and `shared_surfaces` also observes its documentation index. Neither
 settles discussion links. `D23` raised the question with eudaimonia and was
 removed on 2026-12-05; this item now carries it.
 **Channel:** **internal** decision, then **discussion** if implementation
@@ -458,8 +391,8 @@ Use these fields in order:
 
 **Prompts are drafts.** A person carries anything outside this repository.
 Use `discussion` where the recipient keeps a discussion file, `findings` for
-defects through [anoieu's bug database](https://github.com/ajreynol/anoieu/blob/e5c0dca77da5beced6fa3c4c267d2335bdbf2d7d/bug_db/README.md)
-and [reporting policy](https://github.com/ajreynol/anoieu/blob/e5c0dca77da5beced6fa3c4c267d2335bdbf2d7d/bug_db/reporting-policy.md),
+defects through [anoieu's bug database](https://github.com/ajreynol/anoieu/blob/b8036446b6e14b274088f93dab6646589d4461da/bug_db/README.md)
+and [reporting policy](https://github.com/ajreynol/anoieu/blob/b8036446b6e14b274088f93dab6646589d4461da/bug_db/reporting-policy.md),
 and `upstream, by a person` for other external messages. Check the recipient's
 tree; child projects are reached through their parent. `internal` work stays
 here.
